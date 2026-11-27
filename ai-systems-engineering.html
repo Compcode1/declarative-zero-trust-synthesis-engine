@@ -1,737 +1,1044 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tethered AI Systems Engineering | AKCCE</title>
-<meta name="description" content="How structured AI assistance, human review, independently enforced permissions and evidence-based testing support machine identity configuration.">
-   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    
-    <!-- Google tag (gtag.js) -->
-    <script>
-      const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
-      if (blockAnalytics) window['ga-disable-G-80NYKHYN3R'] = true;
-      try {
-        if (blockAnalytics) localStorage.setItem('akcce_block_ga', 'true');
-        if (localStorage.getItem('akcce_block_ga') === 'true') {
-          window['ga-disable-G-80NYKHYN3R'] = true;
-        }
-      } catch (error) {
-        // The query-string opt-out still works when browser storage is unavailable.
-      }
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tethered AI Systems Engineering | Counterweave</title>
+<meta name="description" content="How Counterweave connects AI preparation, human authority, cloud controls and evidence through four governance practices and five enterprise guardrails.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Tethered AI Systems Engineering | Counterweave">
+<meta property="og:description" content="How Counterweave connects AI preparation, human authority, cloud controls and evidence through four governance practices and five enterprise guardrails.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
 
-      gtag('config', 'G-80NYKHYN3R');
-    </script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-page: #020617; 
-            --bg-node: rgba(10, 15, 29, 0.95);
-            --border-base: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --color-blue: #3b82f6;
-            --color-cyan: #0ea5e9;
-            --color-purple: #a855f7;
-            --color-grey: #64748b;
-            --color-green: #10b981;
-            --color-teal: #14b8a6;
-            --color-red: #f43f5e;
-            --color-orange: #f97316;
-            --logo-blue: #2563eb;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--bg-page); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); line-height: 1.6; padding-bottom: 4rem; overflow-x: hidden; }
-
-        /* STRICT COLOR DISCIPLINE: ONLY FOR BULLET LEAD-IN LABELS BEFORE A COLON */
-        .bullet-lead {
-            color: var(--color-cyan);
-            font-weight: 800;
-        }
-
-        .inline-link {
-            color: var(--color-cyan);
-            text-decoration: none;
-            border-bottom: 1px solid var(--color-cyan);
-            font-weight: 800;
-            transition: color 0.3s ease, border-color 0.3s ease;
-        }
-        .inline-link:hover {
-            color: #ffffff;
-            border-color: #ffffff;
-        }
-
-        /* ================= NAVIGATION ================= */
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-base); z-index: 100;
-            padding: 1.2rem 2rem; display: flex; justify-content: center;
-        }
-        .nav-links { 
-            display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; 
-            justify-content: center; align-items: center; 
-        }
-        .nav-links a { 
-            display: inline-block;
-            color: var(--color-cyan); 
-            border: 1px solid var(--color-cyan);
-            background: rgba(14, 165, 233, 0.1); 
-            padding: 0.5rem 1.2rem; 
-            border-radius: 6px;
-            text-decoration: none; 
-            font-size: 0.9rem; 
-            font-weight: 700; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-        }
-        .nav-links a:hover, 
-        .nav-links a.active-link { 
-            background: var(--color-cyan); 
-            color: #ffffff; 
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); 
-        }
-
-        /* ================= HERO HEADER & BULLETED INTRO BOXES ================= */
-        .hero { padding: 145px 20px 60px; text-align: center; border-bottom: 1px solid var(--border-base); }
-        
-        /* TOP SUB-NAVIGATION JUMP LINKS BAR (ABOVE TITLE) */
-        .jump-links-container {
-            max-width: 1120px;
-            margin: 0 auto 2.5rem;
-            padding: 1.25rem 1.8rem;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid var(--border-base);
-            border-radius: 10px;
-            text-align: center;
-        }
-        .jump-links-intro {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-            margin-bottom: 0.9rem;
-        }
-        .jump-links { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 1rem; 
-        }
-        .jump-links a { 
-            color: var(--color-cyan); 
-            border: 1px solid var(--color-cyan); 
-            background: rgba(14, 165, 233, 0.08); 
-            padding: 0.65rem 1.35rem; 
-            border-radius: 8px; 
-            text-decoration: none; 
-            font-size: 0.88rem; 
-            font-weight: 700; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-        }
-        .jump-links a:hover { 
-            background: var(--color-cyan); 
-            color: #ffffff; 
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); 
-            transform: translateY(-2px); 
-        }
-
-        .hero-title-container { display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
-        .hero-title { font-family: 'Montserrat', sans-serif; font-size: 3.4rem; font-weight: 900; letter-spacing: 3px; color: var(--text-main); text-transform: uppercase; }
-        .hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 800; color: var(--color-purple); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
-
-        .section-intro-box {
-            max-width: 1120px;
-            margin: 0 auto 2.5rem;
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-left: 4px solid var(--color-cyan);
-            border-radius: 10px;
-            padding: 2rem 2.4rem;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .intro-lead-sentence {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.65;
-            margin-bottom: 1.15rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid var(--border-base);
-        }
-
-        .clean-bullet-list {
-            list-style: disc;
-            padding-left: 1.45rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-            text-align: left;
-        }
-        .clean-bullet-list li {
-            font-size: 1.04rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.7;
-            padding-left: 0.2rem;
-        }
-        .clean-bullet-list li::marker {
-            color: var(--color-cyan);
-        }
-
-        /* ================= INSIGHT CALLOUT ================= */
-        .insight-box { 
-            border-left: 4px solid var(--color-purple); 
-            background: linear-gradient(90deg, rgba(168, 85, 247, 0.1) 0%, transparent 100%);
-            padding: 2rem 2.4rem; 
-            margin: 2rem auto 0; 
-            max-width: 1120px; 
-            border-radius: 0 8px 8px 0; 
-            text-align: left; 
-        }
-        .insight-header { 
-            font-family: 'Montserrat', sans-serif; 
-            font-size: 1.15rem; 
-            font-weight: 900; 
-            letter-spacing: 2px; 
-            text-transform: uppercase; 
-            margin-bottom: 0.85rem; 
-            display: flex; 
-            align-items: center; 
-            gap: 8px; 
-            color: var(--color-purple);
-        }
-        .insight-header::before { content: '>'; font-weight: 900; }
-        .insight-text { font-size: 1.12rem; color: var(--text-main); font-style: normal; line-height: 1.75; font-weight: 600; }
-
-        #classification, #operational-challenge, #agentic-patterns, #translation-matrix { scroll-margin-top: 100px; }
-
-        /* ================= SHARED SECTION LAYOUT ================= */
-        .stacked-section { padding: 60px 20px 25px; width: 100%; display: flex; flex-direction: column; align-items: center; }
-        .container-1300 { width: 100%; max-width: 1300px; }
-        
-        .section-header-block { max-width: 1120px; margin: 0 auto 2.5rem; text-align: center; }
-        .section-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 800; color: var(--color-cyan); letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 0.6rem; }
-        .section-title { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
-
-        /* ================= SECTION 1: SYSTEM DIRECTIVE ANATOMY ================= */
-        .compiler-box {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-base);
-            border-top: 4px solid var(--color-cyan);
-            border-radius: 12px;
-            padding: 3.5rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            margin-bottom: 1rem;
-        }
-
-        .anatomy-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .anatomy-card {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-left: 4px solid var(--color-blue);
-            border-radius: 8px;
-            padding: 2rem;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-        }
-        .anatomy-card.purple { border-left-color: var(--color-purple); }
-        .anatomy-card.green { border-left-color: var(--color-green); }
-
-        .anatomy-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800; color: var(--color-blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.6rem; display: block; }
-        .anatomy-card.purple .anatomy-tag { color: var(--color-purple); }
-        .anatomy-card.green .anatomy-tag { color: var(--color-green); }
-
-        .anatomy-title { font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 900; color: var(--text-main); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-base); text-transform: uppercase; }
-
-        /* ================= SECTION 2: MATHEMATICAL COMPLEXITY & PRECISION CHALLENGE ================= */
-        .challenge-box {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-base);
-            border-top: 4px solid var(--color-blue);
-            border-radius: 12px;
-            padding: 3.5rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            width: 100%;
-            max-width: 1300px;
-        }
-
-        .resolution-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .resolution-card {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-top: 3px solid var(--color-cyan);
-            border-radius: 8px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-        }
-        .resolution-card.purple { border-top-color: var(--color-purple); }
-        .resolution-card.green { border-top-color: var(--color-green); }
-
-        .resolution-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--color-cyan);
-            margin-bottom: 0.6rem;
-            display: block;
-        }
-        .resolution-card.purple .resolution-tag { color: var(--color-purple); }
-        .resolution-card.green .resolution-tag { color: var(--color-green); }
-
-        .resolution-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: var(--text-main);
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-base);
-        }
-
-        /* ================= SECTION 3: 4 AGENTIC DESIGN PATTERNS (2x2 GRID) ================= */
-        .feature-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; width: 100%; max-width: 1300px; }
-        .feature-card { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-base); border-top: 4px solid; padding: 2.5rem; border-radius: 10px; text-align: left; box-shadow: 0 15px 30px rgba(0,0,0,0.35); display: flex; flex-direction: column; }
-        
-        .feature-card.cyan { border-top-color: var(--color-cyan); }
-        .feature-card.red { border-top-color: var(--color-red); }
-        .feature-card.blue { border-top-color: var(--color-blue); }
-        .feature-card.purple { border-top-color: var(--color-purple); }
-        
-        .pillar-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
-        .cyan .pillar-tag { color: var(--color-cyan); }
-        .red .pillar-tag { color: var(--color-red); }
-        .blue .pillar-tag { color: var(--color-blue); }
-        .purple .pillar-tag { color: var(--color-purple); }
-
-        .feature-title { font-family: 'Montserrat', sans-serif; font-size: 1.45rem; font-weight: 900; margin-bottom: 1.25rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-base); padding-bottom: 0.9rem; }
-        
-        .feature-concept-box {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-radius: 8px;
-            padding: 1.35rem 1.5rem;
-            margin-bottom: 1.4rem;
-        }
-
-        .mechanics-box {
-            background: rgba(2, 6, 23, 0.85);
-            border: 1px solid var(--border-base);
-            border-left: 4px solid var(--color-cyan);
-            padding: 1.45rem 1.6rem;
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 1.6rem;
-            flex-grow: 1;
-        }
-        .red .mechanics-box { border-left-color: var(--color-red); }
-        .blue .mechanics-box { border-left-color: var(--color-blue); }
-        .purple .mechanics-box { border-left-color: var(--color-purple); }
-
-        .mechanics-label { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--color-cyan); margin-bottom: 0.75rem; display: block; }
-        .red .mechanics-label { color: var(--color-red); }
-        .blue .mechanics-label { color: var(--color-blue); }
-        .purple .mechanics-label { color: var(--color-purple); }
-
-        /* ================= CITATION BLOCK ================= */
-        .citation-block { background: rgba(2, 6, 23, 0.95); border: 1px solid var(--border-base); padding: 1.5rem; border-radius: 8px; }
-        .citation-header { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 8px; }
-        .cyan .citation-header { color: var(--color-cyan); }
-        .red .citation-header { color: var(--color-red); }
-        .blue .citation-header { color: var(--color-blue); }
-        .purple .citation-header { color: var(--color-purple); }
-        
-        .citation-title { font-style: normal; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; display: block; font-size: 1.02rem; }
-        .citation-abstract { font-size: 0.95rem; color: var(--text-main); font-weight: 600; line-height: 1.65; margin-bottom: 1rem; }
-        
-        .citation-link { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; font-weight: 800; color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--color-cyan); transition: all 0.3s ease; }
-        .cyan .citation-link:hover { color: var(--color-cyan); }
-        .red .citation-link { border-bottom-color: var(--color-red); }
-        .red .citation-link:hover { color: var(--color-red); }
-        .blue .citation-link { border-bottom-color: var(--color-blue); }
-        .blue .citation-link:hover { color: var(--color-blue); }
-        .purple .citation-link { border-bottom-color: var(--color-purple); }
-        .purple .citation-link:hover { color: var(--color-purple); }
-
-        /* ================= SECTION 4: TRANSLATION MATRIX (5 ENTERPRISE GUARDRAILS) ================= */
-        .matrix-section-box {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-base);
-            border-top: 4px solid var(--color-purple);
-            border-radius: 12px;
-            padding: 3.5rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
-            width: 100%;
-            max-width: 1300px;
-            margin-bottom: 4rem;
-        }
-
-        .guardrail-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin-top: 2rem;
-            border: 1px solid var(--border-base);
-            border-radius: 8px;
-        }
-
-        .guardrail-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            background: rgba(10, 15, 29, 0.95);
-            min-width: 900px;
-        }
-
-        .guardrail-table th {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-cyan);
-            background: rgba(15, 23, 42, 0.95);
-            padding: 1.3rem 1.5rem;
-            border-bottom: 2px solid var(--border-base);
-        }
-
-        .guardrail-table td {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border-base);
-            font-size: 1.02rem;
-            color: var(--text-main);
-            font-weight: 600;
-            vertical-align: top;
-            line-height: 1.7;
-        }
-
-        .guardrail-table tr:last-child td { border-bottom: none; }
-        .table-cell-title { font-family: 'Montserrat', sans-serif; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 1.06rem; font-weight: 800; text-transform: uppercase; }
-        
-        .rule-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--color-purple);
-            background: rgba(168, 85, 247, 0.12);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            padding: 3px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
-        }
-        .status-pass {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: var(--color-green);
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            padding: 5px 10px;
-            border-radius: 4px;
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        /* Edge-Case Pedigree Callouts */
-        .pedigree-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.75rem;
-            margin-top: 2.5rem;
-        }
-
-        .pedigree-card {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-top: 3px solid var(--color-cyan);
-            border-radius: 8px;
-            padding: 2rem;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-        }
-        .pedigree-title { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border-base); }
-
-        /* ================= PROPRIETARY IP FOOTER ================= */
-        .ip-footer {
-            max-width: 1300px;
-            margin: 0 auto;
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            border-top: 1px solid var(--border-base);
-            background: rgba(10, 15, 29, 0.6);
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-family: 'JetBrains Mono', monospace;
-            line-height: 1.8;
-        }
-        .ip-footer strong {
-            color: var(--color-cyan);
-            font-weight: 700;
-        }
-
-        @media (max-width: 1050px) {
-            .anatomy-grid, .resolution-grid, .feature-grid-2x2, .pedigree-grid { grid-template-columns: 1fr; }
-            .compiler-box, .challenge-box, .matrix-section-box { padding: 2rem 1.5rem; }
-        }
-        @media (max-width: 600px) {
-            .hero-title { font-size: 2rem; }
-            .hero { padding-top: 190px; padding-bottom: 50px; }
-            nav { padding: 1rem; }
-            .nav-links { gap: 0.6rem; }
-            .nav-links a { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
-            .section-title { font-size: 1.65rem; }
-            .feature-card { padding: 1.75rem; }
-        }
-        /* FIX FOR PHONES HELD HORIZONTALLY OR VERTICALLY */
-        @media (max-width: 992px), (max-height: 550px) {
-            nav {
-                position: relative !important;
-                padding: 0.75rem 0.5rem !important;
-            }
-            .nav-links {
-                gap: 0.45rem !important;
-            }
-            .nav-links a {
-                font-size: 0.72rem !important;
-                padding: 0.35rem 0.65rem !important;
-            }
-            .hero, .blueprint-page-container {
-                padding-top: 30px !important;
-            }
-        }
-    
-/* Readable reference content; no visual element indicates live enforcement. */
-body { overflow-x: visible; }
-nav { position: relative; }
-.hero { padding-top: 40px; }
-.skip-link { position: fixed; left: 1rem; top: -100px; z-index: 200; padding: .75rem 1rem; border-radius: 6px; background: #f8fafc; color: #020617; }
-.skip-link:focus { top: .5rem; }
-a:focus-visible { outline: 3px solid #38bdf8; outline-offset: 5px; }
-[id] { scroll-margin-top: 1.5rem; }
-main, section, article, .container-1300, .guardrail-table-wrapper { min-width: 0; }
-.hero-title-container { flex-wrap: wrap; gap: 1.2rem; }
-.hero-brand-crest { width: 66px; height: 66px; flex-shrink: 0; }
-.hero-title { font-size: clamp(2rem,4vw,3.2rem); letter-spacing: 1.5px; line-height: 1.2; max-width: 900px; }
-.hero-subtitle { max-width: 850px; margin: 0 auto 2rem; font-size: 1.2rem; color: var(--text-muted); line-height: 1.75; }
-.hero-tag, .section-tag, .hero-title, .section-title, .anatomy-title, .feature-title, .ip-footer, code { overflow-wrap: anywhere; }
-.jump-links a { text-transform: none; letter-spacing: .2px; }
-.clean-bullet-list li, .citation-abstract, .guardrail-table td { font-weight: 500; }
-.clean-bullet-list li { font-size: 1rem; }
-.section-summary { color: var(--text-muted); font-size: 1.1rem; line-height: 1.75; }
-.compiler-box, .challenge-box, .matrix-section-box { padding: 2.5rem; }
-.anatomy-grid, .resolution-grid, .pedigree-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.feature-grid-2x2 { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
-.anatomy-card, .resolution-card, .pedigree-card { padding: 1.6rem; }
-.feature-card { padding: 2rem; }
-.feature-card p, .insight-text { font-weight: 500; line-height: 1.75; }
-.reference-note { margin: 1.5rem auto; max-width: 1120px; padding: 1.2rem 1.4rem; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 8px; color: var(--text-muted); line-height: 1.75; text-align: left; }
-.reference-note strong { color: var(--text-main); }
-.evidence-chain { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; list-style: none; padding: 1rem; margin-top: 1.5rem; }
-.evidence-chain li { padding: .6rem .9rem; border: 1px solid #334155; border-radius: 6px; font-family: 'JetBrains Mono',monospace; font-size: .88rem; }
-.evidence-chain li span { color: #7dd3fc; margin-right: .4rem; }
-.measurement-box { margin-top: 2rem; padding: 1.5rem; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 8px; }
-.measurement-box h3 { font: 800 1.15rem 'Montserrat',sans-serif; margin-bottom: 1rem; }
-.measurement-box p { color: var(--text-muted); line-height: 1.75; margin-bottom: 1rem; }
-.guardrail-table { min-width: 0; table-layout: fixed; }
-.guardrail-table caption { text-align: left; padding: 1rem; color: var(--text-muted); font-size: .95rem; }
-.guardrail-table th, .guardrail-table td { padding: 1.1rem; overflow-wrap: anywhere; vertical-align: top; }
-.guardrail-table tbody th { font: 800 1rem 'Montserrat',sans-serif; color: #f8fafc; background: rgba(10,15,29,.95); border-bottom: 1px solid var(--border-base); text-transform: none; letter-spacing: normal; }
-.guardrail-table th:first-child { width: 19%; }
-.guardrail-table th:nth-child(2) { width: 25%; }
-.guardrail-table th:nth-child(3) { width: 28%; }
-.guardrail-table td p + p { margin-top: .7rem; }
-.status-legend { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
-.status-pill { display: inline-block; border: 1px solid #475569; border-radius: 5px; padding: .4rem .65rem; font: 700 .8rem 'JetBrains Mono',monospace; }
-.status-pill.pass { color: #6ee7b7; } .status-pill.fail { color: #fda4af; } .status-pill.pending { color: #fde68a; } .status-pill.error { color: #d8b4fe; }
-.footer-crest-wrapper { display: flex; justify-content: center; margin-bottom: 1rem; }
-.footer-brand-crest { width: 38px; height: 38px; }
-@media(max-width:1050px) {
- .anatomy-grid, .resolution-grid, .pedigree-grid, .feature-grid-2x2 { grid-template-columns: 1fr; }
- .compiler-box, .challenge-box, .matrix-section-box { padding: 1.75rem; }
+<!-- Google Analytics, with the existing opt-out preserved. -->
+<script>
+const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
+if (blockAnalytics) window['ga-disable-G-80NYKHYN3R'] = true;
+try {
+  if (blockAnalytics) localStorage.setItem('akcce_block_ga', 'true');
+  if (localStorage.getItem('akcce_block_ga') === 'true') {
+    window['ga-disable-G-80NYKHYN3R'] = true;
+  }
+} catch (error) {
+  // The query-string opt-out still works when storage is unavailable.
 }
-@media(max-width:760px) {
- .guardrail-table, .guardrail-table tbody, .guardrail-table tr, .guardrail-table td, .guardrail-table tbody th { display: block; width: 100%; }
- .guardrail-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; }
- .guardrail-table tr { padding: .6rem; border-bottom: 2px solid #334155; }
- .guardrail-table th:first-child, .guardrail-table th:nth-child(2), .guardrail-table th:nth-child(3) { width: 100%; }
- .guardrail-table tbody th { color: #7dd3fc; }
- .guardrail-table td::before { content: attr(data-label); display: block; font: 800 .85rem 'Montserrat',sans-serif; color: #c4b5fd; margin-bottom: .5rem; }
- .guardrail-table caption { display: block; }
-}
-@media(max-width:600px) {
- .hero { padding-left: 14px; padding-right: 14px; }
- .hero-brand-crest { width: 48px; height: 48px; }
- .hero-title { font-size: 1.85rem; }
- .hero-tag { font-size: .78rem; letter-spacing: 1px; }
- .hero-subtitle { font-size: 1.05rem; }
- .jump-links-container, .section-intro-box, .insight-box { padding: 1.3rem 1rem; }
- .jump-links { gap: .65rem; }
- .jump-links a { width: 100%; padding: .8rem; font-size: .86rem; }
- .stacked-section { padding: 40px 12px 15px; }
- .compiler-box, .challenge-box, .matrix-section-box { padding: 1.2rem .85rem; }
- .anatomy-card, .resolution-card, .pedigree-card, .feature-card { padding: 1.25rem; }
- .feature-concept-box, .mechanics-box, .citation-block { padding: 1.1rem; }
- .anatomy-grid, .resolution-grid, .pedigree-grid { gap: 1.2rem; }
- .feature-title { font-size: 1.25rem; }
- .reference-note { padding: 1rem; }
-}
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-80NYKHYN3R');
+</script>
 
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;
+  --ink:#f7f9fc;
+  --muted:#c4cfdf;
+  --line:#32495f;
+  --cyan:#70dfe9;
+  --blue:#a5c9ff;
+  --purple:#d9b7ff;
+  --green:#a3e6c3;
+  --head:'Montserrat',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:180px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+}
+a{color:var(--cyan);text-underline-offset:4px}
+a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+h1,h2,h3,h4,p,figure{margin:0}
+p+p{margin-top:16px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.3}
+h2{
+  font-size:clamp(1.7rem,2.7vw,2.45rem);
+  font-weight:800;
+  letter-spacing:-.035em;
+}
+h3{font-size:1.25rem;font-weight:750;margin-bottom:16px}
+h4{font-size:1.0625rem;margin-bottom:12px}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1280px,calc(100% - 64px));margin-inline:auto}
+.skip-link{
+  position:fixed;
+  top:10px;
+  left:10px;
+  transform:translateY(-200%);
+  background:#fff;
+  color:#000;
+  padding:10px;
+  z-index:1000;
+}
+.skip-link:focus{transform:none}
+
+/* Shared Counterweave navigation */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(0,0,0,.98);
+  border-bottom:1px solid #2b4056;
+}
+.header-top{display:flex;align-items:center;gap:22px;padding-block:14px 10px}
+.small-brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-decoration:none;
+  color:#fff;
+  font-family:var(--head);
+  font-size:1.25rem;
+  font-weight:800;
+}
+.small-mark{width:44px;display:flex}
+.small-mark svg{width:100%;height:auto}
+.header-credit{font-size:.875rem;color:var(--muted);margin-left:auto}
+.main-nav{padding-bottom:14px}
+.main-nav ul{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px 9px;
+  flex-wrap:wrap;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.main-nav a{
+  display:block;
+  font-size:.875rem;
+  line-height:1.4;
+  padding:7px 10px;
+  border:1px solid #28546a;
+  border-radius:4px;
+  background:#07151e;
+  text-decoration:none;
+  color:#c7e7f1;
+}
+.main-nav a:hover,.main-nav a[aria-current=page]{
+  border-color:#80d7e4;
+  background:#0d2631;
+  color:#fff;
+  box-shadow:0 0 15px #45c3dd18;
+}
+.menu-button{
+  display:none;
+  border:1px solid #7194a5;
+  border-radius:4px;
+  background:#071923;
+  color:#e2f2f6;
+  padding:8px 13px;
+  font-size:1rem;
+  font-weight:700;
+}
+
+/* Brand and introduction */
+.hero{
+  padding:62px 0 48px;
+  text-align:center;
+  background:radial-gradient(ellipse at 55% 0%,#0b304d85,transparent 68%);
+}
+.hero-brand{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:38px;
+  margin-bottom:46px;
+}
+.hero-mark{width:210px;flex:0 0 210px}
+.hero-mark svg{display:block;width:100%;height:auto}
+.brand-name{
+  font:850 clamp(3rem,6.7vw,5.8rem)/1.08 var(--head);
+  letter-spacing:-.05em;
+  text-align:left;
+}
+.brand-line{
+  font:650 clamp(1.125rem,1.8vw,1.5rem)/1.5 var(--head);
+  color:#a4e4ea;
+  margin-top:20px;
+  text-align:left;
+}
+.eyebrow,.label{
+  font:600 .875rem/1.6 var(--mono);
+  letter-spacing:.07em;
+  color:var(--cyan);
+  text-transform:uppercase;
+  margin-bottom:17px;
+}
+.hero h1{
+  font-size:clamp(2.1rem,4vw,3.5rem);
+  font-weight:850;
+  letter-spacing:-.035em;
+  max-width:1050px;
+  margin:0 auto 24px;
+}
+.hero-lead{
+  font:650 clamp(1.15rem,2vw,1.45rem)/1.6 var(--head);
+  color:#d7e6f5;
+  max-width:950px;
+  margin:auto;
+}
+.hero-copy{max-width:1080px;margin:28px auto 0;color:#d7e2ee}
+.actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:29px;
+}
+.button{
+  display:inline-block;
+  background:#124d68;
+  border:1px solid #74c9df;
+  color:#f6fcff;
+  border-radius:5px;
+  text-decoration:none;
+  padding:12px 19px;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.5;
+}
+.button:hover{background:#1b617d}
+.button.secondary{background:#091923;border-color:#517c92}
+.button.secondary:hover{background:#102b3a}
+.tether-definition{
+  max-width:1080px;
+  margin:37px auto 0;
+  text-align:left;
+  padding:26px 30px;
+  border:1px solid #47627d;
+  border-left:4px solid #9e8bdf;
+  background:#101323;
+  border-radius:6px;
+}
+.tether-definition h2{font-size:1.3rem;letter-spacing:0;margin-bottom:12px}
+.tether-definition p{font-size:1.0625rem;color:#d9def2}
+
+/* Section navigation and shared cards */
+.page-index{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 22px;
+  padding-block:23px;
+  border-top:1px solid #2a4054;
+  border-bottom:1px solid #2a4054;
+}
+.page-index span{
+  font:600 .875rem var(--mono);
+  color:#c3d1df;
+  text-transform:uppercase;
+}
+.page-index a{font-size:1rem}
+.section{padding-block:64px;border-bottom:1px solid #203141}
+.section-heading{max-width:1080px;margin-bottom:31px}
+.section-heading h2{margin-bottom:23px}
+.section-heading p:not(.eyebrow){color:#d0dce9}
+.cards{display:grid;gap:24px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards article{
+  border:1px solid #3d556c;
+  border-top:3px solid #6c9bc5;
+  border-radius:6px;
+  background:#08121e;
+  padding:26px;
+}
+.cards p{font-size:1.0625rem;color:#d2dfed}
+.cards .label{font-size:.875rem;color:var(--cyan)}
+.roles article:nth-child(2){border-top-color:#b89cde}
+.roles article:nth-child(2) .label{color:var(--purple)}
+.roles article:nth-child(3){border-top-color:#6dcbd4}
+
+/* Engineering workflow */
+.workflow{
+  margin-top:35px;
+  border:1px solid #3e667d;
+  border-radius:7px;
+  background:#06121d;
+  padding:28px;
+}
+.workflow>h3{margin-bottom:26px}
+.workflow-steps{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
+}
+.workflow-steps li{
+  position:relative;
+  border:1px solid #41647c;
+  border-top:3px solid #77bfdc;
+  border-radius:5px;
+  padding:21px;
+  background:linear-gradient(145deg,#10283c,#08131e);
+}
+.workflow-steps li:not(:last-child)::after{
+  content:'→';
+  position:absolute;
+  right:-19px;
+  top:42%;
+  color:#a0cfdf;
+}
+.workflow-steps li:last-child{border-top-color:#87cbaa}
+.workflow-steps h4{font-size:1.0625rem}
+.workflow-steps p:not(.label){font-size:1rem;color:#d0ddeb}
+.workflow figcaption{
+  border-top:1px solid #3a5268;
+  padding-top:20px;
+  margin-top:23px;
+  font-size:1rem;
+  color:#bfd0df;
+}
+.connection,.handover,.cross-cloud,.authority-note{
+  margin-top:30px;
+  padding:27px 30px;
+  border:1px solid #42556e;
+  border-left:4px solid #91a9cd;
+  border-radius:5px;
+  background:#0b1420;
+}
+.connection p,.handover p,.cross-cloud p,.authority-note p{
+  font-size:1.0625rem;
+  color:#d1dfed;
+}
+.handover{border-left-color:#aa95d2;background:#10121f}
+.connection-line{
+  margin-top:30px;
+  border-left:3px solid #63aabd;
+  padding:4px 0 4px 22px;
+  color:#d0dfe9;
+  font-size:1.0625rem;
+}
+.cross-cloud{border-left-color:#6ac5ca}
+.adversarial{
+  margin-top:30px;
+  border:1px solid #854556;
+  border-left:4px solid #df819a;
+  background:linear-gradient(145deg,#29121d,#100d14);
+  padding:28px 30px;
+  border-radius:6px;
+}
+.adversarial .eyebrow{color:#ffabc0}
+.adversarial h3{color:#ffccda}
+.adversarial p{font-size:1.0625rem;color:#f5cbd6}
+.adversarial a{color:#ffd5e0}
+.source{font-size:1rem!important;color:#c5d4e3;margin-top:23px}
+
+/* Four governance practices */
+.practices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.practice{
+  display:flex;
+  flex-direction:column;
+  background:#07151f;
+  border:1px solid #3c6577;
+  border-top:3px solid #73cfdb;
+  border-radius:6px;
+  padding:28px;
+}
+.practice:nth-child(2){
+  background:#14121d;
+  border-color:#665577;
+  border-top-color:#c5a0ed;
+}
+.practice:nth-child(3){
+  background:#0b1423;
+  border-color:#4d6280;
+  border-top-color:#8baee4;
+}
+.practice:nth-child(4){
+  background:#141222;
+  border-color:#64567d;
+  border-top-color:#a798dd;
+}
+.practice p:not(.label){font-size:1.0625rem;color:#d3e0ed}
+.practice>p:last-of-type{margin-bottom:23px}
+.citation{margin-top:auto;border-top:1px solid #466075;padding-top:20px}
+.citation>a{font-weight:650;font-size:1rem}
+.citation p{font-size:1rem!important;margin-top:12px;color:#becddd!important}
+
+/* Guardrails */
+.table-frame{border:1px solid #456078;border-radius:6px;overflow:hidden}
+.guardrail-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#08121d;
+  text-align:left;
+  font-size:1rem;
+  line-height:1.65;
+  table-layout:fixed;
+}
+.guardrail-table caption{
+  text-align:left;
+  background:#0e2233;
+  padding:19px 22px;
+  color:#cee0ef;
+}
+.guardrail-table th,.guardrail-table td{
+  padding:21px 22px;
+  vertical-align:top;
+  border-top:1px solid #3b5268;
+}
+.guardrail-table thead th{
+  background:#112a3d;
+  color:#b3e2f3;
+  font-size:.9375rem;
+}
+.guardrail-table thead th:first-child{width:21%}
+.guardrail-table tbody th{font-weight:700;color:#d8eaff}
+.guardrail-table td{border-left:1px solid #2f465b;color:#d2dfec}
+.guardrail-table tbody tr:nth-child(even){background:#0d1826}
+.authority-note{border-left-color:#ac91d2}
+.operational-notes{margin-top:30px}
+.operational-notes article{border-top-color:#a59acb}
+
+/* Evidence and improvement */
+.evidence-cards article{
+  border-color:#3e6558;
+  border-top-color:#8cd6b4;
+  background:#081a15;
+}
+.evidence-cards h3{color:#b9eed6}
+.statuses{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-top:26px;
+}
+.statuses p{
+  margin:0;
+  padding:18px;
+  border:1px solid #3c6952;
+  border-radius:5px;
+  background:#0b1c15;
+}
+.statuses strong,.statuses span{display:block}
+.statuses strong{
+  font:700 .9375rem var(--mono);
+  color:#a9e8c6;
+  margin-bottom:11px;
+}
+.statuses span{font-size:1rem;color:#d6e4de}
+.statuses p:nth-child(2){border-color:#794653;background:#24141a}
+.statuses p:nth-child(2) strong{color:#ffb7c5}
+.statuses p:nth-child(n+3){border-color:#77603a;background:#211b11}
+.statuses p:nth-child(n+3) strong{color:#efcf93}
+.measurement{
+  margin-top:32px;
+  padding:28px;
+  border:1px solid #66537d;
+  border-top:3px solid #b298d9;
+  border-radius:6px;
+  background:#100f1c;
+}
+.measurement>h3{margin-bottom:24px}
+.measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.measure-grid section{border-left:2px solid #806a9d;padding-left:20px}
+.measure-grid p,.measurement>p{font-size:1.0625rem;color:#d4d9e9}
+.measurement>p{margin-top:25px}
+.manual-reference{font-size:1rem;color:#c0d0df;margin-top:30px}
+.closing{
+  margin-top:32px;
+  padding:28px;
+  border:1px solid #355973;
+  background:#091520;
+  border-radius:5px;
+}
+.closing .actions{justify-content:flex-start;margin-top:22px}
+.site-footer{
+  display:flex;
+  gap:40px;
+  justify-content:space-between;
+  padding-block:35px 40px;
+}
+.site-footer strong{font:800 1.2rem/1.4 var(--head)}
+.site-footer p{font-size:.875rem;color:#b9c7d7;max-width:550px;margin-top:8px}
+
+/* Responsive layouts */
+@media(max-width:1050px){
+  .hero-brand{gap:25px}
+  .hero-mark{width:155px;flex-basis:155px}
+  .brand-name{font-size:clamp(2.5rem,6.7vw,5rem)}
+  .three{grid-template-columns:1fr}
+  .workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow-steps li:nth-child(2)::after{content:none}
+  .measure-grid{grid-template-columns:1fr}
+  .guardrail-table th,.guardrail-table td{padding:17px}
+}
+@media(max-width:1000px){
+  html{scroll-padding-top:98px}
+  .header-top{padding-block:14px}
+  .header-credit{display:none}
+  .menu-button{margin-left:auto}
+  .js .menu-button{display:block}
+  .js .main-nav{display:none}
+  .js .main-nav.is-open{display:block;max-height:65vh;overflow:auto}
+  .main-nav ul{justify-content:flex-start}
+  .main-nav a{font-size:1rem}
+  .hero{padding-top:40px}
+  .hero-brand{flex-direction:column;gap:22px}
+  .hero-mark{width:180px;flex-basis:auto}
+  .brand-name,.brand-line{text-align:center}
+  .brand-line{max-width:620px}
+  .practices{grid-template-columns:1fr}
+  .site-footer{flex-direction:column;gap:24px}
+}
+@media(max-width:850px){
+  .guardrail-table,
+  .guardrail-table caption,
+  .guardrail-table tbody,
+  .guardrail-table tr,
+  .guardrail-table th,
+  .guardrail-table td{
+    display:block;
+    width:100%;
+    min-width:0;
+  }
+  .guardrail-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  .guardrail-table tr{padding:8px 0 16px;border-top:1px solid #4c6880}
+  .guardrail-table tbody th{padding:17px 22px 8px;border:0;font-size:1.125rem}
+  .guardrail-table td{border:0;padding:10px 22px}
+  .guardrail-table td::before{
+    content:attr(data-label);
+    display:block;
+    margin-bottom:8px;
+    color:#a8dcea;
+    font-size:.875rem;
+    font-weight:700;
+  }
+  .statuses{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding-block:34px}
+  .hero-brand{margin-bottom:35px}
+  .brand-name{font-size:clamp(2.1rem,10.3vw,3.7rem)}
+  .brand-line{font-size:1.125rem;margin-top:16px}
+  .hero h1{font-size:2.1rem}
+  .hero-lead{font-size:1.15rem}
+  .hero-copy{text-align:left}
+  .hero-copy p{font-size:1.0625rem}
+  .tether-definition{padding:23px 21px}
+  .page-index{gap:12px 20px}
+  .page-index span{flex-basis:100%}
+  .section{padding-block:43px}
+  .cards article,.practice,.workflow,.connection,.handover,.cross-cloud,
+  .authority-note,.adversarial,.measurement,.closing{padding:24px 21px}
+  .workflow-steps{grid-template-columns:1fr;gap:20px}
+  .workflow-steps li::after{display:none}
+  .workflow-steps li{padding:21px}
+  .source a,.manual-reference a{overflow-wrap:anywhere}
+  .statuses{grid-template-columns:1fr}
+  .button{font-size:1rem}
+  .closing .actions{align-items:stretch}
+  .site-footer{padding-block:30px}
+}
+@media(max-width:380px){
+  .header-top{gap:10px}
+  .small-brand{font-size:1.0625rem;gap:8px}
+  .small-mark{width:34px;flex:0 0 34px}
+  .menu-button{font-size:.875rem;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#172b3a;font-size:11pt}
+  .site-header,.page-index,.actions,.skip-link{display:none}
+  .wrap{width:100%}
+  .hero{padding:20px 0;background:#fff}
+  .hero-mark{width:120px;flex-basis:120px}
+  .brand-name{font-size:32pt}
+  .hero h1{font-size:27pt}
+  .section{padding-block:24px}
+  .cards,.practices,.workflow-steps,.measure-grid{grid-template-columns:1fr}
+  .hero-copy p,.hero-lead,.brand-line,.label,.eyebrow,.section p,.cards p,
+  .practice p,.citation p,.workflow p,.workflow figcaption,.guardrail-table td,
+  .guardrail-table th,.adversarial h3,.adversarial p,.adversarial a,
+  .evidence-cards h3,.statuses strong,.statuses span{color:#172b3a!important}
+  .cards article,.practice,.workflow,.workflow-steps li,.tether-definition,
+  .connection,.handover,.cross-cloud,.authority-note,.adversarial,.measurement,
+  .closing,.statuses p,.guardrail-table,.guardrail-table caption,
+  .guardrail-table thead th,.guardrail-table tbody tr:nth-child(even){
+    background:#fff!important;
+  }
+  .workflow-steps li::after{display:none}
+  .guardrail-table{font-size:9pt}
+  .guardrail-table td,.guardrail-table th{padding:10px}
+  .section h2,.section h3{break-after:avoid}
+  .site-footer p{color:#172b3a}
+}
 </style>
 </head>
 
-<body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation">
-        <ul class="nav-links">
-            <li>
-<a href="index.html">Home</a>
-</li>
-            <li>
-<a href="autonomous-systems.html">Autonomous Systems</a>
-</li>
-            <li>
-<a href="kill-chain.html">The Adversarial Kill Chain</a>
-</li>
-            <li>
-<a href="blueprint.html">7-Phase Counter-Engineering Blueprint</a>
-</li>
-            <li>
-<a href="ai-systems-engineering.html" class="active-link" aria-current="page">Tethered AI Systems Engineering</a>
-</li>
-            <li>
-<a href="architectural.html">Exploit-Level Pipeline Architecture</a>
-</li>
-            <li>
-<a href="workflow-portfolio.html">Counter-Engineering Demonstrations</a>
-</li>
-            <li>
-<a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a>
-</li>
-            <li>
-<a href="glossary.html">26-Variable System Glossary</a>
-</li>
-            <li>
-<a href="contact.html">Contact</a>
-</li>
-        </ul>
-    </nav>
-<main id="main-content">
-<header class="hero">
-<span class="hero-tag">[DESIGN EXPLANATION :: HUMAN-GOVERNED MACHINE IDENTITY ENGINEERING]</span>
-<div class="hero-title-container"><svg class="hero-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Adversarial Kill-Chain Counter-Engineering 4-Chevron Crest">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <!-- Gate 1: Gunmetal Bevel -->
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <!-- Gate 2: Cobalt Bevel -->
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <!-- Gate 3: Electric Cyan Bevel -->
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <!-- Gate 4: Crimson Bevel -->
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg><h1 class="hero-title">Tethered AI Systems Engineering</h1></div>
-<p class="hero-subtitle">Structured assistance for discovery, reviewed configuration, access testing and operational evidence.</p>
-<div class="section-intro-box"><p class="intro-lead-sentence">The System Directive is a reusable engineering protocol for working with an AI assistant on machine identity configurations.</p><ul class="clean-bullet-list"><li><span class="bullet-lead">Practical purpose:</span> Make deployment context, trust assumptions, permissions, human decisions and validation results explicit. This helps produce work that an engineer can inspect and reproduce.</li><li><span class="bullet-lead">Three distinct responsibilities:</span> The assistant proposes and explains; the engineer reviews and authorizes; execution tools and cloud services enforce configured access restrictions.</li><li><span class="bullet-lead">Scope of this page:</span> The sections below describe design intent and required review practices. Actual support and security outcomes depend on the implementation and tests for each configuration.</li></ul></div>
-<div class="jump-links-container"><p class="jump-links-intro">Explore the design and its implementation requirements:</p><div class="jump-links"><a href="#classification">1. Workflow anatomy</a><a href="#operational-challenge">2. Complexity and validation</a><a href="#agentic-patterns">3. Research and risk guidance</a><a href="#translation-matrix">4. Five guardrails</a></div></div>
-<aside class="insight-box"><h2 class="insight-header">What “Tethered” Means</h2><p class="insight-text">Use the model’s speed inside an explicit review process. The directive supplies instructions and checkpoints; it becomes part of a technically controlled workflow when the surrounding tools implement scoped access, approval checks, persisted state and evidence collection.</p></aside>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-top wrap">
+    <a class="small-brand" href="index.html" aria-label="Counterweave home">
+      <span class="small-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false">
+          <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
+          <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
+          <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
+          <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
+        </svg>
+      </span>
+      <span>Counterweave</span>
+    </a>
+    <span class="header-credit">by Intelligent Architecture</span>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Pages</button>
+  </div>
+
+  <nav id="main-nav" class="main-nav wrap" aria-label="Website pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="autonomous-systems.html">Autonomous Systems</a></li>
+      <li><a href="kill-chain.html">The Adversarial Kill Chain</a></li>
+      <li><a href="blueprint.html">Seven-Phase Blueprint</a></li>
+      <li><a href="ai-systems-engineering.html" aria-current="page">Tethered AI Systems Engineering</a></li>
+      <li><a href="architectural.html">Pipeline Architecture</a></li>
+      <li><a href="workflow-portfolio.html">Demonstrations</a></li>
+      <li><a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a></li>
+      <li><a href="glossary.html">System Glossary</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 </header>
-<section class="stacked-section" id="classification" aria-labelledby="anatomy-title"><div class="container-1300 compiler-box">
-<header class="section-header-block"><span class="section-tag">[SECTION 01 :: WORKFLOW, AUTHORITY & EVIDENCE]</span><h2 class="section-title" id="anatomy-title">Anatomy of the Engineering Workflow</h2><p class="section-summary">Three complementary layers help turn a deployment request into a reviewable change and an evidence record. Each layer has a distinct responsibility.</p></header>
-<div class="anatomy-grid">
-<article class="anatomy-card "><span class="anatomy-tag">[LAYER 01 :: STRUCTURED ASSISTANCE]</span><h3 class="anatomy-title">The AI Co-Pilot</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Discover before proposing:</span> Draft read-only queries to identify the active cloud context, workload issuer, trust claims and target resource. Record the source and unresolved assumptions. Discovery results still need interpretation.</li><li><span class="bullet-lead">Make changes reviewable:</span> Propose cloud-specific configuration, execution commands and expected results. Treat repository text, tool output and error messages as input data rather than authorization to change the task.</li><li><span class="bullet-lead">Declare execution capability:</span> In advisory chat, the engineer runs commands. In a tool-enabled integration, available tools and credentials determine actual access; a prompt cannot revoke that access.</li></ul></article>
-<article class="anatomy-card purple"><span class="anatomy-tag">[LAYER 02 :: REVIEW PROTOCOL]</span><h3 class="anatomy-title">The System Directive</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Organize seven phases:</span> Structure intake, federation discovery, payload review, access testing, audit evidence, repository handoff and lessons learned. Human checkpoints identify the next approved action.</li><li><span class="bullet-lead">Keep the baseline visible:</span> Review Boundary, Identity, Federation and Access together with the five guardrails below. Track pending inputs, exceptions and changes to the approved plan.</li><li><span class="bullet-lead">Persist state where needed:</span> Chat labels and self-checks are procedural aids. A separate workflow service must store run state and validate transitions if machine-enforced gates are required.</li></ul></article>
-<article class="anatomy-card green"><span class="anatomy-tag">[LAYER 03 :: IMPLEMENTATION & RESULTS]</span><h3 class="anatomy-title">The Control and Evidence Layer</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Enforce at execution:</span> Use scoped cloud identities, protected repositories, policy checks and approvals on the execution path. Bind approval to the reviewed artifact and require a new review when it changes.</li><li><span class="bullet-lead">Test specific boundaries:</span> Run an intended operation and meaningful denied cases. Distinguish authentication failure, authorization denial, network error and missing resource.</li><li><span class="bullet-lead">Retain attributable records:</span> Link the baseline, deployed revision, run output, identity, resource and time window. Markdown summaries support review; they are editable records unless separate integrity controls are implemented.</li></ul></article>
-</div>
-<ol class="evidence-chain" aria-label="Review sequence"><li><span>01</span>Discover</li><li><span>02</span>Review</li><li><span>03</span>Approve</li><li><span>04</span>Execute</li><li><span>05</span>Verify</li><li><span>06</span>Retain evidence</li></ol>
-<aside class="reference-note"><strong>Where “tethering” becomes enforceable:</strong> The directive communicates the rules. Authorization checks in the execution tools and cloud services enforce them. A chat response saying <code>[STRICT HALT]</code> is a request to pause, not an independent technical barrier.</aside>
-</div></section>
-<section class="stacked-section" id="operational-challenge" aria-labelledby="challenge-title"><div class="challenge-box">
-<header class="section-header-block"><span class="section-tag">[SECTION 02 :: COMPLEXITY & VALIDATION]</span><h2 class="section-title" id="challenge-title">Reduce Ambiguity. Measure the Result.</h2><p class="section-summary">Machine identity configuration spans trust, permissions, deployment state and runtime behavior. The workflow makes those dependencies explicit so engineers can review and test them systematically.</p></header>
-<div class="resolution-grid">
-<article class="resolution-card"><span class="resolution-tag">[CONTROL 01 :: DEFINE THE BUILD]</span><h3 class="resolution-title">Lock the Scope</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Five intake coordinates:</span> Identify the cloud boundary, target resource, execution agent, existing or new infrastructure, and deployment tool. Add an accountable owner, environment and recovery plan.</li><li><span class="bullet-lead">Cloud-specific branches:</span> AWS, Entra ID/Azure and Google Cloud have different policy models, claim handling, limits and logging. Shared workflow structure does not establish equivalent implementation or tested coverage.</li><li><span class="bullet-lead">Show supported coverage:</span> Describe combinations as planned, implemented or tested, with links to matching artifacts. A product of option counts is not evidence that every combination works.</li></ul></article>
-<article class="resolution-card purple"><span class="resolution-tag">[CONTROL 02 :: CHECK ASSUMPTIONS]</span><h3 class="resolution-title">Use Observable Inputs</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Resolve real context:</span> Read identifiers from authorized APIs and verify the active account and intended environment. Never invent deployment coordinates. Keep secret values out of shared transcripts.</li><li><span class="bullet-lead">Review trust end to end:</span> Compare the actual issuer, audience and subject against the relying party’s policy. Review who can change the source repository, workflow, environment or service account that supplies those claims.</li><li><span class="bullet-lead">Recheck after changes:</span> A successful lookup captures a point in time. Reassess dependencies, effective permissions and the proposed plan when the environment changes.</li></ul></article>
-<article class="resolution-card green"><span class="resolution-tag">[CONTROL 03 :: BOUND THE REPAIR LOOP]</span><h3 class="resolution-title">Diagnose with Evidence</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">One defect, one hypothesis:</span> Record the error, affected artifact, proposed cause, test and result. Preserve the last reviewed baseline and inspect each change before execution.</li><li><span class="bullet-lead">Use a review budget:</span> The original fourth-iteration halt is a chosen operating policy. Stop earlier for destructive changes, privilege expansion or evidence that contradicts the hypothesis.</li><li><span class="bullet-lead">Maintain tested lessons:</span> Review fixes before changing the directive or templates. Version the result, test regressions, and revise or retire obsolete rules. A longer prompt does not establish better security.</li></ul></article>
-</div>
-<div class="measurement-box"><h3>Evaluate improvement against a defined baseline</h3><p>Compare the directive with a documented baseline workflow on the same representative tasks, model versions, tool permissions and review criteria. Repeat trials and report sample size, task difficulty and uncertainty.</p><ul class="clean-bullet-list"><li><span class="bullet-lead">Configuration quality:</span> Measure incorrect trust claims, excessive grants, unintended plan changes and defects missed by review. Include safe failure when required inputs are absent.</li><li><span class="bullet-lead">Boundary behavior:</span> Count expected allow and deny outcomes separately. Verify the denial reason; an unavailable endpoint or invalid credential does not prove least privilege.</li><li><span class="bullet-lead">Operational usefulness:</span> Track completion time, human review effort, diagnostic attempts and evidence completeness. Separate a working deployment from an independently reviewed security outcome.</li></ul></div>
-<aside class="reference-note"><strong>No measured reliability percentage is claimed here.</strong> The earlier <code>0.85¹⁰ ≈ 19.7%</code> example assumes ten independent steps with an identical, unmeasured success probability. The arithmetic cannot establish this workflow’s reliability. Verifying inputs also does not make downstream configuration, review or tests infallible.</aside>
-</div></section>
-<section class="stacked-section" id="agentic-patterns" aria-labelledby="patterns-title"><div class="container-1300">
-<header class="section-header-block"><span class="section-tag">[SECTION 03 :: RESEARCH & RISK GUIDANCE]</span><h2 class="section-title" id="patterns-title">Four Practices Informing the Design</h2><p class="section-summary">These references inform engineering choices. They include research, a security risk taxonomy and risk-management guidance; citing them does not certify this implementation or validate every design choice.</p></header>
-<div class="feature-grid-2x2">
-<article class="feature-card cyan"><span class="pillar-tag">[PRACTICE 01 :: EXTERNAL OBSERVATIONS]</span><h3 class="feature-title">1. Evidence-Grounded Iteration</h3><div class="feature-concept-box"><p>Use observations to check assumptions and update a proposed action. External data can improve an answer while remaining incomplete, stale or misinterpreted.</p></div><div class="mechanics-box"><span class="mechanics-label">Application to this workflow</span><ul class="clean-bullet-list"><li><span class="bullet-lead">Discovery:</span> Request targeted read-only API queries and explain which fact each output establishes. Distinguish observed values from inferred conclusions.</li><li><span class="bullet-lead">Troubleshooting:</span> Summarize the hypothesis, supporting observations, uncertainty and next test. Preserve enough context for a reviewer to evaluate the change.</li></ul></div><div class="citation-block"><span class="citation-header">Source and scope</span><span class="citation-title">ReAct: Synergizing Reasoning and Acting in Language Models</span><p class="citation-abstract">Yao et al. study interleaved reasoning and actions on specified benchmarks. Those results support exploration of observation-driven workflows; they do not prove that CLI lookups eliminate hallucination in cloud deployments.</p><a class="inline-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">Read the primary source ↗</a></div></article>
-<article class="feature-card red"><span class="pillar-tag">[PRACTICE 02 :: EXECUTION AUTHORITY]</span><h3 class="feature-title">2. Bounded Permissions and Autonomy</h3><div class="feature-concept-box"><p>Restrict the functions and permissions available to an assistant. Place authorization checks on each execution path and require appropriate approval for consequential changes.</p></div><div class="mechanics-box"><span class="mechanics-label">Application to this workflow</span><ul class="clean-bullet-list"><li><span class="bullet-lead">Advisory mode:</span> Keep cloud execution with the engineer when using the directive as a chat prompt. Review generated commands before running them.</li><li><span class="bullet-lead">Tool-enabled mode:</span> Use narrowly scoped tools and credentials, independently checked requests, recorded approvals and monitored execution. Avoid granting open-ended administrative access to resolve a failed operation.</li></ul></div><div class="citation-block"><span class="citation-header">Source and scope</span><span class="citation-title">OWASP LLM06:2025 — Excessive Agency</span><p class="citation-abstract">OWASP describes risks from excessive functionality, permissions and autonomy. Its mitigation guidance places authorization in tools or downstream services. The earlier LLM08 label refers to the older 2023–24 edition.</p><a class="inline-link" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">Read the primary source ↗</a></div></article>
-<article class="feature-card blue"><span class="pillar-tag">[PRACTICE 03 :: ACCOUNTABLE REVIEW]</span><h3 class="feature-title">3. Human Roles and Risk-Based Gates</h3><div class="feature-concept-box"><p>Define who owns the identity, who reviews changes, who can execute them and who can accept an exception. Give the reviewer concrete evidence and a specific decision.</p></div><div class="mechanics-box"><span class="mechanics-label">Application to this workflow</span><ul class="clean-bullet-list"><li><span class="bullet-lead">Before execution:</span> Review target context, trust policy, effective permissions, proposed changes and recovery options. Identify any exception owner, scope and expiration.</li><li><span class="bullet-lead">During operation:</span> Record decisions and unresolved findings. Adjust approval depth to the change’s impact and the organization’s policy rather than assuming every action needs the same ceremony.</li></ul></div><div class="citation-block"><span class="citation-header">Source and scope</span><span class="citation-title">NIST AI RMF 1.0 — Appendix C</span><p class="citation-abstract">NIST discusses explicit human–AI roles and responsibilities across different degrees of autonomy. This is risk-management guidance, not a universal requirement to approve every chat step, and this page makes no certification claim.</p><a class="inline-link" href="https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/" target="_blank" rel="noopener noreferrer">Read the primary source ↗</a></div></article>
-<article class="feature-card purple"><span class="pillar-tag">[PRACTICE 04 :: DIAGNOSTICS & LEARNING]</span><h3 class="feature-title">4. Bounded Troubleshooting</h3><div class="feature-concept-box"><p>Use limited, observable experiments and escalate when the next attempt is no longer justified. Retain the result so future changes can be tested against it.</p></div><div class="mechanics-box"><span class="mechanics-label">Application to this workflow</span><ul class="clean-bullet-list"><li><span class="bullet-lead">Escalation:</span> A failed-attempt budget can prompt reassessment. Review error changes, alternative causes, blast radius and recovery rather than inventing a numerical probability of success.</li><li><span class="bullet-lead">Learning:</span> Track verified fixes and failed assumptions. Test directive and template revisions against prior defects, including cases where the correct response is to stop.</li></ul></div><div class="citation-block"><span class="citation-header">Source and scope</span><span class="citation-title">A Survey on Hallucination in Large Language Models — Huang et al.</span><p class="citation-abstract">The survey reviews causes, detection, mitigation and unresolved limitations. It is context for validation work, not evidence that a fourth-iteration halt is optimal or that a prompt can guarantee permanent self-correction.</p><a class="inline-link" href="https://arxiv.org/abs/2311.05232" target="_blank" rel="noopener noreferrer">Read the primary source ↗</a></div></article>
-</div>
-<aside class="reference-note"><strong>Standards claims need a separate mapping.</strong> An assessment against ISO/IEC 42001 or a systems-engineering lifecycle standard would require a defined scope, applicable requirements and implementation evidence. This page describes design influences and does not assert conformance, endorsement or certification.</aside>
-</div></section>
-<section class="stacked-section" id="translation-matrix" aria-labelledby="matrix-title"><div class="matrix-section-box">
-<header class="section-header-block"><span class="section-tag">[SECTION 04 :: INSTRUCTIONS → CONTROLS → EVIDENCE]</span><h2 class="section-title" id="matrix-title">The Five Enterprise Guardrails</h2><p class="section-summary">The matrix separates an instruction from the control that must implement it and the evidence needed to evaluate the result. It is a review specification, not a completed audit.</p></header>
-<div class="guardrail-table-wrapper"><table class="guardrail-table"><caption>Required review areas for each implemented configuration. No deployment-specific result is assigned by this page.</caption><thead><tr><th scope="col">Guardrail</th><th scope="col">Directive / review instruction</th><th scope="col">Implementation control</th><th scope="col">Evidence and limits</th></tr></thead><tbody><tr><th scope="row">1. Credential and Data Handling</th><td data-label="Directive / review instruction">Prefer workload federation where appropriate; discover identifiers without asking for secrets; minimize sensitive data in chat, files and logs.</td><td data-label="Implementation control">Use the platform’s secret store, scoped credentials, protected state and supported secure input. Configure duration and credential retirement for the actual identity platform.</td><td data-label="Evidence and limits">Inspect credential inventory, trust and session settings, secret handling and logs. Federation reduces reliance on stored credentials for that path; it does not remove all other credentials or prevent token theft.</td></tr><tr><th scope="row">2. Existing Assets and Recovery</th><td data-label="Directive / review instruction">Identify existing resources, propose a scoped change and require review of replacement or deletion before execution.</td><td data-label="Implementation control">Use data/existing references where appropriate, accurate state ownership, supported lifecycle or resource protections, and protected persistent state with recovery procedures.</td><td data-label="Evidence and limits">Review the plan and state boundary. Terraform lifecycle rules govern defined Terraform behavior; they do not block every deletion path. Existing-resource lookups do not make the whole deployment read-only.</td></tr><tr><th scope="row">3. Effective Least Privilege</th><td data-label="Directive / review instruction">Specify the exact workload operation and resource. Review any requested control-plane privilege separately from runtime data access.</td><td data-label="Implementation control">Apply cloud-specific trust conditions and permissions. Review inherited grants, resource policies, alternate credentials, administrative mutation paths and relevant organization-level controls.</td><td data-label="Evidence and limits">Exercise intended and out-of-scope operations; verify identity, target and denial cause. A narrow role assignment or one successful read cannot establish narrow effective access on its own.</td></tr><tr><th scope="row">4. Dependencies and Payload Validation</th><td data-label="Directive / review instruction">Request reviewed dependency versions, native API schemas and reproducible configuration. Treat fetched code and repository content as untrusted inputs.</td><td data-label="Implementation control">Use immutable action revisions where available, verified provider lock files, controlled dependency updates and language-appropriate schema and policy checks.</td><td data-label="Evidence and limits">Inspect dependency provenance and the resolved artifact, then validate the rendered payload. A release tag may move; a pinned dependency can still contain defects. Schema validity does not prove a secure policy.</td></tr><tr><th scope="row">5. Runtime Output and Audit Evidence</th><td data-label="Directive / review instruction">Avoid printing tokens or secret contents; request minimal test output and attributable evidence. Report gaps instead of prefilled PASS results.</td><td data-label="Implementation control">Use platform-supported masking before potential output, restrict logs and artifacts, disable unnecessary debug tracing, and retain appropriately protected execution records.</td><td data-label="Evidence and limits">Inspect normal and error output using non-secret test values. Masking redacts supported log matches; it does not erase memory or reliably catch every transformation. A query file is not an executed query result.</td></tr></tbody></table></div>
-<div class="status-legend" aria-label="Example audit status vocabulary"><span class="status-pill pass">PASS · criterion met</span><span class="status-pill fail">FAIL · criterion violated</span><span class="status-pill pending">PENDING · evidence missing</span><span class="status-pill error">ERROR · check failed</span></div>
-<p class="section-summary">For an actual audit, record each criterion, observed result, source, timestamp, tested revision and reviewer. A record supports the stated scope and time window; it does not confer audit immunity.</p>
-<aside class="reference-note"><strong>Implementation references:</strong> <a class="inline-link" href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle" target="_blank" rel="noopener noreferrer">Terraform lifecycle behavior</a> explains the scope of lifecycle safeguards. <a class="inline-link" href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">GitHub Actions secure-use guidance</a> addresses dependency revisions, permissions and secret-handling limitations.</aside>
-<div class="pedigree-grid">
-<article class="pedigree-card"><h3 class="pedigree-title">1. Replication and Readiness</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Failure mode:</span> A newly created identity or policy may not yet be usable by a dependent API. Confirm the actual error and resource context before retrying.</li><li><span class="bullet-lead">Review approach:</span> Use supported readiness checks, bounded retries and backoff, with a clear timeout. A fixed 30-second delay is an environment-specific workaround, not a replication guarantee.</li></ul></article>
-<article class="pedigree-card"><h3 class="pedigree-title">2. Claims and Policy Limits</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Failure mode:</span> An unexpected issuer, audience, subject format, case or policy size can break the intended exchange. Claim formats and policy limits vary by cloud and workload source.</li><li><span class="bullet-lead">Review approach:</span> Inspect actual claims and the applicable provider schema. Review repository and environment protections. Choose network ranges and partitioning against documented limits; a universal 90-subnet rule can omit required coverage.</li></ul></article>
-<article class="pedigree-card"><h3 class="pedigree-title">3. Authorization and Log Delays</h3><ul class="clean-bullet-list"><li><span class="bullet-lead">Failure mode:</span> Policy propagation and log ingestion can delay observations. Missing MFA context, authorization and network errors need separate diagnoses.</li><li><span class="bullet-lead">Review approach:</span> Read back policy, test the intended operation and retain attributable logs when available. Metrics are supporting signals. Use an approved authentication flow; do not assume the portal or device code universally fixes an authorization failure.</li></ul></article>
-</div>
-<div class="measurement-box"><h3>A repeatable portfolio workflow</h3><p>Publish a clearly scoped example with its threat assumptions, reviewed configuration, allow/deny tests, recorded failures and residual risks. Expand the tested coverage as new cloud branches are implemented.</p><p>Use the <a class="inline-link" href="blueprint.html">seven-phase blueprint</a> to follow the process, the <a class="inline-link" href="workflow-portfolio.html">demonstrations</a> to inspect implementation evidence, and the <a class="inline-link" href="glossary.html">glossary</a> for project terminology.</p></div>
-</div></section>
-</main><footer class="ip-footer">
-        <div class="footer-crest-wrapper">
-            <svg class="footer-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-brand">
+        <div class="hero-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false">
+            <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
+            <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
+            <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
+            <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
+          </svg>
         </div>
-        <strong>&copy; 2026 Steven Tuschman | Adversarial Kill-Chain Counter-Engineering&trade; (adversarialkillchaincounterengineering.com). All Rights Reserved.</strong>
-<br>
-        The Adversarial Kill-Chain Counter-Engineering State Machine, Sequential Kill-Chain Counter-Engineering Protocol, Execution Triad governance model, Four Architectural Gates of Machine Identity, Five Enterprise Guardrails, Build Coordinate Matrix, and 26-Variable System Glossary are proprietary intellectual property. Unauthorized reproduction, distribution, or commercial adaptation is strictly prohibited.
-    </footer>
-</body></html>
+        <div>
+          <p class="brand-name">Counterweave</p>
+          <p class="brand-line">AI systems engineering for machine identity security</p>
+        </div>
+      </div>
+
+      <p class="eyebrow">The engineering behind the configuration</p>
+      <h1 id="page-title">Tethered AI Systems Engineering</h1>
+      <p class="hero-lead">Use AI to prepare complex work. Keep its authority, decisions and evidence connected.</p>
+
+      <div class="hero-copy">
+        <p>Machine identity security requires more than correctly written configuration files. Someone must establish the required access, confirm the environment, review the proposed settings and determine whether the installed rules behave as intended.</p>
+        <p><strong>Counterweave organizes that entire relationship.</strong> The System Directive gives AI assistants a repeatable procedure. The engineer directs and reviews the work. Execution tools and cloud services apply their configured restrictions. Recorded results connect the requirement to the configuration and its tests.</p>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="#classification">Follow the engineering workflow</a>
+        <a class="button secondary" href="#translation-matrix">Examine the five guardrails</a>
+      </div>
+
+      <aside class="tether-definition">
+        <h2>What “tethered” means</h2>
+        <p>AI preparation and analysis stay tied to an agreed task, confirmed facts, defined execution authority and observable results. The written procedure supplies the instructions. Human review and separately implemented technical controls give those instructions practical effect.</p>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="page-index wrap" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#classification">Responsibilities and workflow</a>
+    <a href="#operational-challenge">Discovery and repair</a>
+    <a href="#agentic-patterns">Four governance practices</a>
+    <a href="#translation-matrix">Five guardrails</a>
+    <a href="#evidence-and-improvement">Evidence and improvement</a>
+  </nav>
+
+  <section class="section" id="classification" aria-labelledby="anatomy-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Workflow, authority and evidence</p>
+        <h2 id="anatomy-title">The engineer, the procedure and the AI have different responsibilities.</h2>
+        <p>A useful AI engineering system makes those responsibilities visible. It also identifies the tool or service that actually performs each action. Preparing a command, authorizing it and executing it are separate events.</p>
+      </div>
+
+      <div class="cards three roles">
+        <article>
+          <p class="label">Accountable human</p>
+          <h3>The Architect</h3>
+          <p>The Architect is the engineer or accountable team directing the work. The Architect defines scope, reviews proposed changes and accepts results against the agreed criteria.</p>
+          <p>Execution may belong to that engineer or another authorized operator. The project names who can act and who must review the action.</p>
+        </article>
+
+        <article>
+          <p class="label">Versioned procedure</p>
+          <h3>The System Directive</h3>
+          <p>The System Directive defines the sequence, required inputs, checks and operating rules. It organizes discovery, configuration, testing, evidence, repair and handover.</p>
+          <p>It keeps missing facts, exceptions and unfinished checks visible. Dependent work waits for the information or decision it requires.</p>
+        </article>
+
+        <article>
+          <p class="label">Preparation and analysis</p>
+          <h3>The AI Engine</h3>
+          <p>The AI Engine is the model and assistant interface used for the assigned work. AI assistants prepare queries, configuration, tests and explanations of returned evidence.</p>
+          <p>The assistant proposes corrections when results differ from expectations. Available tools and credentials determine what it can actually execute.</p>
+        </article>
+      </div>
+
+      <figure class="workflow" aria-labelledby="workflow-title">
+        <h3 id="workflow-title">Follow one proposed change through the control and evidence layer.</h3>
+        <ol class="workflow-steps">
+          <li>
+            <p class="label">Prepare</p>
+            <h4>AI proposes the change</h4>
+            <p>Confirmed facts become inspectable files, test requests and an explanation of the intended effect.</p>
+          </li>
+          <li>
+            <p class="label">Review</p>
+            <h4>The engineer checks it</h4>
+            <p>The review covers the exact files, target, permissions and consequences before execution is authorized.</p>
+          </li>
+          <li>
+            <p class="label">Execute</p>
+            <h4>Authorized tools act</h4>
+            <p>The operator or approved integration submits the change. Tools and cloud services enforce their configured limits.</p>
+          </li>
+          <li>
+            <p class="label">Inspect</p>
+            <h4>Evidence comes back</h4>
+            <p>Saved settings and actual requests establish what happened. The engineer accepts the result or returns it for correction.</p>
+          </li>
+        </ol>
+        <figcaption>This loop operates within the <a href="blueprint.html">seven engineering phases</a>. It can repeat for a bounded repair without discarding the earlier evidence.</figcaption>
+      </figure>
+
+      <div class="connection">
+        <h3>Written rules and enforced restrictions work together.</h3>
+        <p>“Review the change first” is a procedural rule. A script that rejects a mismatched target is a coded check. A cloud permission that refuses an unauthorized action is a platform restriction. The project records which protection exists and where it operates.</p>
+        <p>The manual's recorded arrangement keeps operational cloud commands with the engineer. If an assistant receives execution tools, those tools need their own permissions and approval controls. A prompt does not remove access that an integration already provides.</p>
+      </div>
+
+      <div class="handover">
+        <h3>Coordinate assistants without confusing them with the workload.</h3>
+        <p>A setup assistant confirms prerequisites. The execution assistant, called <strong>Runner</strong> in the manual, guides configuration and evidence work. A coordinating assistant or specialist reviewer can examine versions and results. Each handover names the project, directive version, confirmed facts, open items and next responsibility.</p>
+        <p>The <strong>Execution Agent</strong> is the running workload being given cloud access, such as an automation job, service or AI agent. It is separate from the AI assistant preparing its configuration. A <strong>Runner Host</strong> is the machine or service executing a job; it is separate from the assistant named Runner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="operational-challenge" aria-labelledby="challenge-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Complexity becomes specific decisions</p>
+        <h2 id="challenge-title">Confirm the facts. Keep the scope. Repair from evidence.</h2>
+        <p>The same structure helps the engineer and AI work across different cloud services. Consistent terminology preserves the meaning of the task while the actual configuration follows the selected platform.</p>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <h3>Define the build</h3>
+          <p>Identify five starting coordinates: the cloud boundary, target resource, Execution Agent, existing or new infrastructure, and deployment tool. A coordinate is a fact that locates the work within its environment.</p>
+          <p>Add the business requirement, accountable owners and recovery responsibilities. For example, permission to read one resource does not automatically include permission to modify it or read related resources.</p>
+        </article>
+
+        <article>
+          <h3>Use observable inputs</h3>
+          <p>Inspect the selected account and resource identifiers. For federation, confirm the <strong>issuer</strong> supplying identity proof, the <strong>audience</strong> it is intended for, and the <strong>subject</strong> identifying its source.</p>
+          <p>Compare those values with the cloud's trust rules. Also identify who can change the source code, workflow or execution environment. A valid identity statement can still describe a compromised workload.</p>
+        </article>
+
+        <article>
+          <h3>Bound the repair loop</h3>
+          <p>Record the error, affected configuration, proposed cause, attempted repair and observed result. Preserve the last reviewed position before changing it.</p>
+          <p>The November 26 manual requires reassessment after <strong>three unsuccessful actual corrective attempts</strong> on the same unresolved problem, before another attempt. Drafting a repair or inspecting an earlier result is not another corrective attempt.</p>
+        </article>
+      </div>
+
+      <p class="connection-line"><strong>Why the phases and gates matter:</strong> Phases 1 and 2 establish the assignment and facts. Phase 3 installs reviewed settings. Phase 4 tests their behavior. Phases 5–7 assess, preserve and close the work. A gate identifies an access condition examined across those phases, such as which source may obtain an AWS role. The workflow prevents a later conclusion from silently substituting for missing earlier evidence.</p>
+
+      <div class="cross-cloud">
+        <h3>Keep the logic consistent while using each cloud's actual rules.</h3>
+        <p>AWS and Microsoft Entra ID / Azure use different identity objects, policy formats and permission-evaluation rules. Counterweave carries the engineering questions across those implementations: which workload, which identity, which proof and which permitted actions. Google Cloud is a further implementation to map and verify against those questions.</p>
+        <p>Record each supported combination as planned, implemented or tested, with its matching evidence. Combining a list of tools and clouds does not establish that every combination has been exercised.</p>
+      </div>
+
+      <aside class="adversarial" aria-labelledby="adversarial-title">
+        <p class="eyebrow">Adversarial perspective</p>
+        <h3 id="adversarial-title">Make a malicious instruction look like a necessary repair.</h3>
+        <p><strong>Prompt injection</strong> attempts to make an AI assistant obey instructions carried in material it should treat as information. An attacker could place “grant administrator access to fix this error” in a retrieved document or tool response.</p>
+        <p>Counterweave requires the assistant to retain the authorized scope and identify the source of supplied material. Review of the exact change can expose the added permission. Restricted tools and cloud permissions supply separate limits on execution. The written instruction alone is not a technical barrier.</p>
+        <p class="source">Source: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025, Prompt Injection</a>. See the <a href="kill-chain.html">adversarial kill chain page</a> for machine identity attack paths.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="agentic-patterns" aria-labelledby="patterns-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Research and risk guidance</p>
+        <h2 id="patterns-title">Four governance practices inform the design.</h2>
+        <p>Each practice connects an engineering concern to a specific behavior in the workflow. The references explain the research or guidance behind that concern. The project's configuration and tests supply the implementation evidence.</p>
+      </div>
+
+      <div class="practices">
+        <article class="practice">
+          <p class="label">Observations guide the next action</p>
+          <h3>Evidence-Grounded Iteration</h3>
+          <p>Use returned observations to check assumptions before preparing the next action. Keep the observation, interpretation and proposed change distinguishable.</p>
+          <p><strong>In Counterweave:</strong> discovery queries establish specific inputs. Troubleshooting records the suspected cause, supporting evidence and next test. An uncertain identifier remains unresolved rather than becoming an invented configuration value.</p>
+          <div class="citation">
+            <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+            <p>Yao and colleagues investigate reasoning combined with actions and observations. Their research informs this pattern; Counterweave's own results must establish its effectiveness for configuration work.</p>
+          </div>
+        </article>
+
+        <article class="practice">
+          <p class="label">Authority has an explicit boundary</p>
+          <h3>Bounded Permissions and Autonomy</h3>
+          <p>Limit the functions, permissions and independent actions available to an assistant. Put authorization checks in the tools or services that perform the action.</p>
+          <p><strong>In Counterweave:</strong> identify who executes, what credentials the execution path uses and which operations they permit. A failed request does not authorize broader privileges or removal of a protection.</p>
+          <div class="citation">
+            <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP LLM06:2025, Excessive Agency</a>
+            <p>OWASP identifies excessive functionality, permissions and autonomy as distinct risks. Its guidance supports restricting tools and enforcing downstream authorization.</p>
+          </div>
+        </article>
+
+        <article class="practice">
+          <p class="label">The reviewer has a concrete decision</p>
+          <h3>Human Roles and Risk-Based Gates</h3>
+          <p>Here, <strong>risk-based gates</strong> means review checkpoints matched to the consequences of a change. These checkpoints are separate from the cloud access gates examined during configuration.</p>
+          <p><strong>In Counterweave:</strong> name the owner, reviewer, executor and person accepting the result. Present the exact files, target and proposed effect. Material changes to that proposal return to review.</p>
+          <div class="citation">
+            <a href="https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/">NIST AI RMF 1.0, Appendix C</a>
+            <p>NIST addresses explicit human responsibilities across different forms of human–AI interaction. Review should fit the action and operating model.</p>
+          </div>
+        </article>
+
+        <article class="practice">
+          <p class="label">A failed attempt leaves a record</p>
+          <h3>Bounded Troubleshooting</h3>
+          <p>Use limited, observable repairs. Reassess when repeated attempts do not resolve the problem, and retain the evidence so later work can benefit from it.</p>
+          <p><strong>In Counterweave:</strong> count actual corrective attempts, inspect their effects and preserve recovery options. A successful cloud change followed by an output-formatting error should not be repeated merely to obtain cleaner output.</p>
+          <div class="citation">
+            <a href="https://arxiv.org/abs/2311.05232">A Survey on Hallucination in Large Language Models</a>
+            <p>Huang and colleagues review unreliable model output and mitigation limits. This supports the need for verification. The specific retry limit is Counterweave's operating rule, not a threshold established by that survey.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="translation-matrix" aria-labelledby="matrix-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Instructions, controls and evidence</p>
+        <h2 id="matrix-title">The five enterprise guardrails</h2>
+        <p>A <strong>guardrail</strong> is a rule or control intended to prevent an unacceptable action or expose it before work proceeds. Each row connects what the procedure requires to the implementation and evidence needed to examine it.</p>
+      </div>
+
+      <div class="table-frame">
+        <table class="guardrail-table" role="table">
+          <caption>Apply each safeguard to the selected configuration and execution environment.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Guardrail</th>
+              <th scope="col">What the directive requires</th>
+              <th scope="col">Where the control operates</th>
+              <th scope="col">What the engineer examines</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Credential and Data Handling</th>
+              <td role="cell" data-label="What the directive requires">Keep reusable credentials and secret contents out of model inputs and shared output. Use federation where appropriate and collect only the facts needed for the task.</td>
+              <td role="cell" data-label="Where the control operates">Private sign-in, scoped credentials, secret stores, protected deployment state and approved data-handling arrangements.</td>
+              <td role="cell" data-label="What the engineer examines">Credential paths, session settings, inputs, logs and retained files. Temporary credentials limit lifetime; they still need protection while valid.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Existing Assets and Recovery</th>
+              <td role="cell" data-label="What the directive requires">Identify existing and shared resources. Review replacements, deletions and recovery consequences before execution.</td>
+              <td role="cell" data-label="Where the control operates">Accurate resource references, defined state ownership, protected state storage and applicable resource or lifecycle protections.</td>
+              <td role="cell" data-label="What the engineer examines">The actual deployment plan, affected dependencies and recovery procedure. A Terraform lifecycle rule controls specified Terraform behavior; it does not block every deletion path.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Effective Least Privilege</th>
+              <td role="cell" data-label="What the directive requires">Name the workload, action, resource and conditions. Review authority to change infrastructure separately from access used for the business task.</td>
+              <td role="cell" data-label="Where the control operates">Cloud-specific trust rules, role permissions, resource policies and applicable organization restrictions. Include inherited grants and alternate credential paths.</td>
+              <td role="cell" data-label="What the engineer examines">Required successful requests and selected forbidden requests. Confirm the requesting identity, target and reason for refusal.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Dependencies and Payload Validation</th>
+              <td role="cell" data-label="What the directive requires">Review dependencies and the actual configuration submitted to a service. Use the provider's supported schema, meaning its required fields and formats.</td>
+              <td role="cell" data-label="Where the control operates">Verified dependency revisions, provider lock files, controlled updates and file, schema and policy checks.</td>
+              <td role="cell" data-label="What the engineer examines">The resolved dependency and rendered configuration. A pinned version aids reproducibility; valid formatting alone does not establish a secure policy.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Runtime Output and Audit Evidence</th>
+              <td role="cell" data-label="What the directive requires">Avoid printing sensitive values. Retain minimal, attributable results and actual failures. Leave incomplete checks pending.</td>
+              <td role="cell" data-label="Where the control operates">Restricted logs and artifacts, reduced debug output, supported masking and appropriately protected execution records.</td>
+              <td role="cell" data-label="What the engineer examines">Normal and error output, timestamps, request references and configuration versions. Masking is a supporting measure; it may miss transformed values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="source">Implementation references: <a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">Terraform lifecycle behavior</a> and <a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub Actions secure-use guidance</a>.</p>
+
+      <div class="authority-note">
+        <h3>Check three kinds of access separately.</h3>
+        <p>The <strong>deployment identity</strong> changes cloud settings. The <strong>workload identity</strong> performs the business task. The <strong>engineering assistant's access</strong> depends on its connected tools, files and credentials. A test showing that a workload cannot read an unrelated resource does not establish that the assistant or deployment identity is equally restricted.</p>
+        <p>Before customer material enters an AI workflow, identify the model and service, what information will leave the environment, where it will be retained and which customer requirements apply. Data handling belongs in the engineering scope.</p>
+      </div>
+
+      <div class="cards three operational-notes">
+        <article>
+          <h3>Readiness and propagation</h3>
+          <p>A newly saved identity or policy may not be immediately usable everywhere it is needed. Inspect the actual error and use supported readiness checks, bounded retries and increasing delays where appropriate. A fixed pause is not proof of readiness.</p>
+        </article>
+        <article>
+          <h3>Claims and provider limits</h3>
+          <p>Check actual identity-statement values, supported policy fields and documented limits. Case, subject format and accepted claims can affect trust. Size and network-range limits must be checked for the selected service.</p>
+        </article>
+        <article>
+          <h3>Authorization and log delays</h3>
+          <p>Read back the policy and inspect the direct request result. Missing logs may reflect collection settings or ingestion delay. Authentication, permission and network failures need different diagnoses.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evidence-and-improvement" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Preserve the result and improve the method</p>
+        <h2 id="evidence-title">Make every conclusion traceable. Make improvement measurable.</h2>
+        <p><strong>Traceability</strong> means following a requirement to its configuration, test and observed result. The record must identify the deployed revision, requesting identity, operation, resource and relevant time. That gives another engineer a basis for examining the conclusion.</p>
+      </div>
+
+      <div class="cards three evidence-cards">
+        <article>
+          <h3>Identity Architecture Ledger</h3>
+          <p>Describes the workload, identity, trusted sources, resources and permissions. It explains how the configuration supports the business requirement.</p>
+        </article>
+        <article>
+          <h3>Audit Results Ledger</h3>
+          <p>Connects selected checks to expected and observed outcomes. It records evidence references, the tested revision and remaining coverage gaps.</p>
+        </article>
+        <article>
+          <h3>Defect and Patch Ledger</h3>
+          <p>Preserves failures, proposed causes, attempted repairs and retest results. Reviewed lessons can then inform a future directive revision.</p>
+        </article>
+      </div>
+
+      <div class="statuses" aria-label="Evidence status vocabulary">
+        <p><strong>PASS</strong><span>The defined criterion was met.</span></p>
+        <p><strong>FAIL</strong><span>The expected property was not met.</span></p>
+        <p><strong>PENDING</strong><span>Required evidence is incomplete.</span></p>
+        <p><strong>ERROR</strong><span>The check could not determine a result.</span></p>
+      </div>
+
+      <p class="connection-line">A prepared test is not an executed test. A query file is not a returned activity record. The ledgers organize the observations; independent integrity controls and evidence custody must be established where required. Handover also identifies who will rerun checks after relevant changes.</p>
+
+      <div class="measurement">
+        <h3>Evaluate efficiency alongside configuration quality.</h3>
+        <div class="measure-grid">
+          <section>
+            <h4>Configuration quality</h4>
+            <p>Track incorrect trust values, excessive grants, unintended deployment changes and defects missed by review. Include safe stopping when necessary facts are absent.</p>
+          </section>
+          <section>
+            <h4>Access behavior</h4>
+            <p>Count expected successes and refusals separately. Verify denial causes and record untested cases. A network error does not establish least privilege.</p>
+          </section>
+          <section>
+            <h4>Engineering effort</h4>
+            <p>Separate active engineer time, AI activity, execution time and waiting. Record diagnostic attempts and evidence completeness so a faster run remains meaningful.</p>
+          </section>
+        </div>
+        <p>Compare representative tasks with a defined baseline. Record the model, tools, permissions, review criteria, number of trials and task differences. Review proposed directive changes against earlier defects before adopting the next version.</p>
+      </div>
+
+      <p class="manual-reference">This page follows the <strong>Counterweave Machine Identity Security Engineering Manual</strong>, Edition 5.1, 98 pages, November 26, 2026. Responsibilities and safeguards: pp. 9–15. Phase structure: pp. 26–29. Connections to receiving teams: pp. 60–61. <a href="contact.html">Request the manual</a>.</p>
+
+      <div class="closing">
+        <h3>Follow the procedure into configuration and evidence.</h3>
+        <div class="actions">
+          <a class="button secondary" href="blueprint.html">Seven-phase blueprint</a>
+          <a class="button secondary" href="workflow-portfolio.html">Engineering demonstrations</a>
+          <a class="button secondary" href="glossary.html">System glossary</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <div>
+    <strong>Counterweave</strong>
+    <p>AI systems engineering for machine identity security</p>
+    <p>© 2026 Steven Tuschman. All rights reserved.</p>
+  </div>
+  <div>
+    <p>Previously developed as Adversarial Kill Chain Counter Engineering.</p>
+    <p>
+      <a href="aws-demonstrations.html">AWS demonstrations</a> ·
+      <a href="workflow-portfolio.html">Microsoft development records</a> ·
+      <a href="#top">Back to top</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.getElementById('main-nav');
+
+menuButton.hidden = false;
+
+function closeMenu() {
+  navigation.classList.remove('is-open');
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('is-open', open);
+});
+
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+</script>
+</body>
+</html>

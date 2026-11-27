@@ -1,320 +1,2047 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Machine Identity Pipeline Architecture | AKCCE</title>
-<meta name="description" content="Machine identity trust flows, reviewed deployment artifacts, evidence-led audit templates and cloud-specific telemetry requirements.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <!-- Google tag (gtag.js) -->
-    
-    
-    
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-:root { --bg:#020617; --panel:#0a0f1d; --line:#263449; --text:#f8fafc; --muted:#cbd5e1; --cyan:#38bdf8; --blue:#60a5fa; --purple:#c084fc; --green:#6ee7b7; --red:#fda4af; }
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; line-height:1.7; padding-bottom:3rem; }
-a { color:var(--cyan); text-underline-offset:4px; }
-a:hover { color:#fff; }
-a:focus-visible,pre:focus-visible { outline:3px solid #38bdf8; outline-offset:5px; }
-.skip-link { position:fixed; left:1rem; top:-100px; z-index:200; padding:.7rem 1rem; background:#f8fafc; color:#020617; border-radius:6px; }
-.skip-link:focus { top:.5rem; }
-nav { padding:1.2rem 2rem; border-bottom:1px solid var(--line); background:rgba(2,6,23,.95); }
-.nav-links { display:flex; flex-wrap:wrap; gap:1.2rem; justify-content:center; align-items:center; list-style:none; }
-.nav-links a { display:inline-block; padding:.5rem 1.2rem; color:#0ea5e9; border:1px solid #0ea5e9; border-radius:6px; background:rgba(14,165,233,.1); text-decoration:none; font-size:.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; transition:background .2s,color .2s; }
-.nav-links a:hover,.nav-links .active-link { color:#fff; background:#0ea5e9; box-shadow:0 0 15px rgba(14,165,233,.3); }
-.hero { padding:40px 20px 48px; text-align:center; border-bottom:1px solid var(--line); }
-.eyebrow { display:block; font:800 .85rem/1.65 'JetBrains Mono',monospace; letter-spacing:1.5px; color:var(--cyan); text-transform:uppercase; margin-bottom:.75rem; overflow-wrap:anywhere; }
-.hero-title-container { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.2rem; margin:1rem auto 1.5rem; max-width:1180px; }
-.hero-brand-crest { width:66px; height:66px; flex-shrink:0; }
-h1,h2,h3 { font-family:'Montserrat',sans-serif; font-weight:900; line-height:1.35; overflow-wrap:anywhere; }
-h1 { max-width:940px; font-size:clamp(2rem,4vw,3.25rem); letter-spacing:1.5px; text-transform:uppercase; }
-.hero-subtitle { font-size:1.2rem; color:var(--muted); max-width:850px; margin:0 auto 2rem; }
-.intro-box { max-width:1120px; text-align:left; padding:2rem 2.3rem; margin:0 auto 2rem; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--cyan); border-radius:10px; }
-.intro-lead { font:800 1.12rem/1.7 'Montserrat',sans-serif; padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid var(--line); }
-.clean-list { padding-left:1.3rem; display:flex; flex-direction:column; gap:.8rem; }
-.clean-list li { padding-left:.15rem; color:var(--muted); }
-.clean-list li::marker,.clean-list strong { color:var(--cyan); }
-.jump-box { max-width:1180px; padding:1.3rem; margin:0 auto; background:#0f172a; border:1px solid var(--line); border-radius:10px; }
-.jump-box p { margin-bottom:.9rem; font-weight:700; }
-.jump-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; }
-.jump-links a { padding:.6rem 1rem; border:1px solid #0ea5e9; border-radius:6px; background:rgba(14,165,233,.08); font-size:.87rem; font-weight:700; text-decoration:none; }
-.jump-links a:hover { background:#075985; }
-.page-section { max-width:1300px; margin:0 auto; padding:55px 24px 15px; min-width:0; }
-[id] { scroll-margin-top:1.5rem; }
-.section-heading { max-width:1050px; margin:0 auto 2rem; text-align:center; }
-h2 { font-size:clamp(1.7rem,3vw,2.25rem); text-transform:uppercase; margin-bottom:1rem; }
-.section-heading p { color:var(--muted); font-size:1.1rem; }
-.grid { display:grid; gap:1.5rem; }
-.cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.card { padding:1.7rem; border:1px solid var(--line); border-top:3px solid var(--cyan); border-radius:10px; background:linear-gradient(140deg,#0f172a,#0a0f1d); min-width:0; }
-.card.purple { border-top-color:var(--purple); } .card.green { border-top-color:var(--green); } .card.red { border-top-color:var(--red); }
-h3 { font-size:1.16rem; margin-bottom:1rem; padding-bottom:.8rem; border-bottom:1px solid var(--line); text-transform:uppercase; }
-.card p { color:var(--muted); }
-.note { border:1px solid #334155; border-left:4px solid var(--purple); border-radius:8px; padding:1.15rem 1.4rem; margin:1.5rem 0; color:var(--muted); }
-.note strong { color:#f8fafc; }
-.schematic { padding:1.75rem; border:1px solid var(--line); border-radius:12px; margin:1.75rem 0; background:radial-gradient(ellipse at top,rgba(56,189,248,.07),transparent 60%),#050b1b; }
-.schematic figcaption { font:800 1rem/1.7 'Montserrat',sans-serif; color:#f8fafc; margin-bottom:1.4rem; }
-.reference-tag { display:block; color:var(--purple); font:700 .78rem 'JetBrains Mono',monospace; margin-top:.4rem; }
-.flow-node { border:1px solid #334155; border-left:4px solid var(--cyan); border-radius:8px; padding:1.2rem; background:#0a0f1d; min-width:0; }
-.flow-node strong { display:block; font:800 1rem/1.5 'Montserrat',sans-serif; margin-bottom:.5rem; }
-.flow-node p { color:var(--muted); font-size:.98rem; }
-.flow-node.purple { border-left-color:var(--purple); } .flow-node.green { border-left-color:var(--green); }
-.flow-node.center { max-width:750px; margin:auto; text-align:center; }
-.flow-arrow { text-align:center; color:var(--cyan); padding:.45rem; font-size:1.6rem; line-height:1; }
-.flow-caption { color:var(--muted); margin-top:1rem; font-size:.94rem; }
-.loop-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-.loop-number { display:inline-flex; justify-content:center; align-items:center; width:32px; height:32px; border:1px solid #075985; border-radius:50%; color:var(--cyan); margin-bottom:.6rem; font:700 .85rem 'JetBrains Mono',monospace; }
-.trust-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.8rem; list-style:none; }
-.trust-flow li { background:#0a0f1d; padding:1.1rem; border:1px solid #334155; border-top:3px solid var(--cyan); border-radius:8px; color:var(--muted); }
-.trust-flow strong { display:block; color:#f8fafc; font:800 .98rem/1.5 'Montserrat',sans-serif; margin-bottom:.65rem; }
-.artifact { margin:1.75rem 0; border:1px solid #334155; border-radius:10px; background:#040915; overflow:hidden; min-width:0; }
-.artifact figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; padding:1rem 1.3rem; background:#0f172a; border-bottom:1px solid #334155; font:700 .9rem/1.6 'JetBrains Mono',monospace; color:var(--cyan); overflow-wrap:anywhere; }
-.artifact-state { color:#fde68a; font-size:.78rem; }
-pre { padding:1.5rem; white-space:pre-wrap; overflow-wrap:anywhere; color:#dbeafe; font:400 .89rem/1.8 'JetBrains Mono',monospace; }
-code { font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere; }
-.status-legend { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.2rem 0; }
-.status-pill { border:1px solid #475569; padding:.4rem .65rem; border-radius:5px; font:700 .8rem/1.6 'JetBrains Mono',monospace; }
-.status-pill.pass { color:var(--green); } .status-pill.fail { color:var(--red); } .status-pill.pending { color:#fde68a; } .status-pill.error { color:var(--purple); }
-.references { margin-top:1.2rem; color:var(--muted); line-height:1.9; }
-.references a { display:inline-block; margin-right:1rem; }
-.domain-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
-.domain-card { padding:1.5rem; background:#0a0f1d; border:1px solid #334155; border-radius:9px; }
-.domain-card h3 { font-size:1.05rem; }
-.domain-card ul { padding-left:1.2rem; color:var(--muted); }
-.domain-card li { margin-bottom:.5rem; }
-.domain-card p { margin-top:1rem; color:#c4b5fd; font-size:.94rem; }
-.ip-footer { max-width:1252px; margin:3rem auto 0; padding:2rem 1.5rem; border-top:1px solid var(--line); border-radius:8px; background:var(--panel); text-align:center; color:var(--muted); font:400 .83rem/1.8 'JetBrains Mono',monospace; overflow-wrap:anywhere; }
-.ip-footer strong { color:var(--cyan); } .footer-crest-wrapper { display:flex; justify-content:center; margin-bottom:1rem; } .footer-brand-crest { width:38px; height:38px; }
-@media(max-width:1050px) { .cols-3,.loop-grid,.trust-flow,.domain-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:760px) { .cols-2,.cols-3,.loop-grid,.trust-flow,.domain-grid { grid-template-columns:1fr; } .page-section { padding:40px 14px 10px; } .schematic { padding:1.2rem; } }
-@media(max-width:600px) {
- nav { padding:.75rem .5rem; } .nav-links { gap:.45rem; } .nav-links a { font-size:.72rem; padding:.35rem .65rem; }
- .hero { padding:30px 14px 35px; } .hero-brand-crest { width:48px; height:48px; } h1 { font-size:1.9rem; letter-spacing:1px; } .hero-subtitle { font-size:1.05rem; }
- .eyebrow { font-size:.76rem; letter-spacing:1px; } .intro-box { padding:1.3rem 1.1rem; } .jump-links a { width:100%; } .card,.domain-card { padding:1.3rem; } .artifact figcaption { padding:1rem; } pre { padding:1.1rem; font-size:.81rem; } .note { padding:1rem; }
-}
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; } }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Identity Pipeline Architecture | Counterweave</title>
+<meta name="description" content="Counterweave connects workload identity, cloud-specific access gates, reviewed deployment, behavioral tests and traceable engineering records.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Machine Identity Pipeline Architecture | Counterweave">
+<meta property="og:description" content="Counterweave connects workload identity, cloud-specific access gates, reviewed deployment, behavioral tests and traceable engineering records.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
+
 <script>
-      const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
-      if (blockAnalytics) window['ga-disable-G-80NYKHYN3R'] = true;
-      try {
-        if (blockAnalytics) localStorage.setItem('akcce_block_ga', 'true');
-        if (localStorage.getItem('akcce_block_ga') === 'true') {
-          window['ga-disable-G-80NYKHYN3R'] = true;
-        }
-      } catch (error) {
-        // The query-string opt-out still works when browser storage is unavailable.
-      }
-    </script>
+const blockAnalytics =
+  new URLSearchParams(window.location.search).get('block_ga') === 'true';
+
+if (blockAnalytics) {
+  window['ga-disable-G-80NYKHYN3R'] = true;
+}
+
+try {
+  if (blockAnalytics) {
+    localStorage.setItem('akcce_block_ga', 'true');
+  }
+
+  if (localStorage.getItem('akcce_block_ga') === 'true') {
+    window['ga-disable-G-80NYKHYN3R'] = true;
+  }
+} catch (error) {
+  // The query-string opt-out still works when browser storage is unavailable.
+}
+</script>
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-80NYKHYN3R');</script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+gtag('js', new Date());
+gtag('config', 'G-80NYKHYN3R');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f7f9fc;
+  --muted: #c4cfdf;
+  --cyan: #70dfe9;
+  --head: 'Montserrat', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 180px;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--ink);
+  font: 18px/1.75 -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, Arial, sans-serif;
+}
+
+a {
+  color: var(--cyan);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 750;
+  margin-bottom: 16px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(1280px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Website navigation */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, .98);
+  border-bottom: 1px solid #2b4056;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-block: 14px 10px;
+}
+
+.small-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #fff;
+  font-family: var(--head);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.small-mark {
+  width: 44px;
+  display: flex;
+}
+
+.small-mark svg {
+  width: 100%;
+  height: auto;
+}
+
+.header-credit {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.main-nav {
+  padding-bottom: 14px;
+}
+
+.main-nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 9px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.4;
+  padding: 7px 10px;
+  border: 1px solid #28546a;
+  border-radius: 4px;
+  background: #07151e;
+  text-decoration: none;
+  color: #c7e7f1;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  border-color: #80d7e4;
+  background: #0d2631;
+  color: #fff;
+  box-shadow: 0 0 15px #45c3dd18;
+}
+
+.menu-button {
+  display: none;
+  border: 1px solid #7194a5;
+  border-radius: 4px;
+  background: #071923;
+  color: #e2f2f6;
+  padding: 8px 13px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Brand and introduction */
+
+.hero {
+  padding: 62px 0 48px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at 55% 0%,
+    #0b304d85,
+    transparent 68%
+  );
+}
+
+.hero-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+  margin-bottom: 46px;
+}
+
+.hero-mark {
+  width: 210px;
+  flex: 0 0 210px;
+}
+
+.hero-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand-name {
+  font: 850 clamp(3rem, 6.7vw, 5.8rem)/1.08 var(--head);
+  letter-spacing: -.05em;
+  text-align: left;
+}
+
+.brand-line {
+  font: 650 clamp(1.125rem, 1.8vw, 1.5rem)/1.5 var(--head);
+  color: #a4e4ea;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.eyebrow,
+.label {
+  font: 600 .875rem/1.6 var(--mono);
+  letter-spacing: .07em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 850;
+  letter-spacing: -.035em;
+  max-width: 1050px;
+  margin: 0 auto 24px;
+}
+
+.hero-lead {
+  font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.6 var(--head);
+  color: #d7e6f5;
+  max-width: 950px;
+  margin: auto;
+}
+
+.hero-copy {
+  max-width: 1080px;
+  margin: 28px auto 0;
+  color: #d7e2ee;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 29px;
+}
+
+.button {
+  display: inline-block;
+  background: #124d68;
+  border: 1px solid #74c9df;
+  color: #f6fcff;
+  border-radius: 5px;
+  text-decoration: none;
+  padding: 12px 19px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.button:hover {
+  background: #1b617d;
+}
+
+.button.secondary {
+  background: #091923;
+  border-color: #517c92;
+}
+
+.button.secondary:hover {
+  background: #102b3a;
+}
+
+/* Page structure */
+
+.page-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-block: 23px;
+  border-top: 1px solid #2a4054;
+  border-bottom: 1px solid #2a4054;
+}
+
+.page-index span {
+  font: 600 .875rem var(--mono);
+  color: #c3d1df;
+  text-transform: uppercase;
+}
+
+.page-index a {
+  font-size: 1rem;
+}
+
+.section {
+  padding-block: 64px;
+  border-bottom: 1px solid #203141;
+}
+
+.section-heading {
+  max-width: 1080px;
+  margin-bottom: 31px;
+}
+
+.section-heading h2 {
+  margin-bottom: 23px;
+}
+
+.section-heading p:not(.eyebrow) {
+  color: #d0dce9;
+}
+
+.cards {
+  display: grid;
+  gap: 24px;
+}
+
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards article {
+  min-width: 0;
+  border: 1px solid #3d556c;
+  border-top: 3px solid #6c9bc5;
+  border-radius: 6px;
+  background: #08121e;
+  padding: 26px;
+}
+
+.cards p {
+  font-size: 1.0625rem;
+  color: #d2dfed;
+}
+
+.cards .label {
+  font-size: .875rem;
+  color: var(--cyan);
+}
+
+.gates article {
+  border-top-color: #72c8d5;
+}
+
+.gates article:nth-child(n+3) {
+  border-top-color: #ac97d5;
+}
+
+.gates article:nth-child(n+3) .label {
+  color: #d9b7ff;
+}
+
+.subheading {
+  margin: 34px 0 24px;
+  max-width: 1080px;
+}
+
+.subheading p {
+  color: #cddbea;
+  font-size: 1.0625rem;
+}
+
+/* Architecture diagrams */
+
+.schematic {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid #41627c;
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at top, #10344a70, transparent 75%),
+    #06101a;
+}
+
+.schematic figcaption {
+  font: 700 1.1875rem/1.5 var(--head);
+  margin-bottom: 26px;
+  color: #e0edfb;
+}
+
+.flow-node {
+  border: 1px solid #365b76;
+  border-left: 4px solid #6dbddd;
+  border-radius: 5px;
+  background: #0a1c2c;
+  padding: 23px;
+}
+
+.flow-node strong {
+  display: block;
+  font: 750 1.125rem/1.45 var(--head);
+  margin-bottom: 13px;
+}
+
+.flow-node p {
+  color: #d0dfed;
+  font-size: 1.0625rem;
+}
+
+.flow-node.central {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.review-node {
+  border-color: #75628f;
+  border-left-color: #bb9de5;
+  background: #181425;
+}
+
+.evidence-node {
+  border-color: #426b5a;
+  border-left-color: #8cd6b4;
+  background: #0c1e18;
+}
+
+.evidence-node .label {
+  color: #afe8ca;
+}
+
+.flow-arrow {
+  text-align: center;
+  color: #a2dce8;
+  font: 500 1.8rem/1.7 var(--mono);
+}
+
+.stream-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.figure-note {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #3c526b;
+  font-size: 1rem;
+  color: #c0d3e3;
+}
+
+.sequence {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 21px;
+}
+
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.sequence li {
+  min-width: 0;
+  position: relative;
+  padding: 21px;
+  border: 1px solid #3e647c;
+  border-top: 3px solid #6bb9d0;
+  border-radius: 5px;
+  background: #0b1b2a;
+}
+
+.sequence li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -18px;
+  top: 44%;
+  color: #a0cfdf;
+}
+
+.sequence h3 {
+  font-size: 1.0625rem;
+}
+
+.sequence p {
+  font-size: 1rem;
+  color: #cddded;
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #4f8095;
+  background: #103044;
+  color: #aee3ed;
+  width: 31px;
+  height: 31px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  font: 700 .9375rem var(--mono);
+}
+
+/* Connections and adversarial analysis */
+
+.connection,
+.cross-cloud {
+  margin-top: 30px;
+  padding: 27px 30px;
+  border: 1px solid #42556e;
+  border-left: 4px solid #91a9cd;
+  border-radius: 5px;
+  background: #0b1420;
+}
+
+.connection p,
+.cross-cloud p {
+  font-size: 1.0625rem;
+  color: #d1dfed;
+}
+
+.cross-cloud {
+  border-left-color: #6ac5ca;
+}
+
+.connection-line {
+  margin-top: 30px;
+  border-left: 3px solid #63aabd;
+  padding: 4px 0 4px 22px;
+  color: #d0dfe9;
+  font-size: 1.0625rem;
+}
+
+.adversarial {
+  margin-top: 30px;
+  border: 1px solid #854556;
+  border-left: 4px solid #df819a;
+  background: linear-gradient(145deg, #29121d, #100d14);
+  padding: 28px 30px;
+  border-radius: 6px;
+}
+
+.adversarial .eyebrow {
+  color: #ffabc0;
+}
+
+.adversarial h3 {
+  color: #ffccda;
+}
+
+.adversarial p {
+  font-size: 1.0625rem;
+  color: #f5cbd6;
+}
+
+.source {
+  font-size: 1rem !important;
+  color: #c5d4e3;
+  margin-top: 23px;
+}
+
+/* Expandable technical examples */
+
+.artifact {
+  margin-top: 25px;
+  border: 1px solid #526280;
+  border-radius: 6px;
+  background: #0b1220;
+  overflow: hidden;
+}
+
+.artifact summary {
+  padding: 22px 26px;
+  color: #c6ddff;
+  background: #111f32;
+  font: 650 1.0625rem/1.65 var(--head);
+  cursor: pointer;
+}
+
+.artifact summary:hover {
+  background: #182b43;
+}
+
+.artifact summary:focus-visible {
+  outline-offset: -5px;
+}
+
+.artifact[open] summary {
+  border-bottom: 1px solid #526280;
+}
+
+.artifact-body {
+  padding: 26px;
+}
+
+.artifact-body p {
+  font-size: 1rem;
+  color: #cddbea;
+}
+
+.artifact pre {
+  padding: 24px;
+  margin: 22px 0 0;
+  border: 1px solid #364b65;
+  border-radius: 4px;
+  background: #03080f;
+  color: #dde8f6;
+  font: 400 .875rem/1.9 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.artifact pre code {
+  font: inherit;
+}
+
+.artifact-body > pre:first-child {
+  margin-top: 0;
+}
+
+/* Evidence status and closing areas */
+
+.statuses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statuses p {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #3c6952;
+  border-radius: 5px;
+  background: #0b1c15;
+}
+
+.statuses strong,
+.statuses span {
+  display: block;
+}
+
+.statuses strong {
+  font: 700 .9375rem var(--mono);
+  color: #a9e8c6;
+  margin-bottom: 11px;
+}
+
+.statuses span {
+  font-size: 1rem;
+  color: #d6e4de;
+}
+
+.statuses p:nth-child(2) {
+  border-color: #794653;
+  background: #24141a;
+}
+
+.statuses p:nth-child(2) strong {
+  color: #ffb7c5;
+}
+
+.statuses p:nth-child(n+3) {
+  border-color: #77603a;
+  background: #211b11;
+}
+
+.statuses p:nth-child(n+3) strong {
+  color: #efcf93;
+}
+
+.domains article:last-child {
+  grid-column: 1 / -1;
+}
+
+.closing {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid #355973;
+  background: #091520;
+  border-radius: 5px;
+}
+
+.closing p {
+  font-size: 1.0625rem;
+  color: #d0dfed;
+}
+
+.closing .actions {
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+
+.manual-reference {
+  font-size: 1rem;
+  color: #c0d0df;
+  margin-top: 30px;
+}
+
+.site-footer {
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  padding-block: 35px 40px;
+}
+
+.site-footer strong {
+  font: 800 1.2rem/1.4 var(--head);
+}
+
+.site-footer p {
+  font-size: .875rem;
+  color: #b9c7d7;
+  max-width: 550px;
+  margin-top: 8px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .five {
+    grid-template-columns: 1fr;
+  }
+
+  .five li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 12px;
+  }
+
+  .five .step {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .five li::after {
+    display: none;
+  }
+
+  .five p {
+    grid-column: 2;
+  }
+
+  .five h3 {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .hero-brand {
+    gap: 25px;
+  }
+
+  .hero-mark {
+    width: 155px;
+    flex-basis: 155px;
+  }
+
+  .brand-name {
+    font-size: clamp(2.5rem, 6.7vw, 5rem);
+  }
+
+  .three {
+    grid-template-columns: 1fr;
+  }
+
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .four li:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  html {
+    scroll-padding-top: 98px;
+  }
+
+  .header-top {
+    padding-block: 14px;
+  }
+
+  .header-credit {
+    display: none;
+  }
+
+  .menu-button {
+    margin-left: auto;
+  }
+
+  .js .menu-button {
+    display: block;
+  }
+
+  .js .main-nav {
+    display: none;
+  }
+
+  .js .main-nav.is-open {
+    display: block;
+    max-height: 65vh;
+    overflow: auto;
+  }
+
+  .main-nav ul {
+    justify-content: flex-start;
+  }
+
+  .main-nav a {
+    font-size: 1rem;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .hero-brand {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .hero-mark {
+    width: 180px;
+    flex-basis: auto;
+  }
+
+  .brand-name,
+  .brand-line {
+    text-align: center;
+  }
+
+  .brand-line {
+    max-width: 620px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 850px) {
+  .two,
+  .stream-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .statuses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .hero {
+    padding-block: 34px;
+  }
+
+  .hero-brand {
+    margin-bottom: 35px;
+  }
+
+  .brand-name {
+    font-size: clamp(2.1rem, 10.3vw, 3.7rem);
+  }
+
+  .brand-line {
+    font-size: 1.125rem;
+    margin-top: 16px;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-lead {
+    font-size: 1.15rem;
+  }
+
+  .hero-copy {
+    text-align: left;
+  }
+
+  .hero-copy p {
+    font-size: 1.0625rem;
+  }
+
+  .page-index {
+    gap: 12px 20px;
+  }
+
+  .page-index span {
+    flex-basis: 100%;
+  }
+
+  .section {
+    padding-block: 43px;
+  }
+
+  .cards article,
+  .schematic,
+  .connection,
+  .cross-cloud,
+  .adversarial,
+  .closing {
+    padding: 24px 21px;
+  }
+
+  .flow-node {
+    padding: 21px;
+  }
+
+  .flow-node.central {
+    text-align: left;
+  }
+
+  .four {
+    grid-template-columns: 1fr;
+  }
+
+  .sequence li::after {
+    display: none;
+  }
+
+  .sequence li {
+    padding: 21px;
+  }
+
+  .five li {
+    display: block;
+  }
+
+  .five .step {
+    margin-bottom: 18px;
+  }
+
+  .source a,
+  .manual-reference a {
+    overflow-wrap: anywhere;
+  }
+
+  .statuses {
+    grid-template-columns: 1fr;
+  }
+
+  .artifact summary {
+    padding: 20px;
+  }
+
+  .artifact-body {
+    padding: 20px;
+  }
+
+  .artifact pre {
+    padding: 16px;
+    font-size: .8125rem;
+  }
+
+  .closing .actions {
+    align-items: stretch;
+  }
+
+  .site-footer {
+    padding-block: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-top {
+    gap: 10px;
+  }
+
+  .small-brand {
+    font-size: 1.0625rem;
+    gap: 8px;
+  }
+
+  .small-mark {
+    width: 34px;
+    flex: 0 0 34px;
+  }
+
+  .menu-button {
+    font-size: .875rem;
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  html {
+    scroll-padding-top: 0;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  body * {
+    color: #172b3a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .site-header,
+  .page-index,
+  .actions,
+  .skip-link {
+    display: none;
+  }
+
+  .wrap {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 20px 0;
+  }
+
+  .hero-mark {
+    width: 120px;
+    flex-basis: 120px;
+  }
+
+  .brand-name {
+    font-size: 32pt;
+  }
+
+  .hero h1 {
+    font-size: 27pt;
+  }
+
+  .section {
+    padding-block: 24px;
+  }
+
+  .cards,
+  .sequence,
+  .stream-grid,
+  .statuses {
+    grid-template-columns: 1fr;
+  }
+
+  .sequence li::after {
+    display: none;
+  }
+
+  .section h2,
+  .section h3 {
+    break-after: avoid;
+  }
+
+  .artifact {
+    overflow: visible;
+  }
+
+  .artifact-body {
+    display: block;
+  }
+
+  .artifact pre {
+    font-size: 8pt;
+    white-space: pre-wrap;
+  }
+}
+</style>
 </head>
-<body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation">
-        <ul class="nav-links">
-            <li>
-<a href="index.html">Home</a>
-</li>
-            <li>
-<a href="autonomous-systems.html">Autonomous Systems</a>
-</li>
-            <li>
-<a href="kill-chain.html">The Adversarial Kill Chain</a>
-</li>
-            <li>
-<a href="blueprint.html">7-Phase Counter-Engineering Blueprint</a>
-</li>
-            <li>
-<a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a>
-</li>
-            <li>
-<a href="architectural.html" class="active-link" aria-current="page">Exploit-Level Pipeline Architecture</a>
-</li>
-            <li>
-<a href="workflow-portfolio.html">Counter-Engineering Demonstrations</a>
-</li>
-            <li>
-<a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a>
-</li>
-            <li>
-<a href="glossary.html">26-Variable System Glossary</a>
-</li>
-            <li>
-<a href="contact.html">Contact</a>
-</li>
-        </ul>
-    </nav><main id="main-content">
-<header class="hero"><span class="eyebrow">[IDENTITY TRUST · PERMISSION BOUNDARIES · REVIEWABLE EVIDENCE]</span><div class="hero-title-container"><svg class="hero-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Adversarial Kill-Chain Counter-Engineering 4-Chevron Crest">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <!-- Gate 1: Gunmetal Bevel -->
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <!-- Gate 2: Cobalt Bevel -->
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <!-- Gate 3: Electric Cyan Bevel -->
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <!-- Gate 4: Crimson Bevel -->
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg><h1>Exploit-Level Pipeline Architecture</h1></div><p class="hero-subtitle">A closer view of the trust flow, deployment artifacts and verification records used in machine identity engineering.</p>
-<div class="intro-box"><p class="intro-lead">The architecture links a reviewed deployment to its baseline, behavioral tests and operational evidence.</p><ul class="clean-list"><li><strong>Practical focus:</strong> Inspect the mechanisms an attacker might abuse: source workload control, federated trust, credential use, effective permissions and evidence gaps.</li><li><strong>Defined responsibilities:</strong> The assistant drafts, the engineer reviews and authorizes, and configured tools and cloud services enforce execution restrictions.</li><li><strong>Evidence scope:</strong> Diagrams are static reference models. Ledger and query examples are labeled templates, not live deployment records or completed audit findings.</li></ul></div>
-<div class="jump-box"><p>Explore the architecture and record formats:</p><div class="jump-links"><a href="#anatomy">1. Architecture anatomy</a><a href="#workflow">2. Review and diagnostics</a><a href="#federation">3. OIDC and payloads</a><a href="#ledger">4. Baseline ledger</a><a href="#arl">5. Audit results</a><a href="#kql">6. Telemetry evidence</a><a href="#dpl">7. Defects and lessons</a><a href="#index">8. Day-2 domains</a></div></div></header>
-<section class="page-section" id="anatomy" aria-labelledby="anatomy-title"><header class="section-heading"><span class="eyebrow">[SECTION 01]</span><h2 id="anatomy-title">Architecture: Configuration and Evidence</h2><p>The workflow organizes proposed configuration and verification artifacts around a shared deployment record. These streams are related, but a generated configuration does not establish that its intended controls are active.</p></header>
-<div class="grid cols-3">
-<article class="card cyan"><h3>1. Define the target</h3><ul class="clean-list"><li><strong>Intake:</strong> Identify the cloud boundary, workload source, target resource, infrastructure state and deployment tool. Record an owner, intended operation and approved environment.</li><li><strong>Discovery:</strong> Use authorized read-only queries to capture current identifiers, trust configuration, effective grants and logging prerequisites. Keep secrets out of shared transcripts.</li></ul></article>
-<article class="card purple"><h3>2. Review the proposed change</h3><ul class="clean-list"><li><strong>Four gates:</strong> Review Boundary, Identity, Federation and Access together. Include source workflow protections, inherited permissions, state ownership and recovery.</li><li><strong>Execution authority:</strong> Approve the concrete artifact and target context. A tool or pipeline must enforce the approval if the model can execute changes; a prompt alone cannot enforce it.</li></ul></article>
-<article class="card green"><h3>3. Retain observed results</h3><ul class="clean-list"><li><strong>Testing:</strong> Run the intended operation and meaningful denied cases. Capture identity, target, request outcome, revision and time without exposing secret contents.</li><li><strong>Records:</strong> Use the IAL, ARL, telemetry artifact and DPL to organize baseline facts, findings, query results and diagnostic history. Keep unresolved checks visible.</li></ul></article>
-</div>
-<figure class="schematic"><figcaption>Configuration and evidence share a reviewed baseline<span class="reference-tag">STATIC REFERENCE SCHEMATIC · NO LIVE CLOUD CONNECTION</span></figcaption>
-<div class="flow-node center"><strong>Discovery record and approved scope</strong><p>Workload, resource, cloud context, trust conditions, source revision, owner and assumptions.</p></div><div class="flow-arrow" aria-hidden="true">↓</div>
-<div class="flow-node center purple"><strong>Human review and execution controls</strong><p>The directive structures review. Scoped tools, cloud authorization and approval checks control execution.</p></div><div class="flow-arrow" aria-hidden="true">↓</div>
-<div class="grid cols-2"><div class="flow-node"><strong>Configuration stream</strong><p>IaC or native API payload, dependency records, plan or change preview, execution runbook and recovery instructions.</p></div><div class="flow-node green"><strong>Verification stream</strong><p>Baseline ledger, allow/deny tests, diagnostic output, attributable service logs and findings with evidence references.</p></div></div>
-<p class="flow-caption">Link both streams to the reviewed and executed revision. Generated files, executed commands and independently reviewed conclusions are separate milestones.</p></figure>
-<aside class="note"><strong>Architecture scope:</strong> This page describes a workflow and example record formats. It does not implement a separate state-machine controller, establish complete attack coverage or prove every multi-cloud combination.</aside></section><section class="page-section" id="workflow" aria-labelledby="workflow-title"><header class="section-heading"><span class="eyebrow">[SECTION 02]</span><h2 id="workflow-title">Closed-Loop Review and Diagnostics</h2><p>Preserve the intended security boundary while diagnosing failures. A revised command should be evaluated against the same approved scope as the original deployment.</p></header>
-<figure class="schematic"><figcaption>Review → act → observe → reassess<span class="reference-tag">REFERENCE WORKFLOW · APPROVALS REQUIRE AN ACTUAL EXECUTION GATE</span></figcaption>
-<div class="loop-grid">
-<div class="flow-node"><span class="loop-number">01</span><strong>Set the baseline</strong><p>Record scope, current state, expected result, reviewer and recovery options.</p></div>
-<div class="flow-node purple"><span class="loop-number">02</span><strong>Review the action</strong><p>Inspect the proposed artifact and permissions. Approve the exact change before execution.</p></div>
-<div class="flow-node"><span class="loop-number">03</span><strong>Capture the result</strong><p>Record the executed revision, command outcome, service response and evidence location.</p></div>
-<div class="flow-node green"><span class="loop-number">04</span><strong>Resolve or escalate</strong><p>Compare actual with expected. Record a finding, test a scoped repair or stop for review.</p></div>
-</div><p class="flow-caption">When a repair changes the artifact, repeat review before execution. Repeat discovery when context or dependencies may have changed.</p></figure>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Human authority and persistent state</h3><ul class="clean-list"><li><strong>Accountability:</strong> Define who owns the identity, can approve a change, can execute it and can accept an exception. A shared glossary helps communication but does not validate an API payload.</li><li><strong>Execution mode:</strong> In advisory chat, the engineer runs reviewed commands. Tool-enabled operation needs independently enforced permissions and approvals. Persist run state outside chat when resumable, machine-enforced gates are required.</li></ul></article>
-<article class="card purple"><h3>Bounded troubleshooting</h3><ul class="clean-list"><li><strong>Defect loop:</strong> Record the error and observations, state a hypothesis, propose a minimal change and compare results. Preserve the last reviewed baseline.</li><li><strong>Escalation:</strong> The original fourth-iteration halt is a chosen review budget. Stop earlier for destructive changes, privilege expansion or conflicting evidence. Explain uncertainty without inventing success probabilities.</li></ul></article>
-</div>
-<aside class="note"><strong>Evidence-led learning:</strong> Log the verified outcome and residual risk before revising the directive or templates. Review and regression-test updates; obsolete or contradictory rules may need removal. Process counts are not security-success rates.</aside></section><section class="page-section" id="federation" aria-labelledby="federation-title"><header class="section-heading"><span class="eyebrow">[SECTION 03]</span><h2 id="federation-title">OIDC Trust and Cloud-Specific Payloads</h2><p>Workload federation can remove the need for a stored cloud credential on a particular access path. Trust configuration, source integrity and authorization still determine who can use that path and what they can do.</p></header>
-<figure class="schematic"><figcaption>From workload identity to an authorized operation<span class="reference-tag">CONCEPTUAL FLOW · PROVIDER-SPECIFIC DETAILS MUST BE VERIFIED</span></figcaption>
-<ol class="trust-flow">
-<li><strong>1. Source workload</strong>Protected repository, runner, pod or service account initiates the operation.</li>
-<li><strong>2. Issuer assertion</strong>The issuer signs identity claims. The signed assertion is a credential and must be protected.</li>
-<li><strong>3. Trust evaluation</strong>The relying service validates the assertion and applicable issuer, audience, subject and other supported conditions.</li>
-<li><strong>4. Cloud credentials</strong>The platform issues credentials or a session under its own duration and policy rules.</li>
-<li><strong>5. Resource access</strong>The service evaluates effective permissions, network restrictions and relevant policy for the requested operation.</li>
-</ol><p class="flow-caption">The source assertion and resulting cloud session are different credentials. Their lifetimes and validation rules are not a universal 60-minute property.</p></figure>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Trust configuration</h3><ul class="clean-list"><li><strong>Inspect actual claims:</strong> Confirm the issuer, audience and subject format for the selected workload context. Do not infer the subject solely from a display name or assume every workflow uses a branch-based format.</li><li><strong>Protect the source:</strong> Review repository, branch, environment, reusable workflow, runner and service-account mutation paths. Exact matching is useful only when the authorized source is also controlled.</li><li><strong>Match the platform:</strong> AWS roles, Entra applications or managed identities, and Google Cloud federation configurations have different object models. Redirect URI settings apply only where relevant; a blank URI is not a general isolation control.</li></ul></article>
-<article class="card purple"><h3>Permissions and deployment safety</h3><ul class="clean-list"><li><strong>Separate privileges:</strong> Distinguish deployment privileges from runtime permissions. Scope required actions and resources; inspect inherited and resource-based grants and alternate credentials.</li><li><strong>Handle readiness:</strong> Use documented readiness checks and bounded retries. A fixed delay does not guarantee replication. Resolve authentication and authorization errors through the approved flow for the environment.</li><li><strong>Review state:</strong> Use existing-resource references and managed resources deliberately. Inspect replacement and deletion effects, protect state and define recovery. Additive code can still change effective access.</li></ul></article>
-</div>
-<div class="grid cols-3" style="margin-top:1.5rem">
-<article class="card cyan"><h3>Terraform HCL</h3><ul class="clean-list"><li><strong>Review inputs:</strong> Use the provider and resource schemas for the selected cloud, reviewed dependency locks and accurate state ownership.</li><li><strong>Inspect the plan:</strong> Review trust, grants, replacement and deletion before applying. Lifecycle rules have a defined scope.</li></ul></article>
-<article class="card purple"><h3>Native templates and CLI</h3><ul class="clean-list"><li><strong>Use native models:</strong> CloudFormation, Bicep and cloud CLIs have their own schemas and capabilities. Confirm the chosen tool supports each target object.</li><li><strong>Review changes:</strong> Use available previews and policy checks, then retain execution output and the resulting configuration.</li></ul></article>
-<article class="card green"><h3>REST APIs and SDKs</h3><ul class="clean-list"><li><strong>Use supported schemas:</strong> Use native API properties, documented versions and scoped authentication. Do not transfer Terraform property names directly into JSON.</li><li><strong>Handle operations:</strong> Check idempotency, pagination, throttling, retries and partial failure. A successful request is not a complete access review.</li></ul></article>
-</div>
-<p class="references">Claim reference: <a href="https://docs.github.com/en/actions/reference/security/oidc" target="_blank" rel="noopener noreferrer">GitHub Actions OIDC claims and subject formats ↗</a>. A shared review method does not establish equivalent support across these implementation tracks.</p></section><section class="page-section" id="ledger" aria-labelledby="ledger-title"><header class="section-heading"><span class="eyebrow">[SECTION 04]</span><h2 id="ledger-title">Identity Architecture Ledger (IAL)</h2><p>The baseline records what was discovered and deployed before behavioral testing. It should distinguish intended values, observed values and facts that remain unverified.</p></header>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Record the actual boundary</h3><ul class="clean-list"><li><strong>Provenance:</strong> Link each observation to the run, revision, timestamp and source. Record which identity performed discovery and what configuration it could inspect.</li><li><strong>Object identity:</strong> Keep application client IDs, principal object IDs, role identifiers and resource IDs distinct. Record cross-account, cross-tenant or cross-project relationships explicitly.</li></ul></article>
-<article class="card purple"><h3>Keep the baseline honest</h3><ul class="clean-list"><li><strong>Pre-test status:</strong> Record the current configuration without claiming a successful read, denial or completed audit. Append or link later test results with their own timestamps.</li><li><strong>Integrity and handling:</strong> Protect the record according to its sensitivity. Markdown is editable; version history, signatures or protected storage require separate implementation and do not establish the truth of every recorded claim.</li></ul></article>
-</div>
-<figure class="artifact"><figcaption><span>identity_architecture_ledger.md</span><span class="artifact-state">ILLUSTRATIVE TEMPLATE · NOT VERIFIED</span></figcaption><pre tabindex="0" aria-label="identity_architecture_ledger.md example"><code># IDENTITY ARCHITECTURE LEDGER (IAL)
-Record type: ILLUSTRATIVE TEMPLATE — NOT DEPLOYMENT EVIDENCE
-Lifecycle stage: PRE-TEST BASELINE
-Status: PENDING — discovery and configuration read-back required
 
-## Provenance
-Run ID: [record the actual run]
-Configuration revision: [reviewed and executed revision]
-Owner / reviewer: [record accountable people]
-Observed at (UTC): [record the actual timestamp]
-Evidence index: [protected paths or record references]
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
-## Gate 1 — Boundary
-Cloud / environment: [discover and confirm]
-Account / directory / project: [discover and confirm]
-Target resource ID: [discover the full resource identifier]
-State ownership / recovery: [reviewed plan and evidence reference]
+<header class="site-header">
+  <div class="header-top wrap">
+    <a class="small-brand" href="index.html" aria-label="Counterweave home">
+      <span class="small-mark">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 777 389"
+             aria-hidden="true"
+             focusable="false">
+          <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
+          <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
+          <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
+          <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
+        </svg>
+      </span>
+      <span>Counterweave</span>
+    </a>
 
-## Gate 2 — Identity
-Principal type and identifier: [discover and confirm]
-Application client ID / principal object ID: [if applicable; distinguish them]
-Credential inventory and alternate access paths: [review results]
+    <span class="header-credit">by Intelligent Architecture</span>
 
-## Gate 3 — Federation
-Issuer / audience / subject conditions: [observed configuration]
-Source workflow or service account protections: [evidence reference]
-Assertion and cloud-session lifetime settings: [platform-specific evidence]
+    <button class="menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            hidden>
+      Pages
+    </button>
+  </div>
 
-## Gate 4 — Access
-Required operation and resource: [approved intent]
-Direct, inherited and resource-based permissions: [effective-access review]
-Exceptions / limitations / next review: [record explicitly]
+  <nav id="main-nav" class="main-nav wrap" aria-label="Website pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="autonomous-systems.html">Autonomous Systems</a></li>
+      <li><a href="kill-chain.html">The Adversarial Kill Chain</a></li>
+      <li><a href="blueprint.html">Seven-Phase Blueprint</a></li>
+      <li><a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a></li>
+      <li><a href="architectural.html" aria-current="page">Pipeline Architecture</a></li>
+      <li><a href="workflow-portfolio.html">Demonstrations</a></li>
+      <li><a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a></li>
+      <li><a href="glossary.html">System Glossary</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-Runtime validation: NOT RUN
-No access-test result is implied by this baseline record.</code></pre></figure>
-<aside class="note"><strong>About the example fields:</strong> The bracketed entries describe required evidence. They are intentionally not deployment identifiers or executable configuration. Replace them only with observations from an authorized environment when producing a real record.</aside></section><section class="page-section" id="arl" aria-labelledby="arl-title"><header class="section-heading"><span class="eyebrow">[SECTION 05]</span><h2 id="arl-title">Audit Results Ledger (ARL)</h2><p>Assess defined criteria using actual observations. An audit record should make failed checks, incomplete collection and unresolved findings as visible as successful tests.</p></header>
-<div class="status-legend" aria-label="Audit status definitions"><span class="status-pill pass">PASS · criterion met</span><span class="status-pill fail">FAIL · criterion violated</span><span class="status-pill pending">PENDING · evidence incomplete</span><span class="status-pill error">ERROR · check could not run</span></div>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Test the relevant boundary</h3><ul class="clean-list"><li><strong>Allow and deny:</strong> Test the required operation plus relevant out-of-scope actions, resources and source identities. A nonzero exit code alone does not prove a permission boundary.</li><li><strong>Attribution:</strong> Retain enough evidence to identify the principal, target, operation and result. Success on one path does not exclude alternate access or excessive grants.</li></ul></article>
-<article class="card purple"><h3>Close the evidence gap</h3><ul class="clean-list"><li><strong>Asynchronous collection:</strong> Record immediate execution output, then attach service logs and query results when available. Leave dependent criteria pending until the required evidence has been reviewed.</li><li><strong>Scope and sign-off:</strong> State the observation window, limitations, unresolved findings and reviewer decision. A generated ledger does not confer SOC 2 certification, insurer acceptance or audit immunity.</li></ul></article>
-</div>
-<figure class="artifact"><figcaption><span>audit_results_ledger.md</span><span class="artifact-state">ILLUSTRATIVE TEMPLATE · ALL CRITERIA PENDING</span></figcaption><pre tabindex="0" aria-label="audit_results_ledger.md example"><code># AUDIT RESULTS LEDGER (ARL)
-Record type: ILLUSTRATIVE TEMPLATE — NOT A COMPLETED AUDIT
-Overall outcome: NOT ASSESSED
-Run / revision / observation window: [record actual values]
-Reviewer and assessment scope: [record actual values]
+<main id="main-content">
 
-| Review criterion | Status | Evidence / finding |
-| --- | --- | --- |
-| Gate 1: approved boundary and target context | PENDING | Not evaluated |
-| Gate 2: identity and credential configuration | PENDING | Not evaluated |
-| Gate 3: issuer, audience, subject and source controls | PENDING | Not evaluated |
-| Gate 4: effective permissions and access boundaries | PENDING | Not evaluated |
-| Guardrail 1: credentials and sensitive-data handling | PENDING | Not evaluated |
-| Guardrail 2: state, change safety and recovery | PENDING | Not evaluated |
-| Guardrail 3: effective least privilege | PENDING | Not evaluated |
-| Guardrail 4: dependency integrity and payload review | PENDING | Not evaluated |
-| Guardrail 5: runtime output and evidence handling | PENDING | Not evaluated |
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
 
-## Behavioral tests
-Intended operation: NOT RUN — expected outcome and evidence required
-Out-of-scope operation: NOT RUN — verify an authorization denial
-Untrusted workload or claim: NOT RUN — verify the intended trust rejection
-Authentication, network and missing-resource errors: classify separately
+      <div class="hero-brand">
+        <div class="hero-mark">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewBox="0 0 777 389"
+               aria-hidden="true"
+               focusable="false">
+            <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
+            <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
+            <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
+            <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">Counterweave</p>
+          <p class="brand-line">AI systems engineering for machine identity security</p>
+        </div>
+      </div>
 
-## Evidence closure
-Runtime logs and query results: PENDING
-Missing evidence / defects / accepted exceptions: [record findings]
-Required remediation / owner / due date: [record findings]
-Final review decision: PENDING — no sign-off recorded</code></pre></figure></section><section class="page-section" id="kql" aria-labelledby="kql-title"><header class="section-heading"><span class="eyebrow">[SECTION 06]</span><h2 id="kql-title">Telemetry Queries and Evidence Collection</h2><p>Query generation, event collection, query execution and interpretation are separate steps. Collection and ingestion depend on the service and configuration; there is no universal completion delay.</p></header>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Configure collection before testing</h3><ul class="clean-list"><li><strong>Azure:</strong> Confirm resource diagnostic settings, the actual workspace and whether logs use resource-specific tables or AzureDiagnostics. Service-principal sign-ins require their own available log export.</li><li><strong>AWS:</strong> Confirm the selected trail or event data store, event types and relevant resources. S3 object data events need the appropriate collection settings; do not assume they are present.</li><li><strong>Google Cloud:</strong> Verify the required audit log categories, resource and identity fields, access permissions and retention before designing the query.</li></ul></article>
-<article class="card purple"><h3>Interpret observations carefully</h3><ul class="clean-list"><li><strong>Metrics:</strong> A request-count spike can support troubleshooting, but does not by itself identify the caller, prove a successful secret read or establish least privilege.</li><li><strong>Correlate with context:</strong> Use validated principal or session mappings, target, operation, time and available request identifiers. Reused sessions and concurrent jobs can make time-only joins ambiguous.</li><li><strong>Missing evidence:</strong> Report collection or schema gaps. Optional-column handling cannot create missing events or make an unknown schema equivalent to a verified source.</li></ul></article>
-</div>
-<figure class="artifact"><figcaption><span>kql_telemetry.md</span><span class="artifact-state">ILLUSTRATIVE REVIEW RECORD · NOT RUN</span></figcaption><pre tabindex="0" aria-label="kql_telemetry.md example"><code># TELEMETRY REVIEW ARTIFACT
-Record type: ILLUSTRATIVE TEMPLATE
-Collection status: NOT CONFIGURED / NOT RUN
+      <p class="eyebrow">Configuration · Verification · Engineering records</p>
 
-Cloud / service / log destination: [confirm actual values]
-Required log categories or event selectors: [verify enabled]
-Run ID / principal / target / UTC window: [record actual values]
-Query version / schema checked at: [record actual values]
-Executed query and protected result location: [attach after execution]
+      <h1 id="page-title">Machine identity pipeline architecture</h1>
 
-Required observations:
-1. Relevant identity or token-exchange events, where available.
-2. Target service operations and actual status or error codes.
-3. A documented identity/session mapping between records.
-4. Expected allow and deny tests distinguished from unrelated failures.
+      <p class="hero-lead">
+        Connect the intended access, the installed rules and the evidence
+        that shows what happened.
+      </p>
 
-Correlation limitations:
-- Similar timestamps or a shared IP are candidate links, not token identity.
-- A sign-in correlation ID is not automatically the resource request ID.
-- Missing tables, fields, events or collection must remain explicit gaps.
-- An empty result is not proof of no access or of a successful control.
+      <div class="hero-copy">
+        <p>
+          A machine identity configuration connects running software to
+          resources it is allowed to use. That software might be an AI
+          agent, a scheduled job or an application service. Counterweave
+          organizes the work needed to establish that access, examine
+          possible attack paths and preserve the results for other engineers.
+        </p>
+        <p>
+          The <strong>pipeline</strong> on this page is the sequence of
+          preparation, deployment, testing and recordkeeping. The
+          <strong>Architect</strong> is the engineer who owns the decisions.
+          The <strong>System Directive</strong> specifies the procedure and
+          acceptance criteria. The <strong>AI Engine</strong> prepares
+          configuration and tests, interprets returned evidence and proposes
+          corrections. Execution remains subject to the selected human and
+          technical controls.
+        </p>
+      </div>
 
-Review decision and remaining gaps: PENDING</code></pre></figure>
-<h3>Azure inspection examples with explicit schema assumptions</h3>
-<p class="flow-caption">These examples inspect separate event streams; they do not implement a validated end-to-end join. Review the actual schema, principal fields and test window before use. The empty target values deliberately avoid an unscoped search. No query has been executed against a customer workspace.</p>
-<figure class="artifact"><figcaption><span>Key Vault resource-specific events · KQL</span><span class="artifact-state">ILLUSTRATIVE QUERY · NOT EXECUTED</span></figcaption><pre tabindex="0" aria-label="Key Vault resource-specific events · KQL example"><code>// Illustrative Azure resource-specific event inspection — NOT EXECUTED.
-// Requires AZKVAuditLogs collection and permission to query the workspace.
-// Fill targetResourceId from verified discovery before use.
-// Empty input deliberately matches no records; zero rows are not PASS.
+      <div class="actions">
+        <a class="button" href="#anatomy">Follow the architecture</a>
+        <a class="button secondary" href="#federation">Follow an access request</a>
+        <a class="button secondary" href="#ledger">Examine the records</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="page-index wrap" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#anatomy">Configuration and evidence</a>
+    <a href="#workflow">Review loop</a>
+    <a href="#federation">Trust flow</a>
+    <a href="#ledger">Architecture ledger</a>
+    <a href="#arl">Results ledger</a>
+    <a href="#kql">Telemetry</a>
+    <a href="#dpl">Repair records</a>
+    <a href="#index">After handover</a>
+  </nav>
+
+  <section class="section" id="anatomy" aria-labelledby="anatomy-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">From a requirement to an observable result</p>
+        <h2 id="anatomy-title">
+          Configuration and verification begin with the same access plan.
+        </h2>
+        <p>
+          The access plan names the <strong>workload</strong>, meaning the
+          software performing the task, and identifies the actions it needs
+          on particular resources. It also names access that must be refused.
+          Configuration files and test files are prepared from those same
+          requirements so they examine the same identity, resource and operation.
+        </p>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <p class="label">Phase 1 · Project setup</p>
+          <h3>Define the task and authority.</h3>
+          <p>
+            Identify the business owner, intended outcome, target environment
+            and person authorized to approve changes. Distinguish existing
+            resources from proposed resources. Missing information needed for
+            safe configuration must be resolved before dependent work proceeds.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">Phase 2 · Discovery</p>
+          <h3>Establish the actual facts.</h3>
+          <p>
+            Inspect the workload source, cloud identity, existing grants,
+            target resources and logging arrangements. Record actual
+            identifiers and trust values. A familiar resource name or a
+            remembered setting is not a substitute for examining the
+            selected environment.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">Phase 3 · Prepare and deploy</p>
+          <h3>Review, install and read back.</h3>
+          <p>
+            Prepare the proposed files and tests. Review additions, changes,
+            removals and recovery consequences. Execute the approved change,
+            then retrieve the saved cloud settings. Keep the reviewed files
+            and the deployment result tied to the same revision.
+          </p>
+        </article>
+      </div>
+
+      <figure class="schematic" aria-labelledby="streams-caption">
+        <figcaption id="streams-caption">
+          One requirement supports two connected streams of work.
+        </figcaption>
+
+        <div class="flow-node central">
+          <strong>Confirmed scope and discovery record</strong>
+          <p>
+            Workload · cloud identity · trusted source · required actions ·
+            selected resources
+          </p>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+
+        <div class="flow-node central review-node">
+          <strong>Human review and execution controls</strong>
+          <p>
+            The engineer reviews the exact change. Tool permissions and
+            cloud policies constrain what the executor can do.
+          </p>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+
+        <div class="stream-grid">
+          <div class="flow-node">
+            <p class="label">Configuration stream</p>
+            <strong>Prepare and install the arrangement.</strong>
+            <p>
+              Configuration files, resolved dependencies, change preview,
+              execution instructions and recovery steps.
+            </p>
+          </div>
+
+          <div class="flow-node evidence-node">
+            <p class="label">Verification stream</p>
+            <strong>Examine the installed arrangement.</strong>
+            <p>
+              Saved settings, successful requests, selected forbidden
+              requests, activity records and unresolved findings.
+            </p>
+          </div>
+        </div>
+
+        <p class="figure-note">
+          The shared revision connects both streams. A test of yesterday's
+          settings cannot establish the behavior of today's changed configuration.
+        </p>
+      </figure>
+
+      <p class="connection-line">
+        <strong>
+          Phases organize the engineering work. Gates identify access
+          conditions to examine.
+        </strong>
+        A phase can examine several gates, and one gate can be revisited
+        during discovery, deployment and testing. The
+        <a href="blueprint.html">Seven-Phase Blueprint</a>
+        explains the full sequence.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Phases 4–7 · Test, assess, preserve and close</p>
+        <h2 id="workflow-title">Close the loop with observations.</h2>
+        <p>
+          The AI Engine needs returned evidence to judge a proposed
+          configuration. It cannot infer a successful deployment from the
+          files it wrote. The engineer must preserve enough context to
+          distinguish a policy defect from an incorrect test, a missing
+          prerequisite or a temporary service condition.
+        </p>
+      </div>
+
+      <figure class="schematic" aria-labelledby="loop-caption">
+        <figcaption id="loop-caption">
+          Use this review loop within the seven-phase procedure.
+        </figcaption>
+
+        <ol class="sequence four">
+          <li>
+            <span class="step">1</span>
+            <h3>Establish the baseline.</h3>
+            <p>
+              Record the deployed revision and saved settings before
+              testing. This is the arrangement the results will describe.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">2</span>
+            <h3>Run the reviewed check.</h3>
+            <p>
+              Use the intended identity, operation and resource. Keep
+              execution within the approved scope.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">3</span>
+            <h3>Inspect the returned result.</h3>
+            <p>
+              Compare the expected outcome with the actual response.
+              Record the reason for failure or refusal.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">4</span>
+            <h3>Accept, repair or reassess.</h3>
+            <p>
+              Preserve successful evidence. Review proposed corrections
+              and repeat the affected checks after a change.
+            </p>
+          </li>
+        </ol>
+
+        <p class="figure-note">
+          These four review steps are not four additional phases or cloud
+          gates. They describe the feedback needed to complete the
+          existing procedure.
+        </p>
+      </figure>
+
+      <div class="connection">
+        <h3>Count actual repair attempts.</h3>
+        <p>
+          Counterweave calls for reassessment after three unsuccessful
+          corrective attempts at the same unresolved problem. Reassessment
+          occurs before another attempt. Drafting a correction is not an
+          executed attempt. If a cloud change succeeded but formatting the
+          output failed, inspect the saved state before repeating the change.
+        </p>
+        <p>
+          Carry the baseline, results and open issues between assistants
+          in a dated handover record. Chat history alone should not be the
+          only place where the current state is preserved.
+        </p>
+      </div>
+
+      <aside class="adversarial">
+        <p class="eyebrow">Attacker perspective · A false pass</p>
+        <h3>A broken test can leave a real opening.</h3>
+        <p>
+          A forbidden request that fails because the file does not exist
+          has not demonstrated a permission boundary. An attacker may
+          still reach an existing file. Counterweave connects the
+          requesting identity, actual target and refusal reason so an
+          unrelated error is not recorded as a successful defense.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="federation" aria-labelledby="federation-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">
+          Identity statements, cloud identities and resource access
+        </p>
+        <h2 id="federation-title">
+          Follow the request through the actual trust arrangement.
+        </h2>
+        <p>
+          <strong>Federation</strong> allows a cloud to accept identity
+          evidence issued by another trusted service. In the GitHub-to-AWS
+          example below, GitHub describes the running job. AWS decides
+          whether that job may use a selected IAM role. An
+          <strong>IAM role</strong> is an AWS identity with trust rules
+          and permissions.
+        </p>
+        <p>
+          A <strong>repository</strong> stores code and supporting files;
+          GitHub is one repository hosting service. A running GitHub
+          Actions job is the workload in this example. The repository
+          itself is not the running job, and the AI assistant preparing
+          its configuration is a separate actor.
+        </p>
+      </div>
+
+      <figure class="schematic" aria-labelledby="trust-caption">
+        <figcaption id="trust-caption">
+          Example request path: a GitHub Actions job accessing AWS.
+        </figcaption>
+
+        <ol class="sequence five">
+          <li>
+            <span class="step">1</span>
+            <h3>The job runs.</h3>
+            <p>
+              The workflow starts in a particular source context, such
+              as a repository and branch or environment.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">2</span>
+            <h3>GitHub issues evidence.</h3>
+            <p>
+              GitHub supplies a signed OIDC token. OpenID Connect (OIDC)
+              is the identity protocol used for this statement.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">3</span>
+            <h3>AWS checks admission.</h3>
+            <p>
+              The job presents the token to AWS Security Token Service
+              (STS), requesting the selected role through
+              <code>AssumeRoleWithWebIdentity</code>.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">4</span>
+            <h3>AWS issues credentials.</h3>
+            <p>
+              If the checks pass, STS returns temporary credentials for
+              a role session. These are different from the GitHub token.
+            </p>
+          </li>
+
+          <li>
+            <span class="step">5</span>
+            <h3>The service checks access.</h3>
+            <p>
+              The job uses those credentials to request a resource
+              operation. Applicable AWS permission rules determine
+              whether it is allowed.
+            </p>
+          </li>
+        </ol>
+
+        <p class="figure-note">
+          A valid session can make further requests without repeating
+          the original GitHub token exchange. Protect its credentials
+          throughout their lifetime.
+        </p>
+      </figure>
+
+      <p class="source">
+        Provider references:
+        <a href="https://docs.github.com/en/actions/reference/security/oidc">
+          GitHub OIDC identity statements
+        </a>
+        and
+        <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html">
+          AWS temporary role credentials
+        </a>.
+      </p>
+
+      <div class="connection">
+        <h3>Inspect the issuer, audience and subject.</h3>
+        <p>
+          The <strong>issuer</strong> identifies who issued the statement.
+          GitHub's issuer is
+          <code>https://token.actions.githubusercontent.com</code>.
+          The <strong>audience</strong> identifies its intended recipient.
+          The <strong>subject</strong> identifies the workload source
+          described by the statement. Discover their actual values and
+          match the supported trust conditions to the intended source.
+          Do not assume every job has the same subject format.
+        </p>
+      </div>
+
+      <div class="subheading">
+        <h3>The four AWS gates examine specific configuration objects.</h3>
+        <p>
+          These are the manual's AWS implementation checks. They are not
+          four mandatory approvals encountered by every resource request.
+        </p>
+      </div>
+
+      <div class="cards two gates">
+        <article>
+          <p class="label">Gate 1</p>
+          <h3>Identity provider registration</h3>
+          <p>
+            Inspect the saved AWS IAM OIDC provider. It identifies the
+            accepted external issuer and configured audiences.
+            Registering GitHub does not, by itself, authorize every
+            GitHub job to assume a role.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">Gate 2</p>
+          <h3>Role trust</h3>
+          <p>
+            Inspect the selected role's trust policy. It names the
+            accepted provider and conditions for admission, including
+            the intended audience and subject. Test unwanted source
+            contexts separately from resource permissions.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">Gate 3</p>
+          <h3>Role permissions</h3>
+          <p>
+            Inspect the role's allowed actions and resources, then
+            examine the other policies that affect the request.
+            Include authority to change roles, trust rules or
+            credentials, not just access to business data.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">Gate 4</p>
+          <h3>Secret resource policy</h3>
+          <p>
+            Inspect the policy attached to the selected AWS Secrets
+            Manager secret. This is a resource-side access rule. It is
+            not the source of the role's temporary credentials, and
+            checking it does not test an S3 object's access rules.
+          </p>
+        </article>
+      </div>
+
+      <p class="connection-line">
+        For same-account AWS access, an Allow in a role policy and an
+        Allow in a resource policy are not always both required.
+        Evaluate the applicable policies together, including explicit
+        denials and relevant encryption-key permissions. See
+        <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">
+          AWS policy evaluation
+        </a>
+        and
+        <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">
+          Secrets Manager resource policies
+        </a>.
+      </p>
+
+      <aside class="adversarial">
+        <p class="eyebrow">
+          Attacker perspective · Borrowed identity and excess authority
+        </p>
+        <h3>Admission and permission are different opportunities.</h3>
+        <p>
+          A broad trust rule may admit a job from an unintended source.
+          Excessive permissions may then let that session read unrelated
+          data or alter another identity. Gate 2 examines the first
+          opening; Gate 3 and relevant resource policies examine the
+          second. A stolen valid session creates a different case: its
+          permitted actions and remaining lifetime still matter.
+        </p>
+        <p>
+          That is why Counterweave examines source protection as well
+          as cloud settings. Who can change a workflow, reuse it, alter
+          its environment or control its runner can affect who reaches
+          the trusted execution path.
+        </p>
+      </aside>
+
+      <div class="cross-cloud">
+        <h3>Carry the reasoning across clouds. Translate the objects.</h3>
+        <p>
+          <strong>Boundary, Principal, Federation and Authorization</strong>
+          are broad architectural questions: where access applies,
+          which identity acts, what external evidence is accepted and
+          what actions are allowed. They are not substitute names for
+          AWS Gates 1–4.
+        </p>
+        <p>
+          Microsoft Entra ID uses federated identity credentials with
+          supported application or managed-identity arrangements.
+          Google Cloud uses workload identity pools and providers,
+          with direct resource access where supported or service
+          account impersonation. Counterweave's Google Cloud extension
+          still needs its own implementation and testing.
+        </p>
+        <p class="source">
+          <a href="https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation">
+            Microsoft workload identity federation
+          </a>
+          ·
+          <a href="https://cloud.google.com/iam/docs/workload-identity-federation">
+            Google Cloud workload identity federation
+          </a>
+        </p>
+      </div>
+
+      <div class="subheading">
+        <h3>Choose the implementation format, then inspect what it submits.</h3>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <h3>Terraform configuration</h3>
+          <p>
+            Infrastructure as code describes resources in inspectable
+            files. Terraform commonly uses HCL, its configuration
+            language. Review resolved provider versions, the plan and
+            state storage. Protect state because it can contain
+            sensitive values.
+          </p>
+        </article>
+
+        <article>
+          <h3>Native templates and commands</h3>
+          <p>
+            CloudFormation, Bicep and cloud command-line tools have
+            their own fields and execution behavior. Separate the
+            deployment identity's authority to change infrastructure
+            from the workload's authority to perform its task.
+          </p>
+        </article>
+
+        <article>
+          <h3>API requests and SDKs</h3>
+          <p>
+            An API is a service interface; an SDK is a software library
+            for using it. Validate the actual request fields. Handle
+            paginated results, service rate limits and partial
+            completion. Inspect what changed before retrying a failed
+            operation.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ledger" aria-labelledby="ledger-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">IAL · The configuration baseline</p>
+        <h2 id="ledger-title">Identity Architecture Ledger</h2>
+        <p>
+          The <strong>Identity Architecture Ledger (IAL)</strong>
+          records how the workload, cloud identity, trusted source
+          and resources connect. It separates intended settings from
+          settings actually retrieved from the cloud. This gives testing
+          a specific baseline and gives a receiving engineer the context
+          needed to examine it.
+        </p>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <h3>Identify the objects.</h3>
+          <p>
+            Record the account, tenant or project and exact identity
+            and resource identifiers. An Entra application client ID
+            and a service principal object ID identify different
+            objects. An AWS role ARN identifies the role; a session
+            ARN identifies a particular assumed-role session.
+          </p>
+        </article>
+
+        <article>
+          <h3>Identify the observation.</h3>
+          <p>
+            Record who retrieved each setting, when it was retrieved
+            and which revision it describes. Preserve a reference to
+            the returned evidence. Leave inaccessible or unexamined
+            settings marked as unknown.
+          </p>
+        </article>
+
+        <article>
+          <h3>Connect to the tests.</h3>
+          <p>
+            Give each requirement a stable reference that the Audit
+            Results Ledger can reuse. Reading back the correct policy
+            establishes what was saved. A request test examines what
+            happened when that arrangement was used.
+          </p>
+        </article>
+      </div>
+
+      <details class="artifact">
+        <summary>View an illustrative IAL structure</summary>
+        <div class="artifact-body">
+          <p>
+            This template is for the AWS gate arrangement above.
+            Placeholders are not evidence of an installed or tested
+            configuration.
+          </p>
+
+<pre><code>IDENTITY ARCHITECTURE LEDGER
+Record ID / run ID / requirement IDs: [to record]
+Configuration revision / observation time: [to record]
+Business owner / reviewer / discovery caller: [to record]
+
+CONTEXT
+Boundary: [account, applicable Region, resource scope]
+Principal: [role ARN and workload source]
+Required actions / resources: [exact operations and identifiers]
+Existing grants / dependencies / recovery owner: [to inspect]
+
+AWS CONFIGURATION CHECKS
+Gate 1 - Identity provider registration: [issuer, audiences, evidence]
+Gate 2 - Role trust: [accepted source conditions, policy evidence]
+Gate 3 - Role permissions: [actions, resources, applicable restrictions]
+Gate 4 - Secret resource policy: [selected secret ARN, policy evidence]
+
+For each setting: [intended value | observed value | evidence reference]
+Unknowns / exceptions / evidence custody: [to record]
+Behavioral testing: NOT RUN; see the linked Audit Results Ledger.</code></pre>
+        </div>
+      </details>
+
+      <p class="connection-line">
+        Accuracy and integrity need separate checks. A ledger can
+        describe the wrong environment even if its file has not changed.
+        A correct ledger can also be altered later. Review its contents
+        and establish the required storage, access restrictions, revision
+        history and independent integrity checks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="arl" aria-labelledby="arl-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">ARL · Expected and observed behavior</p>
+        <h2 id="arl-title">Audit Results Ledger</h2>
+        <p>
+          The <strong>Audit Results Ledger (ARL)</strong> connects a
+          defined check to the identity used, the request made and the
+          actual result. It references the IAL baseline so the reader
+          knows which arrangement was tested. Keep trust-admission
+          checks separate from requests made with an already established
+          cloud session.
+        </p>
+      </div>
+
+      <div class="statuses" aria-label="Evidence status vocabulary">
+        <p>
+          <strong>PASS</strong>
+          <span>The stated acceptance criterion was met.</span>
+        </p>
+        <p>
+          <strong>FAIL</strong>
+          <span>The expected property was not met.</span>
+        </p>
+        <p>
+          <strong>PENDING</strong>
+          <span>Required evidence is incomplete.</span>
+        </p>
+        <p>
+          <strong>ERROR</strong>
+          <span>The check could not determine a result.</span>
+        </p>
+      </div>
+
+      <div class="connection">
+        <h3>Show the coverage as well as the outcome.</h3>
+        <p>
+          Record required successful operations and selected forbidden
+          operations. Also identify relevant requests that were not
+          tested and explain their selection or omission. A completed
+          set of tests establishes those results for the recorded
+          revision and conditions. It does not turn untested paths
+          into passing tests.
+        </p>
+        <p>
+          A request that fails because of a network problem, an expired
+          credential or a missing target must not be labeled a successful
+          permission denial. Preserve the actual response and the
+          reasoning used to classify it.
+        </p>
+      </div>
+
+      <p class="connection-line">
+        Include the five enterprise guardrails in the review:
+        <strong>
+          Credential and Data Handling; Existing Assets and Recovery;
+          Effective Least Privilege; Dependencies and Payload Validation;
+          Runtime Output and Audit Evidence.
+        </strong>
+        The
+        <a href="ai-systems-engineering.html#translation-matrix">
+          Tethered AI page
+        </a>
+        connects each requirement to supporting controls and evidence.
+      </p>
+
+      <details class="artifact">
+        <summary>View an illustrative ARL structure</summary>
+        <div class="artifact-body">
+<pre><code>AUDIT RESULTS LEDGER
+Run ID / IAL baseline / deployed revision: [to record]
+Test ID / requirement / related gate: [to record]
+Requesting identity / source context / session: [to record]
+Operation / exact resource / relevant conditions: [to record]
+Expected outcome / acceptance criterion: [to define before execution]
+
+Execution time: NOT RUN
+Observed response / refusal reason: NOT OBSERVED
+Supporting settings / activity records: [evidence references]
+Result: PENDING
+Reviewer / classification rationale: [to record]
+
+COVERAGE
+Required successful requests: [planned, executed, unresolved]
+Selected forbidden requests: [planned, executed, unresolved]
+Relevant requests not tested: [list and reason]
+Missing evidence / limitations / follow-up owner: [to record]
+Acceptance decision / scope / date: [to record]</code></pre>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="kql" aria-labelledby="kql-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Telemetry · Recorded system activity</p>
+        <h2 id="kql-title">Collect the right events before querying them.</h2>
+        <p>
+          <strong>Telemetry</strong> is activity information produced
+          by systems and services. A saved query only describes how
+          to retrieve that information. Evidence requires enabled
+          collection, access to the destination, an executed query
+          and retained results tied to the test.
+        </p>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <h3>Microsoft Entra and Azure</h3>
+          <p>
+            Identity sign-ins and resource operations can appear in
+            different records. Confirm the export and diagnostic
+            settings. Key Vault records may use a resource-specific
+            table such as <code>AZKVAuditLogs</code> or a different
+            configured destination and schema.
+          </p>
+        </article>
+
+        <article>
+          <h3>AWS</h3>
+          <p>
+            Confirm the CloudTrail collection and selected event types.
+            S3 object reads and writes are data events. They are not
+            logged by trails or event data stores by default. Enable
+            the required collection before relying on those records.
+          </p>
+          <p class="source">
+            <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">
+              CloudTrail data-event collection
+            </a>
+          </p>
+        </article>
+
+        <article>
+          <h3>Google Cloud</h3>
+          <p>
+            Check the relevant Cloud Audit Logs category, resource,
+            principal fields, retention and reader permissions.
+            Establish which events are available for the chosen
+            service before defining an evidence requirement.
+          </p>
+        </article>
+      </div>
+
+      <div class="connection">
+        <h3>Correlate records using demonstrated relationships.</h3>
+        <p>
+          <strong>Correlation</strong> means connecting records that
+          describe the same activity. Use request identifiers, session
+          information and identity fields supported by the services
+          involved. Two events sharing an IP address and approximate
+          time do not, by themselves, establish that they belong to
+          the same request.
+        </p>
+        <p>
+          An identity sign-in correlation ID is not automatically the
+          resource service's request ID. Document the actual
+          relationship used. Metrics can show counts or trends without
+          identifying who performed a particular action.
+        </p>
+      </div>
+
+      <details class="artifact">
+        <summary>View the telemetry collection checklist</summary>
+        <div class="artifact-body">
+<pre><code>TELEMETRY EVIDENCE RECORD
+Cloud / service / log destination: [to confirm]
+Enabled event categories / collection start time: [to confirm]
+Run ID / principal / resource / test window: [to record]
+Query text / schema / execution time: [to retain]
+Returned results / protected evidence location: [to retain]
+Identity-to-session-to-resource relationship: [to explain]
+Missing events / delays / collection limits: [to record]
+Retention / access controls / review owner: [to record]
+Evidence status: PENDING until the required records are examined.</code></pre>
+        </div>
+      </details>
+
+      <div class="subheading">
+        <h3>Two Azure inspection queries</h3>
+        <p>
+          <strong>KQL</strong> means Kusto Query Language. These examples
+          inspect separate tables; they do not perform a verified
+          end-to-end correlation. Supply the target value, confirm the
+          table schema and select the relevant time window. Empty
+          placeholders intentionally return no records.
+        </p>
+      </div>
+
+      <details class="artifact">
+        <summary>Example: inspect a selected Key Vault's activity</summary>
+        <div class="artifact-body">
+          <p>
+            Requires collection into <code>AZKVAuditLogs</code> and
+            permission to query it. Examine the returned identity fields
+            and response details for the intended request.
+          </p>
+
+<pre><code>// Supply the Key Vault resource ID before running.
 let targetResourceId = "";
 AZKVAuditLogs
 | where TimeGenerated &gt; ago(30m)
@@ -322,10 +2049,28 @@ AZKVAuditLogs
 | where _ResourceId =~ targetResourceId
 | project TimeGenerated, OperationName, HttpStatusCode,
           ResultType, CallerIpAddress, Identity, CorrelationId
-| order by TimeGenerated desc</code></pre></figure>
-<figure class="artifact"><figcaption><span>Entra service-principal sign-ins · KQL</span><span class="artifact-state">ILLUSTRATIVE QUERY · NOT EXECUTED</span></figcaption><pre tabindex="0" aria-label="Entra service-principal sign-ins · KQL example"><code>// Illustrative Entra service-principal event inspection — NOT EXECUTED.
-// Requires the corresponding sign-in log export and query permissions.
-// Supply the verified application client ID, not a principal object ID.
+| order by TimeGenerated desc</code></pre>
+
+          <p class="source">
+            <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azkvauditlogs">
+              Microsoft AZKVAuditLogs schema
+            </a>
+          </p>
+        </div>
+      </details>
+
+      <details class="artifact">
+        <summary>
+          Example: inspect an application's service principal sign-ins
+        </summary>
+        <div class="artifact-body">
+          <p>
+            Requires sign-in export to this table and query permission.
+            Supply the application client ID, which is different from
+            the service principal object ID.
+          </p>
+
+<pre><code>// Supply the application client ID before running.
 let targetAppId = "";
 AADServicePrincipalSignInLogs
 | where TimeGenerated &gt; ago(30m)
@@ -333,58 +2078,296 @@ AADServicePrincipalSignInLogs
 | where AppId == targetAppId
 | project TimeGenerated, AppId, ServicePrincipalId,
           ResultType, ResultSignature, CorrelationId, IPAddress
-| order by TimeGenerated desc</code></pre></figure>
-<p class="references">Schema references: <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azkvauditlogs" target="_blank" rel="noopener noreferrer">AZKVAuditLogs ↗</a> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs" target="_blank" rel="noopener noreferrer">AADServicePrincipalSignInLogs ↗</a>. AWS collection reference: <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html" target="_blank" rel="noopener noreferrer">CloudTrail data events ↗</a>.</p>
-<aside class="note"><strong>Cloud-specific query engines:</strong> CloudTrail Lake SQL, Athena SQL, Azure KQL and Google Cloud Logs Explorer use different sources and schemas. Build and test a query for the chosen destination rather than labeling a generic filter as universal forensic correlation.</aside></section><section class="page-section" id="dpl" aria-labelledby="dpl-title"><header class="section-heading"><span class="eyebrow">[SECTION 07]</span><h2 id="dpl-title">Defect, Patch and Improvement Records</h2><p>Capture diagnostic history while it is available. A reproducible lesson connects the symptom, cause, change and verification result without turning a local workaround into a universal rule.</p></header>
-<div class="grid cols-3">
-<article class="card cyan"><h3>1. Isolate the defect</h3><ul class="clean-list"><li><strong>Evidence:</strong> Record the exact error, context, affected revision and current hypothesis. Redact sensitive payloads.</li><li><strong>Controlled experiment:</strong> Review the smallest useful change, expected outcome and recovery before retrying.</li></ul></article>
-<article class="card purple"><h3>2. Reassess the trajectory</h3><ul class="clean-list"><li><strong>Attempt budget:</strong> The original three repair attempts followed by a fourth-iteration review can be retained as a chosen process rule. It is not a scientific safety threshold.</li><li><strong>Risk review:</strong> Use the observed error changes and blast radius. Do not weaken policy or invent a success percentage to justify continuation.</li></ul></article>
-<article class="card green"><h3>3. Release a tested lesson</h3><ul class="clean-list"><li><strong>Reproduction:</strong> Verify the fix, its security effects and relevant regression cases. A successful workaround does not establish a universal root cause.</li><li><strong>Versioned update:</strong> Review directive or template changes. Permit obsolete rules to be revised or retired. Record counts from actual entries.</li></ul></article>
-</div>
-<figure class="artifact"><figcaption><span>patch_ledger.md</span><span class="artifact-state">ILLUSTRATIVE TEMPLATE · NO VERIFIED FIX ASSERTED</span></figcaption><pre tabindex="0" aria-label="patch_ledger.md example"><code># DEFECT &amp; PATCH LEDGER (DPL)
-Record type: ILLUSTRATIVE TEMPLATE — NOT A VERIFIED INCIDENT HISTORY
+| order by TimeGenerated desc</code></pre>
 
-## Entry: [unique defect ID and descriptive title]
-Run / configuration revision / affected scope: [record actual values]
-Error / symptom: [exact sanitized error and evidence reference]
-Initial cause hypothesis: [separate inference from observation]
-
-| Attempt | Proposed change | Expected observation | Actual result | Evidence |
-| --- | --- | --- | --- | --- |
-| NOT RUN | No change authorized | Not evaluated | PENDING | None |
-
-Confirmed cause: NOT ESTABLISHED
-Verified fix: NOT ESTABLISHED
-Security effects / recovery / residual risk: PENDING REVIEW
-Decision: Continue scoped testing / escalate / abandon hypothesis
-Owner and review checkpoint: [record actual values]
-
-## Candidate lesson
-Proposed directive or template change: [only after evidence supports it]
-Regression cases and results: NOT RUN
-Reviewer approval and released revision: PENDING</code></pre></figure>
-<aside class="note"><strong>No invented incident provenance:</strong> The original examples of diagnostic collisions, claim mismatch, replication delay and MFA errors are useful failure categories. Without supporting execution records, this page does not label them proven incidents or claim that a fixed delay or portal handoff prevents recurrence.</aside></section><section class="page-section" id="index" aria-labelledby="index-title"><header class="section-heading"><span class="eyebrow">[SECTION 08]</span><h2 id="index-title">Day-2 Capability Review Domains</h2><p>Extend the baseline through scoped, cloud-specific changes. The domains below organize candidate work; they are not a catalog of implemented or validated modules.</p></header>
-<div class="grid cols-2">
-<article class="card cyan"><h3>Recheck before expansion</h3><ul class="clean-list"><li><strong>Refresh context:</strong> Read the current baseline and effective policies. Reuse prior facts only after verifying that their assumptions, dependencies and source protections remain current.</li><li><strong>Review the change:</strong> Identify privileges, licensing or platform prerequisites, new dependencies and the proposed state changes. Additive code can introduce denies, conflicts or broader access.</li></ul></article>
-<article class="card purple"><h3>Validate and own the result</h3><ul class="clean-list"><li><strong>Retest:</strong> Run relevant allow/deny cases and check log coverage. Update the baseline and findings using actual evidence; do not inherit a previous PASS automatically.</li><li><strong>Operational handoff:</strong> Assign monitoring, review and recovery ownership. Document exceptions and expiration, and include a safe rollback or compensating action.</li></ul></article>
-</div>
-<div class="domain-grid" style="margin-top:1.5rem"><article class="domain-card"><h3>01 · Boundary and Directory Foundations</h3><ul><li>Account, tenant, project and organization ownership</li><li>Principal inventory, administrative roles and organizational boundaries</li><li>Attributes, tags and access-policy prerequisites</li></ul><p>Review which objects and permissions the module changes.</p></article><article class="domain-card"><h3>02 · Conditional and Perimeter Controls</h3><ul><li>Workload conditional access where supported</li><li>Organization guardrails, permission boundaries and session restrictions</li><li>Private endpoints, network perimeters and service-access controls</li></ul><p>These controls operate at different layers and are not interchangeable across clouds.</p></article><article class="domain-card"><h3>03 · Credentials and Keys</h3><ul><li>Federation providers and alternate credential retirement</li><li>Key-management permissions, rotation and hardware-backed operations</li><li>Human administrator authentication and emergency access</li></ul><p>Human MFA and workload authentication require distinct designs.</p></article><article class="domain-card"><h3>04 · Cross-Boundary Federation</h3><ul><li>Cross-account, tenant or project trust</li><li>External issuers and workload identity pools</li><li>Resource sharing, attribute conditions and source ownership</li></ul><p>Review both sides of trust and the ability to modify the trusted source.</p></article><article class="domain-card"><h3>05 · Workload Lifecycle</h3><ul><li>Roles, applications, service principals and service accounts</li><li>Managed and Kubernetes workload identities</li><li>Ownership, credential inventory and deprovisioning</li></ul><p>Verify the specific identity mechanism and its supported controls.</p></article><article class="domain-card"><h3>06 · Privileged Governance</h3><ul><li>Deployment privileges and time-limited elevation</li><li>Access reviews, unused grants and exception expiration</li><li>Owner assignment, separation of duties and change approval</li></ul><p>Workforce governance features do not automatically govern machine identities.</p></article><article class="domain-card"><h3>07 · Hybrid and Multi-Cloud Telemetry</h3><ul><li>Federation or synchronization health where relevant</li><li>Cloud audit collection, alert routing and retention</li><li>Credential use, identity changes and effective-access drift</li></ul><p>A saved query becomes an operational detector only with a working collection and response process.</p></article></div>
-<aside class="note"><strong>Coverage should be demonstrated:</strong> For each module, show whether it is planned, implemented or tested, and link the matching configuration and evidence. Inspect the <a href="add-capabilities.html">Day-2 modules page</a> for project details and the <a href="workflow-portfolio.html">demonstrations</a> for the available execution records.</aside></section>
-</main><footer class="ip-footer">
-        <div class="footer-crest-wrapper">
-            <svg class="footer-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
+          <p class="source">
+            <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs">
+              Microsoft service principal sign-in schema
+            </a>
+          </p>
         </div>
-        <strong>&copy; 2026 Steven Tuschman | Adversarial Kill-Chain Counter-Engineering&trade; (adversarialkillchaincounterengineering.com). All Rights Reserved.</strong>
-<br>
-        The Adversarial Kill-Chain Counter-Engineering State Machine, Sequential Kill-Chain Counter-Engineering Protocol, Execution Triad governance model, Four Architectural Gates of Machine Identity, Five Enterprise Guardrails, Build Coordinate Matrix, and 26-Variable System Glossary are proprietary intellectual property. Unauthorized reproduction, distribution, or commercial adaptation is strictly prohibited.
-    </footer></body></html>
+      </details>
+
+      <aside class="adversarial">
+        <p class="eyebrow">Attacker perspective · An activity gap</p>
+        <h3>No returned events does not mean no activity.</h3>
+        <p>
+          An attacker benefits when the relevant resource operation is
+          never collected or the query looks in the wrong place.
+          Counterweave treats missing evidence as something to resolve.
+          It does not convert an empty query result into proof that
+          access was blocked.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="dpl" aria-labelledby="dpl-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">DPL · Preserve the cause, correction and retest</p>
+        <h2 id="dpl-title">Defect and Patch Ledger</h2>
+        <p>
+          The <strong>Defect and Patch Ledger (DPL)</strong> records
+          a problem, the evidence behind a proposed explanation, the
+          attempted correction and its observed effect. It separates
+          a suspected cause from a verified cause. This prevents the
+          next engineer or assistant from repeating unsuccessful
+          changes without understanding them.
+        </p>
+      </div>
+
+      <div class="cards three">
+        <article>
+          <h3>Describe the failure.</h3>
+          <p>
+            Preserve the actual error, affected revision and expected
+            behavior. State whether the cause is known or still a
+            hypothesis. Include any changes that succeeded before
+            the failure appeared.
+          </p>
+        </article>
+
+        <article>
+          <h3>Review the correction.</h3>
+          <p>
+            Identify the smallest justified change, affected resources
+            and recovery steps. Keep it within the approved scope.
+            Changed files or targets return to review before execution.
+          </p>
+        </article>
+
+        <article>
+          <h3>Retest and review the lesson.</h3>
+          <p>
+            Repeat the affected checks and inspect unintended effects.
+            A candidate improvement enters a later directive revision
+            only after review. Regression checks test whether the
+            change reintroduces earlier problems.
+          </p>
+        </article>
+      </div>
+
+      <details class="artifact">
+        <summary>View an illustrative DPL structure</summary>
+        <div class="artifact-body">
+<pre><code>DEFECT AND PATCH LEDGER
+Defect ID / run ID / affected revision: [to record]
+Observed symptom / evidence reference: [to record]
+Proposed cause: UNCONFIRMED
+Approved correction / scope / recovery: [to record]
+
+ATTEMPT RECORD
+Attempt number / executor / time: [to record]
+Expected effect / observed effect: [to compare]
+Retest references / unintended effects: [to retain]
+Verified cause and correction: NOT ESTABLISHED
+Reassessment / next action / owner: [to record]
+
+DIRECTIVE IMPROVEMENT
+Candidate revision / regression results / reviewer: [to record]
+Adoption decision: PENDING</code></pre>
+        </div>
+      </details>
+
+      <p class="connection-line">
+        Improvement is a reviewed engineering activity. A successful
+        repair in one environment does not automatically justify
+        applying that change to every environment.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="index" aria-labelledby="index-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">
+          Day 2 · Operation after deployment and handover
+        </p>
+        <h2 id="index-title">
+          Define what will keep the configuration current.
+        </h2>
+        <p>
+          A handover preserves a known configuration and its evidence.
+          Ongoing checking needs a named owner, a change trigger or
+          schedule, suitable credentials and a response procedure.
+          These seven domains identify follow-on engineering to assess
+          with the receiving organization. They do not imply that
+          monitoring is already installed.
+        </p>
+      </div>
+
+      <div class="cards two domains">
+        <article>
+          <p class="label">01 · Foundations</p>
+          <h3>Boundary and directory</h3>
+          <p>
+            Maintain the account, tenant and project inventory.
+            Identify owners, administrative roles, identity records
+            and dependencies. Resolve changes in ownership before
+            relying on earlier assumptions.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">02 · Conditions</p>
+          <h3>Conditional and perimeter controls</h3>
+          <p>
+            Review organization restrictions, permissions boundaries,
+            session conditions and network access. Apply workload
+            Conditional Access only where the selected identity and
+            platform support it.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">03 · Credentials</p>
+          <h3>Credentials and encryption keys</h3>
+          <p>
+            Review federation, alternate credentials, key permissions
+            and rotation arrangements. Separate human administrator
+            sign-in and emergency access from the workload's
+            authentication path.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">04 · Federation</p>
+          <h3>Cross-boundary trust</h3>
+          <p>
+            Reassess cross-account, cross-tenant and cross-project
+            access. Review both sides of the trust relationship and
+            who can change the workload source, provider settings
+            or shared resource.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">05 · Lifecycle</p>
+          <h3>Workload identity lifecycle</h3>
+          <p>
+            Track creation, ownership changes and removal of roles,
+            applications, service accounts and managed identities.
+            Remove obsolete access when a workload is retired or
+            its task changes.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">06 · Privilege</p>
+          <h3>Privileged access governance</h3>
+          <p>
+            Review deployment authority, time-limited elevation and
+            unused grants. Assign responsibility for access reviews
+            and exceptions. Check which governance features actually
+            cover the machine identities in use.
+          </p>
+        </article>
+
+        <article>
+          <p class="label">07 · Observation</p>
+          <h3>Hybrid and multi-cloud telemetry</h3>
+          <p>
+            Review audit collection, federation health, identity
+            changes, alerts and retention. Detect configuration drift,
+            meaning a difference from the approved baseline. Assign
+            an owner to investigate and resolve it.
+          </p>
+        </article>
+      </div>
+
+      <div class="closing">
+        <h3>A relevant change starts another evidence cycle.</h3>
+        <p>
+          Refresh discovery, review the proposed change, inspect the
+          saved settings and repeat affected tests. An additional grant
+          can broaden access. An additional restriction can break
+          required work. Preserve the previous baseline, record the new
+          revision and make the acceptance decision explicit.
+        </p>
+        <div class="actions">
+          <a class="button secondary" href="add-capabilities.html">
+            Day-2 capability planning
+          </a>
+          <a class="button secondary" href="workflow-portfolio.html">
+            Engineering demonstrations
+          </a>
+          <a class="button secondary" href="ai-systems-engineering.html">
+            Tethered AI and safeguards
+          </a>
+        </div>
+      </div>
+
+      <p class="manual-reference">
+        Terminology and structure follow the
+        <strong>Counterweave Machine Identity Security Engineering Manual</strong>,
+        Edition 5.1, 98 pages, November 26, 2026.
+        Cloud access architecture: pp. 19–25.
+        Evidence records: pp. 54–55.
+        <a href="contact.html">Request the manual</a>
+        or use the <a href="glossary.html">System Glossary</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <div>
+    <strong>Counterweave</strong>
+    <p>AI systems engineering for machine identity security</p>
+    <p>© 2026 Steven Tuschman. All rights reserved.</p>
+  </div>
+
+  <div>
+    <p>
+      Previously developed as Adversarial Kill Chain Counter Engineering.
+    </p>
+    <p>
+      <a href="aws-demonstrations.html">AWS demonstrations</a>
+      ·
+      <a href="workflow-portfolio.html">Microsoft development records</a>
+      ·
+      <a href="#top">Back to top</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.getElementById('main-nav');
+
+menuButton.hidden = false;
+
+function closeMenu() {
+  navigation.classList.remove('is-open');
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('is-open', open);
+});
+
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    closeMenu();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (
+    event.key === 'Escape' &&
+    menuButton.getAttribute('aria-expanded') === 'true'
+  ) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+</script>
+
+</body>
+</html>

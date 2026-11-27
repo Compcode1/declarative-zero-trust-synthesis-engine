@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Adversarial Kill Chain | Workload Identity Threat Paths | AKCCE</title>
-<meta name="description" content="Seven attacker-informed review areas for cloud workload identity, connecting exposure conditions to scoped controls, defensive tests and deployment evidence.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.svg">
-    <!-- Google tag (gtag.js) -->
-    <script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Adversarial Kill Chain | Counterweave</title>
+<meta name="description" content="Connect machine identity attack paths to Counterweave's cloud-specific access gates, engineering phases, selected tests and evidence.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="The Adversarial Kill Chain | Counterweave">
+<meta property="og:description" content="Connect machine identity attack paths to Counterweave's cloud-specific access gates, engineering phases, selected tests and evidence.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
+<script>
       const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
       if (blockAnalytics) window['ga-disable-G-80NYKHYN3R'] = true;
       try {
@@ -20,1198 +22,254 @@
         // The query-string opt-out still works when browser storage is unavailable.
       }
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R">
 </script>
-    <script>
+<script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
       gtag('config', 'G-80NYKHYN3R');
     </script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-page: #020617; 
-            --bg-node: rgba(10, 15, 29, 0.95);
-            --border-base: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --color-blue: #3b82f6;
-            --color-cyan: #0ea5e9;
-            --color-purple: #a855f7;
-            --color-grey: #64748b;
-            --color-green: #10b981;
-            --color-teal: #14b8a6;
-            --color-red: #f43f5e;
-            --color-orange: #f97316;
-            --logo-blue: #2563eb;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#080e17;--ink:#f7f9fc;--muted:#c4cfdf;--line:#27394b;--cyan:#70dfe9;--blue:#8db4ff;--purple:#d0a5ff;--green:#8be0b3;--red:#ff9dae;--head:'Montserrat',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:195px}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}a{color:var(--cyan);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:5px}p,h1,h2,h3,h4,figure,dl{margin:0}p+p{margin-top:16px}h1,h2,h3,h4{font-family:var(--head);line-height:1.3}h2{font-size:clamp(1.7rem,2.7vw,2.45rem);font-weight:800;letter-spacing:-.035em}h3{font-size:1.18rem;font-weight:750}h4{font-size:1.0625rem;font-weight:750}button{font:inherit;cursor:pointer}.wrap{width:min(1280px,calc(100% - 64px));margin-inline:auto}.skip-link{position:fixed;top:10px;left:10px;transform:translateY(-200%);background:#fff;color:#000;padding:10px;z-index:1000}.skip-link:focus{transform:none}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.97);border-bottom:1px solid #2b4056;box-shadow:0 6px 28px #0008}.header-top{display:flex;align-items:center;gap:22px;padding-block:14px 10px}.small-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff;font-family:var(--head);font-size:1.25rem;font-weight:800}.small-mark{width:44px;display:flex}.small-mark svg{width:100%;height:auto}.header-credit{font-size:.875rem;color:var(--muted);margin-left:auto}.main-nav{padding-bottom:14px}.main-nav ul{display:flex;justify-content:center;align-items:center;gap:7px 9px;flex-wrap:wrap;margin:0;padding:0;list-style:none}.main-nav a{display:block;font-size:.875rem;line-height:1.4;padding:7px 10px;border:1px solid #28546a;border-radius:4px;background:#07131c;text-decoration:none;color:#b5e8f0}.main-nav a:hover,.main-nav a[aria-current=page]{color:#fff;border-color:#68cfdf;background:#0c2636;box-shadow:0 0 14px #2e93c82b}.menu-button{display:none}
+.hero{position:relative;padding:54px 0 52px;border-bottom:1px solid #203649;background:radial-gradient(ellipse at 50% 0%,#0c263e80,transparent 64%)}.hero-brand{display:flex;align-items:center;justify-content:center;gap:38px;margin-bottom:42px}.hero-mark{width:210px;flex:0 0 210px;filter:drop-shadow(0 0 25px #1162cc29)}.hero-mark svg{width:100%;height:auto;display:block}.hero h1{font-size:clamp(3rem,6.7vw,5.8rem);line-height:1.08;letter-spacing:-.05em;font-weight:850}.brand-line{font-family:var(--head);font-size:clamp(1.1rem,1.85vw,1.5rem);color:#9fe3e8;font-weight:600;line-height:1.5;margin-top:12px;max-width:710px}.hero-message{max-width:1040px;margin:auto;text-align:center}.eyebrow{font-family:var(--mono);font-size:.875rem;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:14px}.hero h2{font-size:clamp(1.75rem,3vw,2.65rem);margin-bottom:22px}.hero-message>p:not(.eyebrow){font-size:1.125rem;color:#dce5f0;line-height:1.75;max-width:1000px;margin-inline:auto}.hero-message strong{color:#fff}.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid #568af7;border-radius:5px;background:#2058ce;color:#fff;font-weight:700;font-size:.9375rem;line-height:1.5;text-decoration:none}.button:hover{background:#2c6be7;box-shadow:0 0 20px #2563eb44}.button.secondary{background:#09111a;border-color:#498b9d;color:#b7e9ee}.button.secondary:hover{background:#112c39}
+.business-context{padding-block:40px;border-bottom:1px solid var(--line)}.context-heading{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap}.context-heading h2{font-size:1.55rem;letter-spacing:-.02em}.context-heading .eyebrow{margin:0}.context-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px}.context-grid p{font-size:1rem;color:var(--muted);border-left:2px solid #426a89;padding-left:21px}.context-grid strong{color:#f7fbff}.page-index{display:flex;flex-wrap:wrap;align-items:center;gap:13px 24px;padding-block:27px;border-bottom:1px solid var(--line);font-size:.9375rem}.page-index span{font:700 .875rem/1.5 var(--mono);text-transform:uppercase;color:#dce5ed}.page-index a{text-decoration:none}.page-index a:hover{text-decoration:underline}
+.section{padding-block:68px;border-bottom:1px solid var(--line)}.section-heading{max-width:1040px;margin-bottom:32px}.section-heading h2{margin-bottom:21px}.section-heading>p:not(.eyebrow){color:#d7e0eb}.red{color:var(--red)}.purple{color:var(--purple)}.green{color:var(--green)}.read-more{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:24px;font-size:1rem}.connection-line{border-left:3px solid var(--cyan);padding:5px 0 5px 23px;margin-top:28px;color:#dbe8f1}.connection-line strong{color:#fff}.scope-line,.source-note{color:var(--muted);font-size:1rem;margin-top:22px}.authority-note{display:grid;grid-template-columns:240px 1fr;gap:26px;border:1px solid #385371;background:#07101a;margin-top:28px;padding:23px 26px}.authority-note strong{color:#adccff}.authority-note p{font-size:1.0625rem}
+.system-figure{margin:0}.diagram-canvas{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'architect ai files' 'directive ial controls' 'improvement arl extension';gap:70px 60px;padding:28px;border:1px solid #375c76;border-radius:10px;background-color:#020811;background-image:linear-gradient(#1f3e543e 1px,transparent 1px),linear-gradient(90deg,#1f3e543e 1px,transparent 1px);background-size:30px 30px;box-shadow:inset 0 0 80px #12426824,0 0 35px #17779515}.routing-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}.routing-lines path.route{stroke-width:2.3;fill:none;stroke-linejoin:round;stroke-linecap:round}.routing-lines text{font:500 14px var(--mono);fill:#e2f4ff;paint-order:stroke;stroke:#020811;stroke-width:5px;stroke-linejoin:round}.node{position:relative;background:linear-gradient(145deg,#0c1725,#050b14);border:1px solid #395065;border-left:4px solid var(--accent,var(--cyan));border-radius:6px;padding:21px;min-width:0;box-shadow:0 7px 18px #0007}.node h3{font-size:1.12rem;line-height:1.4;margin-bottom:13px}.node h3 a{color:#fff;text-decoration:none}.node h3 a:hover{text-decoration:underline}.node>p:not(.node-tag){font-size:1rem;line-height:1.6;color:#e0e8f2}.node .node-tag{font-family:var(--mono);font-size:.875rem;color:var(--accent,var(--cyan));line-height:1.45;margin-bottom:12px}.node .node-output{margin-top:16px;padding-top:12px;border-top:1px solid #294052;color:#b9d7e8!important;font-size:.875rem!important;line-height:1.5!important}.architect{grid-area:architect;--accent:var(--blue)}.directive{grid-area:directive;--accent:var(--cyan);background:linear-gradient(145deg,#0c2534,#05101a);box-shadow:0 0 20px #37bec522}.ai-engine{grid-area:ai;--accent:var(--purple);background:linear-gradient(145deg,#211631,#080d18);box-shadow:0 0 20px #8a42dc22}.configuration{grid-area:files;--accent:var(--cyan)}.controls{grid-area:controls;--accent:var(--green)}.architecture-record{grid-area:ial;--accent:var(--green)}.audit-record{grid-area:arl;--accent:var(--green)}.improvement{grid-area:improvement;--accent:var(--purple);background:linear-gradient(145deg,#1e1430,#070c18)}.extension{grid-area:extension;--accent:var(--blue);border-style:dashed;border-left-style:solid}.system-figure figcaption{font-size:1rem;color:var(--muted);margin-top:20px;max-width:1120px}
+.attack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.attack-grid article{border:1px solid #653043;border-top:3px solid #d35774;border-radius:5px;background:linear-gradient(150deg,#210e16,#070b12);padding:25px}.attack-grid .attack-intent{color:#ffc1ce;font-size:1.0625rem;min-height:100px;padding-bottom:20px;border-bottom:1px solid #683044;margin-bottom:20px}.attack-grid h3{margin-bottom:14px}.attack-grid p:not(.attack-intent){font-size:1.0625rem;color:#dbe5ef}
+.method-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}.column-title{font-size:1.3rem;color:var(--cyan);margin-bottom:23px}.phase-list{list-style:none;padding:0;margin:0}.phase-list li{display:grid;grid-template-columns:86px 1fr;gap:17px;padding:18px 0;border-top:1px solid #30475c}.phase-list li>span{font:700 .875rem/1.6 var(--mono);color:#80dce9}.phase-list h4{margin-bottom:8px}.phase-list p{font-size:1rem;color:var(--muted);line-height:1.6}.gate-list{margin-top:23px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.gate-list article{padding:20px;border:1px solid #2f5b57;background:#071410;border-top:3px solid #4fa883;border-radius:4px}.gate-list span{font:700 .875rem/1.6 var(--mono);color:var(--green)}.gate-list h4{font-size:1.0625rem;margin:11px 0}.gate-list p{font-size:1rem;line-height:1.6;color:#d4e4df}.gate-note{margin-top:22px;color:var(--muted);font-size:1rem}.phase-connection{border:1px solid #346579;background:#06131c;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:23px 26px;margin-top:28px}.phase-connection strong{color:#96dce8}.phase-connection p{font-size:1.0625rem}
+.ai-practices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px}.ai-practices article{border-top:3px solid #9471c2;background:#0e0b18;padding:22px 20px}.ai-practices h3{font-size:1.0625rem;color:#e0c7ff;margin-bottom:13px}.ai-practices p{font-size:1rem;line-height:1.65}.guardrails{border:1px solid #55416e;border-radius:5px;margin-top:30px;padding:28px;background:#080910}.guardrails h3{font-size:1.25rem;margin-bottom:24px}.guardrails dl{display:grid;gap:0}.guardrails dl>div{display:grid;grid-template-columns:275px 1fr;gap:30px;padding:17px 0;border-top:1px solid #303446}.guardrails dt{font-weight:700;color:#c6d9f3;font-size:1.0625rem}.guardrails dd{margin:0;font-size:1.0625rem;color:#d4deea}
+.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.record-grid article{border:1px solid #2e5b50;background:#07130f;padding:25px;border-radius:5px}.record-code{font:700 .875rem/1.5 var(--mono);color:var(--green);letter-spacing:.05em}.record-grid h3{margin:16px 0;font-size:1.18rem}.record-grid p{font-size:1.0625rem;color:#d5e6e0}.improvement-panel{display:grid;grid-template-columns:1fr 1.7fr;gap:40px;padding:30px;margin-top:35px;background:linear-gradient(130deg,#161022,#070b13);border:1px solid #5e447a;border-radius:6px}.improvement-panel h3{font-size:1.55rem}.improvement-panel p:not(.eyebrow){font-size:1.0625rem;color:#e0dfed}.improvement-panel .eyebrow{color:var(--purple)}
+.architecture-questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #345168;background:#07121e;border-radius:5px}.architecture-questions p{padding:22px;margin:0;border-right:1px solid #345168}.architecture-questions p:last-child{border-right:0}.architecture-questions strong{font-size:1.0625rem;color:#b4d4ff;display:block;margin-bottom:10px}.architecture-questions span{font-size:1rem;display:block;color:#d3e0ed}.two-column{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:30px}.two-column h3{margin-bottom:14px}.two-column p{font-size:1.0625rem;color:#d5e0ed}.manual-section{display:grid;grid-template-columns:300px 1fr;gap:65px;align-items:center}.manual-emblem{border:1px solid #2a536e;border-top:4px solid #459bba;background:linear-gradient(150deg,#0c2438,#030609);padding:45px 30px;text-align:center;box-shadow:0 0 30px #2052a31a}.manual-emblem svg{width:100%;max-width:210px;height:auto}.manual-emblem p{font:800 1.5rem/1.3 var(--head);margin-top:33px}.manual-emblem span{display:block;font:500 1rem/1.6 var(--mono);color:#a7d8e0;margin-top:17px}.manual-section h2{margin-bottom:23px}.manual-section .hero-actions{justify-content:flex-start}.contact-band{background:#07111b;border-bottom:1px solid #2b465b}.contact-band>.wrap{display:flex;gap:45px;align-items:center;justify-content:space-between;padding-block:46px}.contact-band h2{font-size:1.7rem;margin-bottom:15px;max-width:800px}.contact-band p:not(.eyebrow){font-size:1.0625rem;color:var(--muted)}.contact-band .button{flex-shrink:0}.site-footer{display:flex;gap:40px;justify-content:space-between;padding-block:35px 40px}.site-footer strong{font:800 1.2rem/1.4 var(--head)}.site-footer p{font-size:.875rem;color:#b9c7d7;max-width:550px;margin-top:8px}
+@media(max-width:1150px){.hero-mark{width:165px;flex-basis:165px}.hero-brand{gap:30px}.hero h1{font-size:4.5rem}.brand-line{font-size:1.25rem}.diagram-canvas{gap:62px 48px;padding:22px}.node{padding:18px}.method-grid{gap:30px}.gate-list{grid-template-columns:1fr}.ai-practices{grid-template-columns:1fr 1fr}.manual-section{gap:40px;grid-template-columns:260px 1fr}}
+@media(max-width:1000px){html{scroll-padding-top:95px}.header-credit{margin-right:auto;margin-left:0}.header-top{padding-block:15px}.js .menu-button{display:block;margin-left:auto;color:#d2eff5;font-size:.9375rem;font-weight:700;background:#081721;border:1px solid #5c9aa8;border-radius:4px;padding:8px 15px}.js .main-nav{display:none}.js .main-nav.is-open{display:block}.main-nav ul{justify-content:flex-start}.main-nav a{padding:9px 11px}.hero-mark{width:145px;flex-basis:145px}.hero h1{font-size:3.7rem}.brand-line{font-size:1.12rem}.context-heading{gap:12px}.attack-grid{gap:16px}.attack-grid article{padding:21px}.record-grid{gap:18px}.record-grid article{padding:21px}.architecture-questions{grid-template-columns:1fr 1fr}.architecture-questions p:nth-child(2){border-right:0}.architecture-questions p:nth-child(-n+2){border-bottom:1px solid #345168}.contact-band>.wrap{align-items:flex-start;flex-direction:column;gap:24px}}
+@media(max-width:900px){.diagram-canvas{grid-template-columns:1fr;grid-template-areas:'architect' 'directive' 'ai' 'files' 'controls' 'ial' 'arl' 'improvement' 'extension';gap:20px;padding:22px}.routing-lines{display:none}.node{padding:24px}.node>p:not(.node-tag){font-size:1.0625rem}.system-figure figcaption .desktop-only{display:none}.method-grid{grid-template-columns:1fr;gap:35px}.gate-list{grid-template-columns:1fr 1fr}.attack-grid{grid-template-columns:1fr}.attack-grid .attack-intent{min-height:0}.record-grid{grid-template-columns:1fr}.improvement-panel{grid-template-columns:1fr;gap:23px}.authority-note,.phase-connection{grid-template-columns:1fr;gap:12px}.manual-section{grid-template-columns:220px 1fr;gap:30px}.manual-emblem{padding:35px 22px}}
+@media(max-width:650px){body{font-size:17px}.wrap{width:calc(100% - 36px)}.header-credit{display:none}.hero{padding-block:36px 40px}.hero-brand{flex-direction:column;gap:21px;margin-bottom:32px;text-align:center}.hero-mark{flex-basis:auto;width:180px}.hero h1{font-size:clamp(2.6rem,10.6vw,3.6rem)}.brand-line{font-size:1.15rem;margin-top:15px}.hero-message{text-align:left}.hero-message>p:not(.eyebrow){font-size:1.0625rem}.hero h2{font-size:1.85rem;line-height:1.35}.hero-actions{gap:12px;align-items:stretch}.hero-actions .button{width:100%}.business-context{padding-block:30px}.context-grid{grid-template-columns:1fr;gap:23px}.context-grid p{margin:0}.context-heading h2{font-size:1.35rem}.page-index{gap:12px 20px}.page-index span{width:100%}.section{padding-block:44px}.section-heading{margin-bottom:25px}.section h2{font-size:1.7rem}.diagram-canvas{padding:14px}.node{padding:21px}.node h3{font-size:1.2rem}.authority-note,.phase-connection{padding:21px}.phase-list li{grid-template-columns:70px 1fr;gap:13px}.gate-list{grid-template-columns:1fr}.ai-practices{grid-template-columns:1fr}.guardrails{padding:23px 21px}.guardrails dl>div{grid-template-columns:1fr;gap:8px}.improvement-panel{padding:24px}.architecture-questions{grid-template-columns:1fr}.architecture-questions p{border-right:0;border-bottom:1px solid #345168}.architecture-questions p:last-child{border-bottom:0}.two-column{grid-template-columns:1fr;gap:26px}.manual-section{grid-template-columns:1fr;gap:28px}.manual-emblem{max-width:320px;width:100%;margin:auto}.manual-section .hero-actions{justify-content:stretch}.site-footer{flex-direction:column;gap:23px}.contact-band>.wrap{padding-block:35px}.contact-band h2{font-size:1.55rem}.contact-band .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{html{scroll-padding-top:0}body{background:#fff;color:#152431;font-size:11pt}.site-header,.page-index,.hero-actions,.contact-band,.read-more{display:none}.wrap{width:100%}.section{padding-block:25px;break-inside:auto}.hero{background:#fff;padding-block:20px}.hero-mark{width:120px;flex-basis:120px}.hero h1{font-size:40pt}.brand-line,.eyebrow,h2,h3,h4,strong,a{color:#143750!important}.section p,.node p,.record-grid p,.hero-message p,.context-grid p,.phase-list p,.gate-list p,.guardrails dd,.scope-line,.source-note,.two-column p,.improvement-panel p,.site-footer p{color:#172b3a!important}.diagram-canvas{display:block;background:#fff;border:1px solid #aaa;padding:12px}.routing-lines{display:none}.node{display:inline-block;vertical-align:top;width:31%;margin:1%;padding:12px;background:#fff;box-shadow:none;break-inside:avoid}.node p{font-size:10pt!important}.node h3{font-size:12pt}.node .node-tag,.node .node-output{font-size:9pt!important}.attack-grid article,.record-grid article,.guardrails,.ai-practices article,.gate-list article,.authority-note,.phase-connection,.improvement-panel,.architecture-questions,.manual-emblem{background:#fff;box-shadow:none;border-color:#9aafbc}.attack-intent{color:#8e1534!important}.system-figure figcaption{color:#304757}.manual-section{grid-template-columns:180px 1fr}.site-footer{border-top:1px solid #aaa}}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--bg-page); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); line-height: 1.6; padding-bottom: 4rem; }
+.application-hero .brand-name{font:850 clamp(3rem,6.7vw,5.8rem)/1.08 var(--head);letter-spacing:-.05em}
+.application-hero h1{font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.25;margin-bottom:24px;letter-spacing:-.035em}
+.application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.application-grid article{background:linear-gradient(145deg,#071c28,#04090e);border:1px solid #33556a;border-top:3px solid #53bac6;border-radius:6px;padding:27px}
+.application-grid h3{margin:15px 0}.application-grid p{font-size:1.0625rem;color:#d7e5ed}.application-grid .record-code{color:var(--cyan)}
+.context-evidence{padding:24px 28px;margin-top:30px;background:#0d101b;border:1px solid #424969;border-radius:5px;font-size:1.0625rem;color:#d9e2ef}
+.access-figure{padding:27px;border:1px solid #375c76;border-radius:8px;background-color:#030913;background-image:linear-gradient(#1f3e5433 1px,transparent 1px),linear-gradient(90deg,#1f3e5433 1px,transparent 1px);background-size:30px 30px}
+.access-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:0;margin:0}
+.access-flow li{min-width:0;position:relative;display:flex;flex-direction:column;border:1px solid var(--flow-accent);border-top:3px solid var(--flow-accent);border-radius:5px;background:#07111e;padding:22px 19px}
+.access-flow li:not(:last-child)::after{content:'→';position:absolute;left:100%;width:32px;top:45%;text-align:center;font-size:24px;color:var(--flow-accent);font-weight:800}
+.flow-workload{--flow-accent:#68b4ec}.flow-proof{--flow-accent:#bd99ed}.flow-trust{--flow-accent:#61d4d6}.flow-resource{--flow-accent:#7bd2a3}
+.flow-number{font:700 .875rem/1.6 var(--mono);color:var(--flow-accent)}.access-flow h3{margin:14px 0}.access-flow p{font-size:1rem;color:#d7e6f0;line-height:1.65}.access-flow .flow-link{font-size:.875rem;color:var(--flow-accent);border-top:1px solid #314355;padding-top:15px;margin-top:auto;line-height:1.6}.access-flow p:not(.flow-link){padding-bottom:20px}.flow-link span{display:none}
+.access-figure figcaption{font-size:1rem;color:#c6d9e5;line-height:1.7;margin-top:24px}.application-method>div>p{font-size:1.0625rem;color:#d6e3eb}
+.review-index{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}.review-index a{font-size:.9375rem;text-decoration:none;border:1px solid #36566a;border-radius:4px;padding:9px 12px;background:#08141f}.review-index a:hover{background:#11293a}
+.review-area{border:1px solid #344b5c;border-radius:8px;margin-top:30px;overflow:hidden;background:#05090f;scroll-margin-top:190px}.review-heading{padding:28px 30px}.review-heading .eyebrow{margin-bottom:9px}.review-heading h3{font-size:1.5rem;margin-bottom:16px}.review-heading>p:last-child{font-size:1.0625rem;max-width:1090px;color:#d6e1eb}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid #344b5c}.review-cell{padding:25px 29px;min-width:0;border-right:1px solid #344b5c}.review-cell:last-child{border-right:0}.review-cell h4{font-size:1rem;font-weight:800;margin-bottom:15px}.review-cell p{font-size:1.0625rem;line-height:1.7}.adversarial{background:#1a0a11;color:#ffd0d9}.adversarial h4{color:#ffa1b3}.response{background:#071523;color:#deebfc}.response h4{color:#a1c6ff}.evidence{background:#071910;color:#d6efdf}.evidence h4{color:#99e6b6}
+.review-foot{padding:21px 30px;font-size:.9375rem;line-height:1.7;color:#c6d6e3}.review-foot strong{color:#f0f7fd}.review-foot a{white-space:normal}
+.handoff-list{display:grid;gap:17px}.handoff-list article{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:24px 27px;border:1px solid #2e5b50;border-left:3px solid #5fae91;background:#07130f;border-radius:4px}.handoff-number{font:700 1.25rem/1.5 var(--mono);color:var(--green)}.handoff-list h3{margin-bottom:10px}.handoff-list p{font-size:1.0625rem;color:#d6e8df;max-width:1050px}
+.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px}.source-grid article{border-left:2px solid #476b82;padding:3px 0 4px 24px}.source-grid h3{font-size:1.0625rem;line-height:1.55;margin-bottom:12px}.source-grid p{font-size:1rem;color:#cad9e5}.source-note{margin-top:30px}
+@media(max-width:1150px){.application-hero .brand-name{font-size:4.5rem}.access-flow{grid-template-columns:1fr 1fr;gap:25px}.access-flow li::after{display:none}.access-flow .flow-link span{display:inline}.review-cell{padding:23px}.review-heading{padding:26px}.review-foot{padding:21px 26px}}
+@media(max-width:1000px){.application-hero .brand-name{font-size:3.7rem}.review-area{scroll-margin-top:100px}}
+@media(max-width:900px){.application-grid{grid-template-columns:1fr;gap:18px}.review-grid{grid-template-columns:1fr}.review-cell{border-right:0;border-bottom:1px solid #344b5c;padding:25px 28px}.review-cell:last-child{border-bottom:0}.review-cell h4{margin-bottom:11px}.application-grid article{padding:24px}}
+@media(max-width:650px){.application-hero .brand-name{font-size:clamp(2.6rem,10.6vw,3.6rem)}.application-hero h1{font-size:1.95rem}.application-hero .hero-message{text-align:left}.context-evidence{padding:22px}.access-figure{padding:16px}.access-flow{grid-template-columns:1fr;gap:17px}.access-flow li{padding:23px}.access-flow .flow-link span{display:none}.access-figure figcaption{font-size:.9375rem}.review-heading{padding:23px 21px}.review-heading h3{font-size:1.3rem}.review-cell{padding:23px 21px}.review-foot{padding:20px 21px}.review-index a{font-size:.875rem}.handoff-list article{grid-template-columns:1fr;gap:10px;padding:23px}.handoff-number{font-size:1rem}.source-grid{grid-template-columns:1fr;gap:25px}.source-grid article{padding-left:20px}}
+@media print{.application-hero .brand-name{font-size:35pt}.application-hero h1{font-size:24pt}.application-grid{grid-template-columns:1fr 1fr 1fr}.application-grid article,.context-evidence,.access-figure,.access-flow li,.review-area,.review-cell,.handoff-list article{background:#fff;border-color:#99aeba;color:#172b3a}.application-grid p,.context-evidence p,.access-flow p,.review-area p,.handoff-list p,.source-grid p{color:#172b3a!important}.access-flow{grid-template-columns:1fr 1fr;gap:15px}.access-flow li::after{display:none}.flow-number{color:#183d56}.review-area{overflow:visible;break-inside:auto}.review-grid{grid-template-columns:1fr 1fr 1fr}.review-cell{padding:15px;border-right:1px solid #99aeba}.review-cell p{font-size:10pt}.adversarial h4{color:#98293f!important}.review-index{display:none}.handoff-list article,.source-grid article{break-inside:avoid}}
 
-        /* ================= NAVIGATION ================= */
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-base); z-index: 100;
-            padding: 1.2rem 2rem; display: flex; justify-content: center;
-        }
-        .nav-links { 
-            display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; 
-            justify-content: center; align-items: center; 
-        }
-        
-        .nav-links a { 
-            display: inline-block;
-            color: var(--color-cyan); 
-            border: 1px solid var(--color-cyan);
-            background: rgba(14, 165, 233, 0.1); 
-            padding: 0.5rem 1.2rem; 
-            border-radius: 6px;
-            text-decoration: none; 
-            font-size: 0.9rem; 
-            font-weight: 700; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-        }
-        
-        .nav-links a:hover, 
-        .nav-links a.active-link { 
-            background: var(--color-cyan); 
-            color: #ffffff; 
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); 
-        }
+</style>
+<style>
+.kc-framing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kc-framing article{background:#07121d;border:1px solid #33546a;border-top:3px solid #5faac3;padding:25px;border-radius:6px}
+.kc-framing h3{margin-bottom:15px}.kc-framing p{font-size:1.0625rem;color:#d8e7f3}
+.kc-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kc-path{border:1px solid #6b3549;border-top:3px solid #d56a83;background:linear-gradient(155deg,#240d17,#080b11);padding:26px;border-radius:7px}
+.kc-path h3{font-size:1.2rem;margin-bottom:22px;color:#ffb3c3}
+.kc-path ol{list-style:none;counter-reset:attack-step;margin:0;padding:0;display:grid;gap:16px}
+.kc-path li{counter-increment:attack-step;position:relative;padding-left:38px;font-size:1.0625rem;line-height:1.65;color:#ffd0da}
+.kc-path li::before{content:counter(attack-step);position:absolute;left:0;top:1px;font:700 .9375rem/1.8 var(--mono);border:1px solid #94546a;border-radius:4px;width:26px;text-align:center;color:#ffb4c4;background:#30121e}
+.kc-path li:not(:last-child)::after{content:'';position:absolute;left:13px;top:34px;height:calc(100% - 26px);border-left:1px solid #94546a}
+.kc-path>p{border-top:1px solid #633447;margin-top:25px;padding-top:20px;font-size:1rem;color:#e0e6f0}
+.kc-path>p strong{color:#a5dfea}
+.kc-table-wrap{border:1px solid #39576e;border-radius:7px;overflow-x:auto}
+.kc-table{border-collapse:collapse;width:100%;text-align:left;background:#060e17;font-size:1rem}
+.kc-table caption{text-align:left;padding:18px 22px;color:#d0e2f0;background:#091a27}
+.kc-table th,.kc-table td{padding:19px 22px;vertical-align:top;border-top:1px solid #32485c;line-height:1.6}
+.kc-table thead th{background:#0c2030;color:#addef0;font-size:.9375rem;font-weight:750}
+.kc-table tbody th{font-weight:650;width:27%}.kc-table tbody tr:nth-child(even){background:#0a1420}
+.kc-table th+th,.kc-table td{border-left:1px solid #273d50}
+.kc-records{margin-top:32px}
+.review-heading{border-top:3px solid #597d99}.review-area:target{border-color:#84d4e0}
+.review-foot{background:#080f18}.review-cell h4{font-size:1.0625rem}
+.application-hero{background:radial-gradient(ellipse at 55% 0%,#0c263e80,transparent 65%)}
+@media(max-width:380px){.header-top{gap:10px}.small-brand{font-size:1.0625rem;gap:8px}.small-mark{width:34px;flex:0 0 34px}.menu-button{margin-left:auto;font-size:.875rem;padding:8px 10px}.application-hero .brand-name{font-size:2.1rem}}
+@media(max-width:1000px){.kc-framing,.kc-path-grid{grid-template-columns:1fr}.kc-path li:not(:last-child)::after{height:12px}.kc-path>p{max-width:950px}}
+@media(max-width:650px){.kc-framing,.kc-path-grid{gap:18px}.kc-path,.kc-framing article{padding:24px 21px}.kc-table,.kc-table caption,.kc-table tbody,.kc-table tr,.kc-table th,.kc-table td{display:block;width:100%;min-width:0}.kc-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kc-table tr{padding:7px 0 14px;border-top:1px solid #47617a}.kc-table tbody th{width:100%;font-size:1.0625rem;border-top:0;padding:16px 20px 8px}.kc-table td{border:0;padding:10px 20px}.kc-table td::before{content:attr(data-label);display:block;font-size:.875rem;line-height:1.5;font-weight:700;color:#addef0;margin-bottom:7px}.review-area{scroll-margin-top:90px}}
+@media print{.kc-framing article,.kc-path,.kc-table,.kc-table tbody tr:nth-child(even),.kc-table caption,.review-foot{background:#fff!important;color:#172b3a!important;box-shadow:none}.kc-framing p,.kc-path p,.kc-path li,.kc-path h3{color:#172b3a!important}.kc-path li::before{color:#7f1734;background:#fff}.kc-path-grid,.kc-framing{grid-template-columns:1fr}.kc-table{min-width:0;font-size:9pt}.kc-table th,.kc-table td{padding:10px}.kc-table-wrap{overflow:visible}.kc-table thead th{background:#e5edf1;color:#172b3a}.review-area,.kc-path{break-inside:avoid}}
 
-        .bullet-lead {
-            color: var(--color-cyan);
-            font-weight: 800;
-        }
-        .bullet-lead-red {
-            color: var(--color-red);
-            font-weight: 800;
-        }
-        .bullet-lead-green {
-            color: var(--color-green);
-            font-weight: 800;
-        }
-        .bullet-lead-orange {
-            color: var(--color-orange);
-            font-weight: 800;
-        }
-
-        /* ================= HERO HEADER & BRAND INSIGNIA ================= */
-        .hero { padding: 155px 20px 40px; text-align: center; }
-        .hero-title-container { 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 1.35rem; 
-            margin-bottom: 0.8rem; 
-            flex-wrap: wrap;
-        }
-        .hero-brand-crest {
-            width: 66px;
-            height: 66px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.4)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-            transition: transform 0.3s ease;
-        }
-        .hero-brand-crest:hover {
-            transform: translateY(-2px) scale(1.04);
-        }
-        .hero-title { font-family: 'Montserrat', sans-serif; font-size: 3.1rem; font-weight: 900; letter-spacing: 3px; color: var(--text-main); text-transform: uppercase; }
-        .hero-page-subtitle {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--color-red);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 2.2rem;
-        }
-
-        /* JUMP LINKS BAR (TOP POSITION WITH EMBEDDED 6D INSIGNIA) */
-        .jump-links-container {
-            max-width: 1300px;
-            margin: 0 auto 3.2rem;
-            padding: 1.6rem 2rem;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid var(--border-base);
-            border-top: 3px solid var(--color-red);
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-        }
-        .jump-links-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.9rem;
-            margin-bottom: 1.15rem;
-            flex-wrap: wrap;
-        }
-        .jump-links-crest {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.35));
-        }
-        .jump-links-intro {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-            margin-bottom: 0;
-        }
-        .jump-links { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 0.9rem; 
-        }
-        .jump-links a { 
-            color: var(--color-cyan); 
-            border: 1px solid var(--color-cyan); 
-            background: rgba(14, 165, 233, 0.08); 
-            padding: 0.65rem 1.2rem; 
-            border-radius: 8px; 
-            text-decoration: none; 
-            font-size: 0.85rem; 
-            font-weight: 700; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-        }
-        .jump-links a:hover { 
-            background: var(--color-cyan); 
-            color: #ffffff; 
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); 
-            transform: translateY(-2px); 
-        }
-
-        /* ELEVATED ARCHITECTURAL CONTAINERS */
-        .hero-arch-block {
-            max-width: 1300px;
-            margin: 0 auto 3rem;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-base);
-            border-radius: 12px;
-            padding: 3rem 3.2rem;
-            text-align: left;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
-        }
-        .hero-arch-block.red-block { border-top: 4px solid var(--color-red); }
-        .hero-arch-block.cyan-block { border-top: 4px solid var(--color-cyan); }
-        .hero-arch-block.green-block { border-top: 4px solid var(--color-green); }
-
-        .hero-block-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.02rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            line-height: 1.55;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 0.75rem;
-        }
-        .red-block .hero-block-tag { color: var(--color-red); }
-        .cyan-block .hero-block-tag { color: var(--color-cyan); }
-        .green-block .hero-block-tag { color: var(--color-green); }
-
-        .hero-block-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            line-height: 1.35;
-            color: var(--text-main);
-            text-transform: uppercase;
-            margin-bottom: 1.6rem;
-            padding-bottom: 0.9rem;
-            border-bottom: 2px solid var(--border-base);
-        }
-
-        .hero-subtitle {
-            font-size: 1.18rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.8;
-            margin-bottom: 1.4rem;
-            text-align: left;
-        }
-
-        .mission-master-banner {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-left: 5px solid var(--color-red);
-            border-radius: 10px;
-            padding: 2.2rem 2.4rem;
-            margin-bottom: 0;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        /* STAGE HEADER BADGE & FLEX */
-        .stage-header-row {
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-            margin-bottom: 1.4rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--border-base);
-            flex-wrap: wrap;
-        }
-        .stage-badge-red {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #ffffff;
-            background: var(--color-red);
-            padding: 0.35rem 0.9rem;
-            border-radius: 5px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(244, 63, 94, 0.35);
-        }
-        .stage-badge-green {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--color-green);
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            padding: 0.32rem 0.85rem;
-            border-radius: 5px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .stage-main-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.65rem;
-            font-weight: 900;
-            color: var(--text-main);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            line-height: 1.3;
-            width: 100%;
-            margin-top: 0.3rem;
-        }
-
-        /* 2X2 STAGE QUADRANT GRID */
-        .stage-quadrant-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.6rem;
-        }
-        .quad-card {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-radius: 10px;
-            padding: 2rem 2.1rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-        }
-        .quad-card.hacker-play { border-left: 4px solid var(--color-red); }
-        .quad-card.tech-seam { border-left: 4px solid var(--color-orange); }
-        .quad-card.authority-proof { border-left: 4px solid var(--color-purple); }
-        .quad-card.akcce-strike { border-left: 4px solid var(--color-green); }
-
-        .quad-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 0.45rem;
-        }
-        .quad-card.hacker-play .quad-tag { color: var(--color-red); }
-        .quad-card.tech-seam .quad-tag { color: var(--color-orange); }
-        .quad-card.authority-proof .quad-tag { color: var(--color-purple); }
-        .quad-card.akcce-strike .quad-tag { color: var(--color-green); }
-
-        .quad-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: var(--text-main);
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            padding-bottom: 0.7rem;
-            border-bottom: 1px solid var(--border-base);
-            letter-spacing: 0.5px;
-        }
-        .quad-text {
-            font-size: 1.05rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.72;
-        }
-
-        .quad-list {
-            list-style: disc;
-            padding-left: 1.35rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
-        .quad-list li {
-            font-size: 1.02rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.65;
-            padding-left: 0.2rem;
-        }
-        .quad-card.tech-seam .quad-list li::marker { color: var(--color-orange); }
-        .quad-card.authority-proof .quad-list li::marker { color: var(--color-purple); }
-        .quad-card.akcce-strike .quad-list li::marker { color: var(--color-green); }
-
-        /* EXTERNAL AUTHORITY REFERENCE BUTTONS */
-        .authority-link-badge {
-            display: inline-block;
-            margin-top: 0.45rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--color-cyan);
-            background: rgba(14, 165, 233, 0.1);
-            border: 1px solid rgba(14, 165, 233, 0.45);
-            padding: 0.28rem 0.75rem;
-            border-radius: 4px;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            transition: all 0.25s ease;
-        }
-        .authority-link-badge:hover {
-            background: var(--color-cyan);
-            color: #ffffff;
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.4);
-        }
-
-        .inline-link { color: var(--color-cyan); text-decoration: none; border-bottom: 1px solid var(--color-cyan); font-weight: 800; transition: color 0.3s ease, border-color 0.3s ease; }
-        .inline-link:hover { color: #ffffff; border-color: #ffffff; }
-
-        /* MASTER SUMMARY COMPARISON TABLE */
-        .matrix-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 10px;
-            border: 1px solid var(--border-base);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-        }
-        .killchain-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: rgba(10, 15, 29, 0.95);
-            text-align: left;
-        }
-        .killchain-table th {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.92rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-cyan);
-            background: rgba(2, 6, 23, 0.95);
-            padding: 1.25rem 1.2rem;
-            border-bottom: 2px solid var(--border-base);
-        }
-        .killchain-table td {
-            padding: 1.25rem 1.2rem;
-            font-size: 0.98rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.6;
-            border-bottom: 1px solid var(--border-base);
-            vertical-align: top;
-        }
-        .killchain-table tr:hover td {
-            background: rgba(14, 165, 233, 0.04);
-        }
-
-        /* INSIGHT BOX */
-        .insight-box { border-left: 4px solid var(--color-purple); padding: 2.2rem 2.5rem; margin: 2.5rem auto 0; max-width: 1300px; border-radius: 0 8px 8px 0; text-align: left; }
-        .insight-header { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 8px; }
-        .insight-header::before { content: '>'; font-weight: 900; }
-        .insight-text { font-size: 1.18rem; color: var(--text-main); font-style: normal; line-height: 1.8; font-weight: 600; }
-
-        #command-briefing, #stage-1, #stage-2, #stage-3, #stage-4, #stage-5, #stage-6, #stage-7, #master-matrix {
-            scroll-margin-top: 105px;
-        }
-
-        /* ================= PROPRIETARY IP FOOTER ================= */
-        .ip-footer {
-            max-width: 1300px;
-            margin: 0 auto;
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            border-top: 1px solid var(--border-base);
-            background: rgba(10, 15, 29, 0.6);
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-family: 'JetBrains Mono', monospace;
-            line-height: 1.8;
-        }
-        .footer-crest-wrapper {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 0.85rem;
-        }
-        .footer-brand-crest {
-            width: 38px;
-            height: 38px;
-            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.25));
-        }
-        .ip-footer strong {
-            color: var(--color-cyan);
-            font-weight: 700;
-        }
-
-        @media (max-width: 992px) {
-            .hero-title { font-size: 2.2rem; }
-            .hero-brand-crest { width: 54px; height: 54px; }
-            .hero-block-title, .stage-main-title { font-size: 1.45rem; }
-            .stage-quadrant-grid { grid-template-columns: 1fr; }
-            .hero-arch-block { padding: 2rem 1.5rem; }
-            .mission-master-banner, .insight-box { padding: 1.5rem; }
-        }
-
-        @media (max-width: 600px) {
-            .hero-title { font-size: 1.65rem; letter-spacing: 1px; }
-            .hero-brand-crest { width: 46px; height: 46px; }
-            .hero { padding-top: 190px; }
-            nav { padding: 1rem; }
-            .nav-links { gap: 0.6rem; }
-            .nav-links a { font-size: 0.75rem; padding: 0.4rem 0.8rem; letter-spacing: 0.5px; }
-        }
-        /* FIX FOR PHONES HELD HORIZONTALLY OR VERTICALLY */
-        @media (max-width: 992px), (max-height: 550px) {
-            nav {
-                position: relative !important;
-                padding: 0.75rem 0.5rem !important;
-            }
-            .nav-links {
-                gap: 0.45rem !important;
-            }
-            .nav-links a {
-                font-size: 0.72rem !important;
-                padding: 0.35rem 0.65rem !important;
-            }
-            .hero {
-                padding-top: 30px !important;
-            }
-        }
-
-        /* Shared navigation, accessible interaction and responsive evidence tables. */
-        nav { position: relative; }
-        .hero { padding-top: 40px; }
-        .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 200; background: #f8fafc; color: #020617; padding: .7rem 1rem; border-radius: 6px; }
-        .skip-link:focus { top: .5rem; }
-        a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #38bdf8; outline-offset: 5px; }
-        [id] { scroll-margin-top: 1.5rem !important; }
-        main { min-width: 0; }
-        .page-content { padding: 0 20px; }
-        .hero-title, .hero-page-subtitle, .quad-title, .stage-main-title, .ip-footer, code { overflow-wrap: anywhere; }
-        .hero-description { max-width: 900px; margin: 0 auto 1.5rem; color: var(--text-muted); font-size: 1.12rem; line-height: 1.7; }
-        .page-scope { max-width: 1000px; margin: 1.5rem auto 0; padding: 1rem 1.25rem; text-align: left; border: 1px solid #334155; border-radius: 10px; color: var(--text-muted); }
-        .page-scope strong { color: var(--text-main); }
-        .stage-quadrant-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        .quad-card { min-width: 0; }
-        .quad-text, .quad-list li { font-weight: 500; }
-        .verification { margin-top: 1rem; padding: 1rem; border: 1px solid #334155; border-radius: 7px; line-height: 1.65; font-size: 1rem; }
-        .verification strong { color: #6ee7b7; }
-        .dependency { margin-top: 1rem; color: var(--text-muted); font-size: .97rem; line-height: 1.6; }
-        .model-grid, .path-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; }
-        .model-card, .path-card { min-width: 0; border: 1px solid #334155; border-radius: 9px; padding: 1.5rem; background: var(--bg-node); }
-        .model-card h3, .path-card h3 { color: #7dd3fc; font-size: 1.05rem; margin-bottom: .8rem; }
-        .model-card p, .path-card p { color: var(--text-muted); line-height: 1.7; }
-        .path-card ol { padding-left: 1.3rem; margin: 1rem 0; line-height: 1.7; }
-        .path-card li + li { margin-top: .5rem; }
-        .model-grid { margin: 1.5rem 0; }
-        .section-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
-        .section-actions a { color: #7dd3fc; font-weight: 700; text-underline-offset: 3px; }
-        .killchain-table caption { padding: 1rem 1.2rem; text-align: left; color: var(--text-muted); background: var(--bg-node); }
-        .killchain-table th, .killchain-table td { overflow-wrap: anywhere; }
-        .killchain-table tbody th { color: #f8fafc; text-align: left; vertical-align: top; font-size: .94rem; }
-        @media(max-width:992px) {
-            .stage-quadrant-grid, .model-grid, .path-grid { grid-template-columns: 1fr; }
-        }
-        @media(max-width:600px) {
-            .hero, .page-content { padding-left: 12px; padding-right: 12px; }
-            .hero-arch-block { padding: 1.5rem 1rem; }
-            .quad-card { padding: 1.3rem 1rem; }
-            .hero-page-subtitle { font-size: .9rem; letter-spacing: 1px; }
-            .hero-description { font-size: 1rem; }
-            .jump-links-container { padding: 1.25rem 1rem; }
-            .stage-badge-red, .stage-badge-green { font-size: .72rem; letter-spacing: .5px; }
-            .authority-link-badge { overflow-wrap: anywhere; }
-            .killchain-table, .killchain-table tbody, .killchain-table tr, .killchain-table td, .killchain-table tbody th { display: block; width: 100%; }
-            .killchain-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-            .killchain-table tbody tr { border-bottom: 3px solid #334155; }
-            .killchain-table tbody th { padding: 1rem; color: #7dd3fc; }
-            .killchain-table td { padding: .8rem 1rem; }
-            .killchain-table td::before { content: attr(data-label); display: block; font-weight: 800; color: #7dd3fc; margin-bottom: .3rem; }
-        }
-        @media(prefers-reduced-motion:reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-        }
-    </style>
+</style>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Main navigation">
-        <ul class="nav-links">
-            <li>
-<a href="index.html">Home</a>
-</li>
-            <li>
-<a href="autonomous-systems.html">Autonomous Systems</a>
-</li>
-            <li>
-<a href="kill-chain.html" class="active-link" aria-current="page">The Adversarial Kill Chain</a>
-</li>
-            <li>
-<a href="blueprint.html">7-Phase Counter-Engineering Blueprint</a>
-</li>
-            <li>
-<a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a>
-</li>
-            <li>
-<a href="architectural.html">Exploit-Level Pipeline Architecture</a>
-</li>
-            <li>
-<a href="workflow-portfolio.html">Counter-Engineering Demonstrations</a>
-</li>
-            <li>
-<a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a>
-</li>
-            <li>
-<a href="glossary.html">26-Variable System Glossary</a>
-</li>
-            <li>
-<a href="contact.html">Contact</a>
-</li>
-        </ul>
-    </nav>
-<main id="main-content">
-<header class="hero">
-<div class="hero-title-container">
-            <!-- 6D. 4-CHEVRON (3D MACHINED BEVEL) HERO BRAND CREST -->
-            <svg class="hero-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Adversarial Kill-Chain Counter-Engineering 4-Chevron Crest">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
-           <h1 class="hero-title">THE ADVERSARIAL KILL CHAIN</h1>
-        </div>
-<p class="hero-page-subtitle">Attacker-Informed Review of Cloud Workload Identity</p>
-<p class="hero-description">Trace how credentials, trust and permissions can be misused, then connect each risk to a control and a defensive test.</p>
-<div class="page-scope">
-<strong>Scope:</strong> AKCCE’s seven-part review model for workload identity and its engineering workflow. Attackers may enter at different points; the model must be extended to fit the environment.</div>
+<header class="site-header">
+  <div class="header-top wrap"><a class="small-brand" href="index.html" aria-label="Counterweave home"><span class="small-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false"><path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/><path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/><path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/><path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/></svg></span><span>Counterweave</span></a><span class="header-credit">by Intelligent Architecture</span><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Pages</button></div>
+  <nav id="main-nav" class="main-nav wrap" aria-label="Website pages"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="autonomous-systems.html">Autonomous Systems</a></li>
+    <li><a href="kill-chain.html" aria-current="page">The Adversarial Kill Chain</a></li>
+    <li><a href="blueprint.html">Seven-Phase Blueprint</a></li>
+    <li><a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a></li>
+    <li><a href="architectural.html">Pipeline Architecture</a></li>
+    <li><a href="workflow-portfolio.html">Demonstrations</a></li>
+    <li><a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a></li>
+    <li><a href="glossary.html">System Glossary</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
 </header>
-<div class="page-content">
-<div class="jump-links-container">
-<div class="jump-links-header">
-<div class="jump-links-intro">Explore the threat model, seven review areas and defensive tests.</div>
-</div>
-<div class="jump-links">
-<a href="#command-briefing">Threat model</a>
-<a href="#attack-paths">Illustrative paths</a>
-<a href="#stage-1">1. Workspace &amp; credentials</a>
-<a href="#stage-2">2. Federation trust</a>
-<a href="#stage-3">3. Permissions &amp; administration</a>
-<a href="#stage-4">4. Runtime output</a>
-<a href="#stage-5">5. Visibility &amp; audit</a>
-<a href="#stage-6">6. State &amp; repositories</a>
-<a href="#stage-7">7. Drift &amp; AI changes</a>
-<a href="#master-matrix">Review summary</a>
-</div>
-</div>
-<section class="hero-arch-block red-block" id="command-briefing">
-<span class="hero-block-tag">[THREAT MODEL :: WORKLOAD IDENTITY &amp; CLOUD ACCESS]</span>
-<h2 class="hero-block-title">Follow the Attack Path Through Each Trust Boundary</h2>
-<div class="mission-master-banner">
-<p class="hero-subtitle">Machine identity security starts with an adversarial question: if a workstation, build job or credential is compromised, which identity can the attacker use and what can that identity do? AKCCE connects those questions to trust configuration, resource permissions and deployment evidence.</p>
-<p class="hero-subtitle">This page organizes the analysis into seven review areas. Real incidents can enter at different points, combine several weaknesses or involve dependencies outside this model. Review the selected environment rather than assuming that a single sequence describes every attack.</p>
-<p class="hero-subtitle">The aim is to prevent unintended authentication, limit the impact of a compromised authorized workload and retain useful evidence for detection and recovery. The System Directive guides the review; deployed cloud policies and execution controls provide enforcement.</p>
-</div>
-  <div class="model-grid">
-<article class="model-card">
-<h3>Define the Intended Workload</h3>
-<p>Identify the owner, execution platform, issuer, principal, target resources and required operations. Record intended cross-account or cross-tenant relationships.</p>
-</article>
-<article class="model-card">
-<h3>State the Attacker’s Starting Access</h3>
-<p>Distinguish access to a log, control of an untrusted branch, compromise of an authorized runner and access to identity-administration permissions.</p>
-</article>
-<article class="model-card">
-<h3>Choose Testable Properties</h3>
-<p>Specify which sources must be rejected, which operations must be denied and what evidence will establish the result. Record assumptions and untested dependencies.</p>
-</article>
-</div>
-<div class="insight-box">
-<h3 class="insight-header">Using the References</h3>
-<div class="insight-text">MITRE ATT&amp;CK describes adversary behaviors; OWASP and provider guidance help identify risks and controls. These references support individual review topics. They do not establish that AKCCE is exhaustive, certified or guaranteed to prevent an incident.</div>
-</div>
-</section>
-<section class="hero-arch-block cyan-block" id="attack-paths">
-<span class="hero-block-tag">[ILLUSTRATIVE PATHS :: DIFFERENT STARTING POINTS]</span>
-<h2 class="hero-block-title">Three Ways an Identity Boundary Can Be Crossed</h2>
-<div class="path-grid">
-<article class="path-card">
-<h3>1. Exposed Credential</h3>
-<ol>
-<li>A credential is recoverable from a file, log or history.</li>
-<li>It remains usable under the applicable conditions.</li>
-<li>Its permissions allow a cloud operation.</li>
-</ol>
-<p>Review credential handling, expiry, access scope and the response to exposure.</p>
-</article>
-<article class="path-card">
-<h3>2. Compromised Trusted Job</h3>
-<ol>
-<li>An attacker controls code or a dependency in an authorized job.</li>
-<li>The job presents claims that satisfy the trust policy.</li>
-<li>The resulting session uses its allowed access.</li>
-</ol>
-<p>Review repository, dependency and runner controls alongside OIDC trust.</p>
-</article>
-<article class="path-card">
-<h3>3. Identity Configuration Change</h3>
-<ol>
-<li>An attacker obtains sufficient administrative authority.</li>
-<li>Trust, credentials or permissions are changed.</li>
-<li>The changed configuration permits additional access.</li>
-</ol>
-<p>Protect identity administration and monitor changes to the approved baseline.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-1">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 01</span>
-<span class="stage-badge-green">PHASE 1 / GATE 1</span>
-<h2 class="stage-main-title">Workspace Credentials &amp; Deployment Context</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">An attacker who can read an engineering workstation, runner or shared project directory may recover credentials from history, files or cached sessions. A separate operational risk is applying a valid configuration to the wrong account or production resource.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Credential material:</span> Bootstrap tokens, access keys and cached sessions that can authenticate a caller.</li>
-<li>
-<span class="bullet-lead">Routing identifiers:</span> Account, tenant, subscription and project IDs that identify a destination but do not authenticate an attacker by themselves.</li>
-<li>
-<span class="bullet-lead">Execution context:</span> The current user or principal, target environment and deployment state.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">MITRE ATT&amp;CK: Shell History (T1552.003):</span> Documents recovery of credentials from command history on compromised systems.<br>
-<a class="authority-link-badge" aria-label="Read MITRE ATT&amp;CK: Shell History (T1552.003)" href="https://attack.mitre.org/techniques/T1552/003/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">OWASP NHI2:2025 — Secret Leakage:</span> Covers exposure of non-human identity credentials during development and operations.<br>
-<a class="authority-link-badge" aria-label="Read OWASP NHI2:2025 — Secret Leakage" href="https://owasp.org/projects/non-human-identities-top-10" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Discover the context:</span> Resolve the active principal and target boundary with read-only queries before generating changes.</li>
-<li>
-<span class="bullet-lead">Keep credentials out of artifacts:</span> Use an approved input or credential mechanism and inspect scripts, logs and staged files.</li>
-<li>
-<span class="bullet-lead">Protect the execution environment:</span> Assess host controls, session persistence and state storage for local terminals or cloud shells.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Confirm the intended deployment context and inspect credential-handling paths using safe test data. Retain evidence without publishing a live credential.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> Endpoint compromise can expose credentials or an active session regardless of whether the project folder is new.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-2">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 02</span>
-<span class="stage-badge-green">PHASE 2 / GATE 3</span>
-<h2 class="stage-main-title">Unintended Workloads Accepted by Federation Trust</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">A cloud provider can accept a valid, signed token from an unintended workload when trust conditions are too broad or incorrectly configured. This can be misuse of a legitimately issued token rather than cryptographic token forgery.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Issuer &amp; audience:</span> The accepted token source and intended recipient for the chosen exchange mechanism.</li>
-<li>
-<span class="bullet-lead">Subject &amp; attributes:</span> Repository, branch, environment, service account or other provider-supported conditions.</li>
-<li>
-<span class="bullet-lead">Source protections:</span> The controls governing who may alter or execute the workload that satisfies those conditions.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">OWASP NHI6:2025 — Insecure Cloud Deployment Configurations:</span> Includes token-validation and claim-condition weaknesses in workload federation.<br>
-<a class="authority-link-badge" aria-label="Read OWASP NHI6:2025 — Insecure Cloud Deployment Configurations" href="https://owasp.org/projects/non-human-identities-top-10" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">GitHub OIDC reference:</span> Documents claim formats and trust inputs for GitHub Actions.<br>
-<a class="authority-link-badge" aria-label="Read GitHub OIDC reference" href="https://docs.github.com/en/actions/reference/security/oidc" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">Microsoft Entra federation considerations:</span> Describes exact claim matching, limits and propagation considerations for supported Entra federation configurations.<br>
-<a class="authority-link-badge" aria-label="Read Microsoft Entra federation considerations" href="https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-considerations" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Inspect actual claim settings:</span> Discover the current issuer and claim format, including immutable identifiers where supported and configured.</li>
-<li>
-<span class="bullet-lead">Restrict accepted workloads:</span> Use exact matching or intentionally bounded provider-specific conditions. Review fork, branch and environment behavior explicitly.</li>
-<li>
-<span class="bullet-lead">Handle errors without widening trust:</span> Check claim mismatches, dependencies and propagation. Use bounded readiness checks rather than assuming a fixed sleep guarantees replication.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Verify the intended authentication and selected rejected-source, audience or subject cases in an authorized test environment. Record the actual rejection reason.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> A compromised job that already satisfies the intended trust conditions may still obtain its assigned session.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-3">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 03</span>
-<span class="stage-badge-green">PHASE 3 / GATES 2 &amp; 4</span>
-<h2 class="stage-main-title">Excessive Access &amp; Identity Administration Abuse</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">After compromising a workload or administrative identity, an attacker may misuse its permissions or change other identities to gain access. Review both direct data access and the ability to change roles, credentials, consent or trust.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Effective permissions:</span> All applicable identity policies, inherited roles, resource policies and impersonation paths.</li>
-<li>
-<span class="bullet-lead">Trust relationships:</span> Approved account and tenant relationships, application permissions and consent. Multi-tenant operation alone is not a vulnerability.</li>
-<li>
-<span class="bullet-lead">Provisioning authority:</span> The privileged identity that can create or modify workloads, distinct from the workload’s runtime identity.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">MITRE ATT&amp;CK: Additional Cloud Roles (T1098.003):</span> Describes persistence and privilege escalation through changes to cloud roles or permissions.<br>
-<a class="authority-link-badge" aria-label="Read MITRE ATT&amp;CK: Additional Cloud Roles (T1098.003)" href="https://attack.mitre.org/techniques/T1098/003/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">AWS IAM policy evaluation:</span> Explains how applicable policy types determine access.<br>
-<a class="authority-link-badge" aria-label="Read AWS IAM policy evaluation" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">Microsoft’s January 2024 Midnight Blizzard analysis:</span> Describes abuse of OAuth applications and elevated application permissions after initial account compromise.<br>
-<a class="authority-link-badge" aria-label="Read Microsoft’s January 2024 Midnight Blizzard analysis" href="https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Scope the workload to its task:</span> Select required operations and resource scope; avoid broad administrative roles as a shortcut for data access.</li>
-<li>
-<span class="bullet-lead">Protect identity administration:</span> Limit who can change trust, credentials, permissions and consent. Monitor those changes separately from ordinary workload reads.</li>
-<li>
-<span class="bullet-lead">Review proposed changes:</span> Inspect replacements, deletions and new grants. Check alternate credentials and inherited permissions before accepting the result.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Exercise required operations and relevant denied operations, including unnecessary writes or administration. Review the policy baseline and authorized cross-boundary access.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> A narrow new grant does not remove other grants. Role names, application settings or blank redirect URLs alone do not establish an effective access boundary.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-4">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 04</span>
-<span class="stage-badge-green">PHASE 4 / VALIDATION</span>
-<h2 class="stage-main-title">Tokens &amp; Secrets Exposed Through Runtime Output</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">A caller with access to job logs or artifacts may recover a printed token or secret. A short-lived credential can still be useful while valid; the impact depends on its permissions and other enforced conditions.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Output channels:</span> Standard output, errors, shell tracing, debug logs and uploaded artifacts.</li>
-<li>
-<span class="bullet-lead">Credential lifetime:</span> The actual token or session type, expiry, renewal behavior and available revocation mechanisms.</li>
-<li>
-<span class="bullet-lead">Validation design:</span> Whether a test demonstrates access without exposing the returned sensitive value.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">GitHub Actions secure use:</span> Explains output risks, least privilege and limitations of automatic secret redaction.<br>
-<a class="authority-link-badge" aria-label="Read GitHub Actions secure use" href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">GitHub workflow masking:</span> Documents masking values in logs; it does not describe erasing process memory.<br>
-<a class="authority-link-badge" aria-label="Read GitHub workflow masking" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#masking-a-value-in-a-log" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Minimize sensitive output:</span> Report non-sensitive assertions and request outcomes. Keep tracing and verbose credential output controlled.</li>
-<li>
-<span class="bullet-lead">Use platform-supported redaction:</span> Register sensitive values before possible output and inspect transformed values and error paths.</li>
-<li>
-<span class="bullet-lead">Prepare exposure response:</span> Define who revokes or rotates credentials, investigates use and handles exposed logs or artifacts.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Review successful and failed validation logs and retained artifacts using safe test values. Record the caller, operation and result without publishing a secret.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> Log masking does not protect a compromised process or make every transformed value safe to print. Credential limits depend on the deployed mechanism.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-5">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 05</span>
-<span class="stage-badge-green">PHASE 5 / EVIDENCE REVIEW</span>
-<h2 class="stage-main-title">Missing Evidence &amp; Deliberate Logging Changes</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">An attacker may benefit from missing audit coverage or, with sufficient permissions, disable or modify logging. Ordinary ingestion delay is a separate operational condition. Neither has a universal duration across cloud platforms.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Event coverage:</span> Authentication, resource operations and security-configuration changes needed for the defined investigation.</li>
-<li>
-<span class="bullet-lead">Logging control plane:</span> Who can change collection, destinations, retention or access to audit records.</li>
-<li>
-<span class="bullet-lead">Evidence quality:</span> Fields that identify the principal, resource, operation, time and outcome, with correlation limits recorded.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">MITRE ATT&amp;CK: Disable or Modify Cloud Log (T1685.002):</span> Describes deliberate changes to cloud logging by an adversary with sufficient permissions.<br>
-<a class="authority-link-badge" aria-label="Read MITRE ATT&amp;CK: Disable or Modify Cloud Log (T1685.002)" href="https://attack.mitre.org/techniques/T1685/002/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">OWASP CI/CD: Insufficient Logging and Visibility (CICD-SEC-10):</span> Identifies inadequate visibility in the software delivery environment.<br>
-<a class="authority-link-badge" aria-label="Read OWASP CI/CD: Insufficient Logging and Visibility (CICD-SEC-10)" href="https://owasp.org/projects/top-10-cicd-security-risks" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Define and protect logging:</span> Confirm required events are enabled and retained; restrict logging changes and monitor collection health.</li>
-<li>
-<span class="bullet-lead">Execute the audit queries:</span> Use actual schemas and supported identifiers to examine the tested activity. Keep unexecuted checks pending.</li>
-<li>
-<span class="bullet-lead">Report evidence-linked outcomes:</span> Use PASS, FAIL, PENDING or ERROR based on observations, with timestamps and source references.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Generate a controlled test operation and confirm its expected events reach the intended destination. Review logging-change permissions and relevant monitoring behavior.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> An aggregate API-hit spike does not attribute a request to one identity or establish zero denials. A saved query is not a running detector.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-6">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 06</span>
-<span class="stage-badge-green">PHASE 6 / HANDOFF</span>
-<h2 class="stage-main-title">Sensitive Deployment Artifacts &amp; Repository Changes</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">Repository access can expose credentials and sensitive deployment details committed in state, plan or environment files. Unreviewed configuration or workflow changes can also alter the next deployment’s security behavior.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Deployment artifacts:</span> State, plans, backups and configuration values that may contain secrets or sensitive metadata.</li>
-<li>
-<span class="bullet-lead">Repository access:</span> Who can read history, change workflows or approve configuration changes.</li>
-<li>
-<span class="bullet-lead">Version traceability:</span> The relationship between reviewed source, resolved dependencies and the deployed revision.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">HashiCorp: Manage sensitive data:</span> Explains sensitive values in Terraform state and plan files and options for protecting them.<br>
-<a class="authority-link-badge" aria-label="Read HashiCorp: Manage sensitive data" href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">MITRE ATT&amp;CK: Code Repositories (T1213.003):</span> Describes collecting valuable information from code repositories.<br>
-<a class="authority-link-badge" aria-label="Read MITRE ATT&amp;CK: Code Repositories (T1213.003)" href="https://attack.mitre.org/techniques/T1213/003/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">GitHub ignore rules:</span> Explains that already tracked files need separate handling.<br>
-<a class="authority-link-badge" aria-label="Read GitHub ignore rules" href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Protect persistent state:</span> Use approved storage with appropriate access controls, encryption, locking and recovery.</li>
-<li>
-<span class="bullet-lead">Review the staged diff:</span> Select files explicitly, inspect tracked artifacts and run appropriate secret checks. Retain dependency lock files needed for reproducibility.</li>
-<li>
-<span class="bullet-lead">Review synchronization and publication:</span> Check the target repository, branch and remote differences. Use the organization’s review and branch-protection process.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Inspect tracked and staged files, verify the intended commit and record the deployed revision. Treat discovered credential exposure through the incident process.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> Ignore rules do not remove earlier commits or prevent every deliberate staging action. Pulling changes does not guarantee a conflict-free merge.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block red-block review-area" id="stage-7">
-<div class="stage-header-row">
-<span class="stage-badge-red">REVIEW AREA 07</span>
-<span class="stage-badge-green">ALL PHASES / PHASE 7</span>
-<h2 class="stage-main-title">Configuration Drift &amp; Unsafe AI-Assisted Changes</h2>
-</div>
-<div class="stage-quadrant-grid">
-<article class="quad-card hacker-play">
-<span class="quad-tag">[ATTACKER OBJECTIVE &amp; PREREQUISITES]</span>
-<h3 class="quad-title">How This Path Can Become Usable</h3>
-<p class="quad-text">Previously reviewed trust and permissions can change as workloads, dependencies and administrators change. Incorrect AI-generated patches or unreviewed workarounds may introduce new access paths. This is a change-management risk that can enable attacks, rather than a required final attacker stage.</p>
-</article>
-<article class="quad-card tech-seam">
-<span class="quad-tag">[TRUST BOUNDARY]</span>
-<h3 class="quad-title">What to Inspect</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Approved baseline:</span> The current trust, effective permissions, credentials and relevant policy exceptions.</li>
-<li>
-<span class="bullet-lead">Troubleshooting record:</span> Observed errors, tested fixes, unresolved issues and confidence in each proposed cause.</li>
-<li>
-<span class="bullet-lead">Assistant authority:</span> The tools, credentials and execution permissions actually available to the AI-assisted workflow.</li>
-</ul>
-</article>
-<article class="quad-card authority-proof">
-<span class="quad-tag">[SUPPORTING REFERENCES]</span>
-<h3 class="quad-title">Relevant Behaviors &amp; Guidance</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">NIST AI Risk Management Framework:</span> Provides voluntary guidance for managing AI risk, oversight and accountability.<br>
-<a class="authority-link-badge" aria-label="Read NIST AI Risk Management Framework" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-<li>
-<span class="bullet-lead">OWASP LLM06:2025 — Excessive Agency:</span> Addresses excessive functionality, permissions and autonomy in AI systems.<br>
-<a class="authority-link-badge" aria-label="Read OWASP LLM06:2025 — Excessive Agency" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">&rarr;</span>
-</a>
-</li>
-</ul>
-</article>
-<article class="quad-card akcce-strike">
-<span class="quad-tag">[DEFENSIVE RESPONSE]</span>
-<h3 class="quad-title">Controls &amp; Verification</h3>
-<ul class="quad-list">
-<li>
-<span class="bullet-lead">Recheck current state:</span> Compare live configuration with the reviewed baseline, including new credentials and permission changes.</li>
-<li>
-<span class="bullet-lead">Bound the patch loop:</span> Use a defined retry budget, record the evidence and request an engineer-led reassessment when progress stalls.</li>
-<li>
-<span class="bullet-lead">Review lessons before adoption:</span> Test workflow or directive changes, check for contradictions and retain a recovery path. Enforce automated execution limits outside the prompt.</li>
-</ul>
-<p class="verification">
-<strong>Defensive test:</strong> Run regression checks after changes, review the configuration diff and verify ownership and recovery procedures. Persist unresolved work for the next session.</p>
-<p class="dependency">
-<strong>Remaining dependency:</strong> A longer prompt, a complete-file response or a chosen fourth-attempt halt does not establish model determinism or prevent every regression.</p>
-</article>
-</div>
-</section>
-<section class="hero-arch-block cyan-block" id="master-matrix">
-<span class="hero-block-tag">[SUMMARY :: CONDITIONS, CONTROLS &amp; TESTS]</span>
-<h2 class="hero-block-title">Map Each Exposure to a Defensive Check</h2>
-<div class="matrix-table-wrapper" role="region" aria-label="Workload identity threat review summary" tabindex="0">
-<table class="killchain-table" role="table">
-<caption>Review the selected environment and retain the actual result of each test.</caption>
-<thead>
-<tr role="row">
-<th scope="col">Review Area</th>
-<th scope="col">Attacker Prerequisite</th>
-<th scope="col">Defensive Response</th>
-<th scope="col">Verification</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<th scope="row">1. Workspace &amp; credentials</th>
-<td role="cell" data-label="Attacker prerequisite">Read access to a host, session or artifact containing usable credentials.</td>
-<td role="cell" data-label="Defensive response">Context discovery, credential hygiene and approved execution environment.</td>
-<td role="cell" data-label="Verification">Confirm the intended deployment context and inspect credential-handling paths using safe test data. Retain evidence without publishing a live credential.</td>
-</tr>
-<tr role="row">
-<th scope="row">2. Federation trust</th>
-<td role="cell" data-label="Attacker prerequisite">Ability to obtain a token whose claims satisfy an overly broad or incorrect trust policy.</td>
-<td role="cell" data-label="Defensive response">Narrow trust conditions, current claim discovery and source-workload protections.</td>
-<td role="cell" data-label="Verification">Verify the intended authentication and selected rejected-source, audience or subject cases in an authorized test environment. Record the actual rejection reason.</td>
-</tr>
-<tr role="row">
-<th scope="row">3. Permissions &amp; administration</th>
-<td role="cell" data-label="Attacker prerequisite">A usable identity with excessive permissions or authority to modify access configuration.</td>
-<td role="cell" data-label="Defensive response">Effective-permission analysis, administrative separation and reviewed changes.</td>
-<td role="cell" data-label="Verification">Exercise required operations and relevant denied operations, including unnecessary writes or administration. Review the policy baseline and authorized cross-boundary access.</td>
-</tr>
-<tr role="row">
-<th scope="row">4. Runtime output</th>
-<td role="cell" data-label="Attacker prerequisite">Read access to an output channel that contains a still-usable token or secret.</td>
-<td role="cell" data-label="Defensive response">Minimal output, supported redaction and credential-exposure response.</td>
-<td role="cell" data-label="Verification">Review successful and failed validation logs and retained artifacts using safe test values. Record the caller, operation and result without publishing a secret.</td>
-</tr>
-<tr role="row">
-<th scope="row">5. Visibility &amp; audit</th>
-<td role="cell" data-label="Attacker prerequisite">Missing collection or review, or permission to impair the logging configuration.</td>
-<td role="cell" data-label="Defensive response">Protected logging, reviewed query results and honest evidence status.</td>
-<td role="cell" data-label="Verification">Generate a controlled test operation and confirm its expected events reach the intended destination. Review logging-change permissions and relevant monitoring behavior.</td>
-</tr>
-<tr role="row">
-<th scope="row">6. State &amp; repositories</th>
-<td role="cell" data-label="Attacker prerequisite">Read access to exposed artifacts, or write authority over security-relevant source or workflows.</td>
-<td role="cell" data-label="Defensive response">Protected state, controlled publication and versioned change review.</td>
-<td role="cell" data-label="Verification">Inspect tracked and staged files, verify the intended commit and record the deployed revision. Treat discovered credential exposure through the incident process.</td>
-</tr>
-<tr role="row">
-<th scope="row">7. Drift &amp; AI changes</th>
-<td role="cell" data-label="Attacker prerequisite">Authority or opportunity to change the reviewed baseline without adequate verification.</td>
-<td role="cell" data-label="Defensive response">Current-state checks, bounded diagnostics and tested baseline updates.</td>
-<td role="cell" data-label="Verification">Run regression checks after changes, review the configuration diff and verify ownership and recovery procedures. Persist unresolved work for the next session.</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="insight-box">
-<h3 class="insight-header">Expand the Model as the Environment Changes</h3>
-<div class="insight-text">Include the issuer, runner, source repository, dependencies, identity administration and recovery process in the assessment. Software vulnerabilities, compromised trusted components, alternate credentials and organizational changes can create paths outside these seven categories. The value of the model is a reviewable connection between a risk, its control and its evidence.</div>
-</div>
-<div class="section-actions">
-<a href="blueprint.html">Explore the seven-phase execution blueprint</a>
-<a href="glossary.html">Review the system glossary</a>
-<a href="workflow-portfolio.html">Inspect the engineering demonstrations</a>
-</div>
-</section>
-</div>
-</main>    <!-- ================= PROPRIETARY IP FOOTER ================= -->
-    <footer class="ip-footer">
-        <div class="footer-crest-wrapper">
-            <svg class="footer-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
-        </div>
-        <strong>&copy; 2026 Steven Tuschman | Adversarial Kill-Chain Counter-Engineering&trade; (adversarialkillchaincounterengineering.com). All Rights Reserved.</strong>
-<br>
-        The Adversarial Kill-Chain Counter-Engineering State Machine, Sequential Kill-Chain Counter-Engineering Protocol, Execution Triad governance model, Four Architectural Gates of Machine Identity, Five Enterprise Guardrails, Build Coordinate Matrix, and 26-Variable System Glossary are proprietary intellectual property. Unauthorized reproduction, distribution, or commercial adaptation is strictly prohibited.
-    </footer>
+<main id="main-content">
+  <section class="hero application-hero" aria-labelledby="page-title"><div class="wrap">
+    <div class="hero-brand"><div class="hero-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false"><path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/><path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/><path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/><path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/></svg></div><div><p class="brand-name">Counterweave</p><p class="brand-line">AI systems engineering for machine identity security</p></div></div>
+    <div class="hero-message">
+      <p class="eyebrow red">The adversarial kill chain</p>
+      <h1 id="page-title">Connect the attacker's opportunity to the rule, the test and the evidence.</h1>
+      <p>An attacker needs a usable path to the resource. That path may depend on a stolen credential, a trust rule that accepts the wrong workload, or permission to reach more data than the work requires.</p>
+      <p><strong>Counterweave works backward from those conditions.</strong> It identifies the access the workload needs, examines the settings an attacker could misuse, and tests selected restrictions. This is the counter-engineering: connect the attacker's intended action to a specific configuration decision and an observable result.</p>
+    </div>
+    <div class="hero-actions"><a class="button" href="#attack-paths">Follow the attack paths</a><a class="button secondary" href="#review-areas">Examine the seven review areas</a></div>
+  </div></section>
 
+  <nav class="page-index wrap" aria-label="On this page"><span>On this page</span><a href="#command-briefing">The threat model</a><a href="#attack-paths">Attack paths</a><a href="#phases-and-gates">Phases and gates</a><a href="#review-areas">Seven review areas</a><a href="#master-matrix">Review map and evidence</a></nav>
+
+  <section class="section" id="command-briefing" aria-labelledby="threat-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Begin with the business task</p><h2 id="threat-title">Ask what the workload needs. Then ask what an attacker could do with it.</h2>
+      <p>A <strong>workload</strong> is running software, such as an automation job, service or AI agent. Its <strong>machine identity</strong> is the identity used to obtain access. The repository stores its code and settings; the running workload makes the requests.</p>
+      <p>A <strong>threat model</strong> describes the assets to protect, the attacker's possible starting access, and the conditions that would permit harm. For example, controlling a job's code is different from merely reading its logs. Each starting position leads to different configuration checks.</p>
+    </div>
+    <div class="kc-framing">
+      <article><h3>Establish the requirement</h3><p>Name the workload owner, environment, resource and required action. Identify existing grants and approved connections to other accounts or tenants. Missing facts hold the dependent configuration decision.</p></article>
+      <article><h3>Make the attack concrete</h3><p>State what the attacker can already control and what access they want next. Reading unrelated data, acquiring another identity and changing access rules are different objectives.</p></article>
+      <article><h3>Choose the evidence</h3><p>Specify a required request that must succeed and relevant requests that must be refused. Record which identity made each request and why it succeeded or failed.</p></article>
+    </div>
+    <p class="connection-line"><strong>The security outcome:</strong> refuse unintended role admission, limit what a compromised workload can reach, and retain evidence other engineers can examine. The selected tests establish specific results. Application behavior, host protection and operational monitoring contribute their own controls.</p>
+  </div></section>
+
+  <section class="section" id="attack-paths" aria-labelledby="paths-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow red">Read from the attacker's starting point</p><h2 id="paths-title">Three paths. Different conditions to interrupt.</h2><p>An <strong>attack path</strong> connects the access an attacker already has to the outcome they want. Attackers can combine these paths or enter partway through them. A kill-chain analysis examines the conditions that make each next action possible.</p></div>
+    <div class="kc-path-grid">
+      <article class="kc-path"><h3>Reuse an exposed credential</h3><ol><li>Read a file, log or saved session.</li><li>Recover a credential that is still usable.</li><li>Request a resource with its permissions.</li></ol><p><strong>Where to interrupt it:</strong> protect credentials, restrict their permissions and define the response to exposure. A stolen cloud session may be usable without another exchange with the original identity provider.</p></article>
+      <article class="kc-path"><h3>Take over an accepted workload</h3><ol><li>Change trusted code or a dependency.</li><li>Run with an accepted source identity.</li><li>Use the resulting cloud access.</li></ol><p><strong>Where to interrupt it:</strong> protect source and execution, then constrain the workload's access. A correct trust rule can still admit a compromised workload whose identity meets the rule.</p></article>
+      <article class="kc-path"><h3>Change the access rules</h3><ol><li>Obtain permission to administer identities.</li><li>Widen trust or add permissions.</li><li>Use the new access or retain a foothold.</li></ol><p><strong>Where to interrupt it:</strong> separate deployment authority from runtime access, review changes and inspect the saved rules. Monitor changes to the accepted configuration.</p></article>
+    </div>
+    <p class="source-note">These are modeled paths for engineering review. The <a href="https://attack.mitre.org/techniques/T1098/003/">MITRE ATT&amp;CK description of additional cloud roles</a> documents how permission changes can support persistence and privilege escalation.</p>
+  </div></section>
+
+  <section class="section" id="phases-and-gates" aria-labelledby="method-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">The structure behind the response</p><h2 id="method-title">Phases organize the work. Gates identify the access conditions.</h2><p>The attacker's sequence describes how access could be abused. Counterweave's <strong>engineering phases</strong> describe how the engineer discovers, configures and verifies the arrangement. An <strong>access gate</strong> names a condition examined during that work. The same gate can appear in discovery, deployment, testing and assessment.</p></div>
+    <div class="method-grid">
+      <div><h3 class="column-title">Seven engineering phases</h3><ol class="phase-list">
+        <li><span>Phase 1</span><div><h4>Project setup</h4><p>Agree on the business task, environment, scope and responsibilities.</p></div></li>
+        <li><span>Phase 2</span><div><h4>Discovery</h4><p>Confirm source identity, existing settings, required access and unresolved facts.</p></div></li>
+        <li><span>Phase 3</span><div><h4>Prepare and deploy</h4><p>Review the exact proposed change, install it and inspect what was saved.</p></div></li>
+        <li><span>Phase 4</span><div><h4>Test and inspect evidence</h4><p>Run required and selected forbidden requests. Examine their actual outcomes.</p></div></li>
+        <li><span>Phase 5</span><div><h4>Assess and finalize</h4><p>Compare the evidence with the requirements. Identify remaining work.</p></div></li>
+        <li><span>Phase 6</span><div><h4>Preserve and hand over</h4><p>Preserve the configuration, results and responsibilities for the receiving team.</p></div></li>
+        <li><span>Phase 7</span><div><h4>Review and close</h4><p>Record lessons, unresolved issues and owners. Review proposed improvements.</p></div></li>
+      </ol></div>
+      <div><h3 class="column-title">The manual's four AWS access gates</h3>
+        <div class="gate-list">
+          <article><span>Gate 1</span><h4>Identity provider registration</h4><p>Inspect the saved entry for the outside service issuing identity statements and the accepted audience, which identifies their intended recipient.</p></article>
+          <article><span>Gate 2</span><h4>Role trust</h4><p>Inspect which sources may obtain the selected role. An AWS role holds trust and permission settings; it is not the computer running the workload.</p></article>
+          <article><span>Gate 3</span><h4>Role permissions</h4><p>Inspect which actions and resources the role's policies grant. Examine other applicable policies to determine effective access.</p></article>
+          <article><span>Gate 4</span><h4>Secret resource policy</h4><p>A secret is a stored private value, such as an API key. Inspect the policy attached to the selected AWS Secrets Manager secret. That policy does not control unrelated storage objects.</p></article>
+        </div>
+        <p class="gate-note"><strong>For example:</strong> Phase 2 discovers the source facts for Gate 2. Phase 3 installs and retrieves the role trust policy. Phase 4 tests accepted and rejected sources. Phase 5 evaluates the results.</p>
+        <p class="gate-note">Microsoft Entra ID and Azure use their own federation settings and role assignments. The engineering questions carry across platforms; each platform needs its own policy mapping and tests. The numbered gates above identify the AWS configuration described in the manual.</p>
+        <p class="gate-note">Cloud policies enforce access. The <strong>System Directive</strong> is the versioned procedure that guides the engineer and AI assistants through this work.</p>
+      </div>
+    </div>
+    <div class="read-more"><a href="blueprint.html">Explore the seven-phase blueprint</a><a href="architectural.html">Examine the access architecture</a></div>
+  </div></section>
+
+  <section class="section" id="review-areas" aria-labelledby="review-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow red">From attacker opportunity to verification</p><h2 id="review-title">Seven review areas. One consistent set of questions.</h2><p>Each area connects the attacker's starting access to the configuration work and evidence needed. These are review topics, not seven mandatory attack stages. The test descriptions are checks to select for an engagement; completed results belong in that engagement's evidence record.</p></div>
+    <nav class="review-index" aria-label="Seven threat review areas"><a href="#stage-1">Credentials</a><a href="#stage-2">Federation trust</a><a href="#stage-3">Permissions</a><a href="#stage-4">Runtime output</a><a href="#stage-5">Audit coverage</a><a href="#stage-6">State and source</a><a href="#stage-7">Drift and AI changes</a></nav>
+
+    <article class="review-area" id="stage-1"><header class="review-heading"><p class="eyebrow">Review area 01</p><h3>Credential theft and deployment context</h3><p>A <strong>credential</strong> enables a caller to prove or exercise an identity. Account IDs and resource names identify targets; they are not credentials by themselves.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Read an engineer's workstation, a workload host or a shared file. Recover a usable credential from history, configuration or a saved session. If that credential has deployment privileges, the attacker may be able to change the rules themselves.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Confirm the acting identity, intended account and target resources before changes. Separate deployment authority from the workload's runtime permissions. Use approved credential storage and entry. Keep secret values out of prompts, code and shared records.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Record the verified caller and deployment target. Inspect credential-handling paths with harmless test values. Test the permissions of the identity actually used for deployment. Narrow workload permissions do not establish that the engineering assistant has the same limits.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Phases 1 and 2 establish the execution context; Phase 3 verifies it before deployment. Credential handling applies throughout. These checks support the gates without being AWS Gate 1. <a href="https://attack.mitre.org/techniques/T1552/003/">MITRE: credentials in shell history</a>.</p></article>
+
+    <article class="review-area" id="stage-2"><header class="review-heading"><p class="eyebrow">Review area 02</p><h3>Federation trust that accepts the wrong workload</h3><p><strong>Federation</strong> lets a cloud accept identity evidence issued elsewhere. The <strong>issuer</strong> signs that evidence. The <strong>audience</strong> identifies its intended recipient. The <strong>subject</strong> identifies the source described by the statement.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Obtain a genuine identity token, a signed identity statement, from a workload under attacker control. Present it to a role whose trust rule accepts too many sources. The statement can be authentic while the workload receiving cloud access is unintended.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Discover the actual issuer, audience and subject format. Configure the selected provider and role trust conditions to accept the intended source. Inspect branch, environment and reusable-workflow behavior where relevant. Investigate mismatches before widening trust.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Show the accepted source obtaining its role. Test selected unauthorized sources and retain the actual refusal. Distinguish a cloud trust-policy rejection from a failure to issue a token. List fork, branch or workflow cases that remain untested.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> AWS Gates 1 and 2 follow the provider and role trust settings through Phases 2–5. Source-code and host protections also matter when the accepted workload is compromised. <a href="https://docs.github.com/en/actions/reference/security/oidc">GitHub: OIDC identity claims</a>.</p></article>
+
+    <article class="review-area" id="stage-3"><header class="review-heading"><p class="eyebrow">Review area 03</p><h3>Excessive permissions and identity administration</h3><p><strong>Least privilege</strong> limits access to the actions and resources required for the assigned task. <strong>Privilege escalation</strong> gains greater authority. <strong>Lateral movement</strong> reaches another identity, workload or system.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Use a compromised workload to read unrelated data, overwrite settings, retrieve another system's credential or obtain another role. Permission to alter policies can turn a limited foothold into broader access.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Connect each required action to its resource. Examine role policies, resource policies and relevant restrictions together. Include secret and encryption-key access where applicable. Keep unnecessary identity administration out of runtime roles.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Test the required operation and selected forbidden reads, writes and privilege changes. Record each request separately. A denied web-identity role exchange does not test ordinary role assumption or policy editing. Review those routes when they are relevant.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Phases 2–5 examine AWS Gate 3 and Gate 4 where a selected secret is involved. Same-account role and resource policy Allows are not automatically two required approvals. Effective access depends on all applicable rules. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">AWS: policy evaluation</a>; <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">secret resource policies</a>.</p></article>
+
+    <article class="review-area" id="stage-4"><header class="review-heading"><p class="eyebrow">Review area 04</p><h3>Credentials leaked through runtime output</h3><p><strong>Runtime output</strong> includes the messages, errors and files produced while software runs. A test can prove access without displaying the protected value that was retrieved.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Read a job log, debug message or uploaded result containing a usable credential. Reuse it while it remains valid. Even a temporary session can provide enough time to perform the actions its permissions allow.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Record the identity, operation and outcome instead of printing secret values. Control verbose output and shell tracing. Apply supported masking before exposure, inspect failure paths, and identify who handles a suspected credential leak.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Use harmless test values to examine successful and failed output, including retained files. Record whether sensitive content appeared. Masking a log does not secure process memory. Actual exposure requires the appropriate revocation, rotation and investigation.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Phase 3 prepares safe output; Phase 4 inspects it; Phase 6 preserves approved evidence. Gate 3 and relevant resource controls limit what a leaked session can do. <a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub: secure workflow use and masking limits</a>.</p></article>
+
+    <article class="review-area" id="stage-5"><header class="review-heading"><p class="eyebrow">Review area 05</p><h3>Missing audit coverage and logging impairment</h3><p>An <strong>audit event</strong> is a service's record of an activity. A test result and a cloud audit event are different records. Their identity, operation, resource and timing must be connected before drawing a conclusion.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Act where the activity is not collected or reviewed. With sufficient authority, disable collection or change where records are sent. Missing evidence can hide harmful activity or leave engineers with an unsupported belief that access was refused.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Identify the events needed for the selected tests. Check collection and retention settings and who may change them. For example, S3 object activity needs relevant data-event logging; management events alone do not provide that coverage.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Generate an authorized operation and look for its expected event. Record the query, returned evidence and any gap or delay. A prepared query remains unexecuted until it runs. A network failure or absent log is not proof of a permission denial.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Phase 2 identifies coverage; Phases 4 and 5 examine results; Phase 6 assigns continuing ownership. A saved query becomes monitoring only when someone installs, tests and operates it. <a href="https://attack.mitre.org/techniques/T1685/002/">MITRE: cloud logging impairment</a>; <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS: data-event logging</a>.</p></article>
+
+    <article class="review-area" id="stage-6"><header class="review-heading"><p class="eyebrow">Review area 06</p><h3>Sensitive state and unreviewed repository changes</h3><p><strong>Infrastructure as code</strong> describes proposed settings in files. Terraform <strong>state</strong> records managed resources and their attributes. A <strong>deployment plan</strong> previews proposed changes. State and plans can contain sensitive values.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Read exposed state, plans, backups or repository history to recover secrets. Alternatively, alter a workflow, dependency or configuration so the next trusted deployment installs a harmful change.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Protect state storage, access and recovery. Review dependency versions, staged files and the exact deployment plan, including replacements and deletions. Connect the reviewed source revision to the configuration retrieved after installation.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Preserve the approved revision, relevant review, installed settings and custody location. Inspect tracked files and history for exposure. Ignore rules do not remove an already committed secret. A file hash is a calculated fingerprint; a match supports a content comparison, not independent protection from alteration.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Phases 2 and 3 examine existing assets, dependencies and changes. Phase 6 preserves the accepted record. Repository access and review are supporting controls for the cloud gates. <a href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data">HashiCorp: sensitive data in state and plans</a>.</p></article>
+
+    <article class="review-area" id="stage-7"><header class="review-heading"><p class="eyebrow">Review area 07</p><h3>Configuration drift and unsafe AI changes</h3><p><strong>Configuration drift</strong> is a difference between current settings and the accepted baseline. The AI assistant helps prepare and assess engineering work. Its authority comes from the tools and credentials it can actually use.</p></header><div class="review-grid">
+      <div class="review-cell adversarial"><h4>Attacker perspective</h4><p>Find a new grant or broader trust rule introduced after earlier tests passed. Unreviewed patches can create the opening. Manipulated instructions can also steer an assistant toward a harmful change when its tools permit one.</p></div>
+      <div class="review-cell response"><h4>Counterweave response</h4><p>Use observed facts, bounded tool permissions, review of consequential changes and a defined repair limit. Reassess repeated failures. Treat external text as information to evaluate. The System Directive organizes these practices; technical access restrictions require enforcement outside its wording.</p></div>
+      <div class="review-cell evidence"><h4>Evidence to retain</h4><p>Compare current settings with the accepted revision and repeat affected checks. Record the cause, change, result and owner. Phase 7 captures proposed improvements for review. Automatic retesting after handover requires an implemented trigger and an assigned operator.</p></div>
+    </div><p class="review-foot"><strong>Method connection:</strong> Governance applies throughout the phases. Phase 7 feeds reviewed improvements into later work. <a href="ai-systems-engineering.html">Tethered AI systems engineering</a>; <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP: excessive agency</a>; <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI risk management</a>.</p></article>
+  </div></section>
+
+  <section class="section" id="master-matrix" aria-labelledby="evidence-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow green">A reviewable engineering result</p><h2 id="evidence-title">Keep the attack, the rule and the observed result connected.</h2><p>The review map identifies the connection to examine. The project record then states what was inspected, what actually ran, what happened and what remains unresolved.</p></div>
+    <div class="kc-table-wrap" role="region" aria-label="Review areas and evidence" tabindex="0"><table class="kc-table" role="table"><caption>Use each row to define a check and locate its supporting record.</caption><thead><tr><th scope="col">Attacker opportunity</th><th scope="col">Configuration or supporting control</th><th scope="col">Evidence to examine</th></tr></thead><tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-1">Stolen deployment credential</a></th><td role="cell" data-label="Configuration or supporting control">Credential handling and actual deployment authority.</td><td role="cell" data-label="Evidence to examine">Verified caller, target and selected authority checks.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-2">Unintended workload admission</a></th><td role="cell" data-label="Configuration or supporting control">AWS Gates 1 and 2: provider registration and role trust.</td><td role="cell" data-label="Evidence to examine">Installed conditions; accepted and selected rejected sources.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-3">Excessive access or escalation</a></th><td role="cell" data-label="Configuration or supporting control">Gate 3, relevant resource policies and Gate 4 for a selected secret.</td><td role="cell" data-label="Evidence to examine">Allowed and forbidden actions, with each route identified.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-4">Credential leaked in output</a></th><td role="cell" data-label="Configuration or supporting control">Safe test output, masking and session restrictions.</td><td role="cell" data-label="Evidence to examine">Successful and failed logs inspected with safe test values.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-5">Unobserved activity</a></th><td role="cell" data-label="Configuration or supporting control">Event collection, record custody and logging administration.</td><td role="cell" data-label="Evidence to examine">Expected events, executed queries and recorded gaps.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-6">Exposed state or changed source</a></th><td role="cell" data-label="Configuration or supporting control">State protection, repository review and deployment controls.</td><td role="cell" data-label="Evidence to examine">Reviewed revision, installed settings and preserved artifacts.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="#stage-7">New access after earlier tests</a></th><td role="cell" data-label="Configuration or supporting control">Change review, bounded AI authority and assigned retesting.</td><td role="cell" data-label="Evidence to examine">Configuration differences, repeated checks and next owner.</td></tr>
+    </tbody></table></div>
+    <div class="record-grid kc-records">
+      <article><p class="record-code">Identity Architecture Ledger</p><h3>Describe the access arrangement.</h3><p>The IAL connects the workload, identity source, trust conditions, permissions and resources. It explains which configuration was accepted and why.</p></article>
+      <article><p class="record-code">Audit Results Ledger</p><h3>Show what the checks established.</h3><p>The ARL connects each selected request to its identity, action, resource, outcome and evidence. Untested cases remain visible beside tested results.</p></article>
+      <article><p class="record-code">Engineering handover</p><h3>Make the result usable by others.</h3><p>Give the receiving team the accepted revision, evidence location, unresolved findings and continuing responsibilities. Record who reviews later changes and repeats affected tests.</p></article>
+    </div>
+    <div class="improvement-panel"><div><p class="eyebrow">The next engineering connection</p><h3>Bring the findings back into the method.</h3></div><div><p>A failed check can reveal a wrong assumption, an overlooked grant or a weak test. Record the cause and review the correction. Improvements to the System Directive then inform later configuration work.</p><p>An AI agent can also misuse an action it is legitimately allowed to perform. Application controls, agent behavior testing and operational monitoring address that connected problem. Identity engineering limits the access available to the agent and provides the configuration evidence those teams need.</p></div></div>
+    <p class="source-note">The terminology and phase definitions on this page follow the <strong>Counterweave Machine Identity Security Engineering Manual</strong>, Edition 5.1, 98 pages, produced November 26, 2026. The access-gate explanation is on pages 19–25; phases are on pages 26–29; evidence and handover are developed on pages 41–49 and 54–59. <a href="contact.html">Request the manual</a>.</p>
+    <p class="source-note">Linked MITRE, provider, OWASP and NIST sources explain the relevant behaviors and controls. Counterweave connects those sources to its engineering process. An engagement's test records establish its actual results.</p>
+    <div class="read-more"><a href="glossary.html">Review the system glossary</a><a href="blueprint.html">Follow the engineering phases</a><a href="aws-demonstrations.html">Inspect AWS demonstrations</a><a href="workflow-portfolio.html">Explore Microsoft development records</a></div>
+  </div></section>
+  <section class="contact-band" aria-labelledby="contact-title"><div class="wrap"><div><p class="eyebrow">Apply the method</p><h2 id="contact-title">Start with an access requirement or an assessment finding.</h2><p>Identify the workload, the business task and the access concern. Those facts define the configuration work and the evidence it needs to produce.</p></div><a class="button" href="contact.html">Contact Steven Tuschman</a></div></section>
+</main>
+
+<footer class="wrap site-footer"><div><strong>Counterweave</strong><p>AI systems engineering for machine identity security</p><p>© 2026 Steven Tuschman. All rights reserved.</p></div><div><p>Previously developed as Adversarial Kill Chain Counter Engineering.</p><p><a href="aws-demonstrations.html">AWS demonstrations</a> · <a href="workflow-portfolio.html">Microsoft development records</a> · <a href="#top">Back to top</a></p></div></footer>
+<script>
+document.documentElement.classList.add('js');
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.getElementById('main-nav');
+menuButton.hidden = false;
+function closeMenu() { navigation.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); }
+menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
+</script>
 </body>
 </html>

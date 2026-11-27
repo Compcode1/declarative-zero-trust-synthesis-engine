@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seven-Phase Engineering Blueprint | AKCCE</title>
-<meta name="description" content="A human-governed seven-phase workflow for machine identity engineering, with discovery, reviewed changes, access tests, evidence and operational handoff.">
-   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    
-    <script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven-Phase Engineering Blueprint | Counterweave</title>
+<meta name="description" content="Follow Counterweave's seven engineering phases from access requirements to tested configuration, retained evidence and handover. Connect human authority, AI systems engineering and cloud-specific gates.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Seven-Phase Engineering Blueprint | Counterweave">
+<meta property="og:description" content="Follow Counterweave's seven engineering phases from access requirements to tested configuration, retained evidence and handover. Connect human authority, AI systems engineering and cloud-specific gates.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
+<script>
       const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
       if (blockAnalytics) window['ga-disable-G-80NYKHYN3R'] = true;
       try {
@@ -19,1434 +22,306 @@
         // The query-string opt-out still works when browser storage is unavailable.
       }
     </script>
-<!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-80NYKHYN3R">
 </script>
-    <script>
+<script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
       gtag('config', 'G-80NYKHYN3R');
     </script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ================= GLOBAL SITE VARIABLES ================= */
-        :root {
-            --bg-page: #020617; 
-            --bg-node: rgba(10, 15, 29, 0.95);
-            --border-base: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            
-            --color-blue: #3b82f6;
-            --color-cyan: #0ea5e9;
-            --color-purple: #a855f7;
-            --color-grey: #64748b;
-            --color-green: #10b981;
-            --color-teal: #14b8a6;
-            --color-red: #f43f5e;
-            --color-orange: #f97316;
-            --color-pink: #ec4899;
-            --color-gold: #facc15;
-            --logo-blue: #2563eb;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#080e17;--ink:#f7f9fc;--muted:#c4cfdf;--line:#27394b;--cyan:#70dfe9;--blue:#8db4ff;--purple:#d0a5ff;--green:#8be0b3;--red:#ff9dae;--head:'Montserrat',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:195px}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}a{color:var(--cyan);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:5px}p,h1,h2,h3,h4,figure,dl{margin:0}p+p{margin-top:16px}h1,h2,h3,h4{font-family:var(--head);line-height:1.3}h2{font-size:clamp(1.7rem,2.7vw,2.45rem);font-weight:800;letter-spacing:-.035em}h3{font-size:1.18rem;font-weight:750}h4{font-size:1.0625rem;font-weight:750}button{font:inherit;cursor:pointer}.wrap{width:min(1280px,calc(100% - 64px));margin-inline:auto}.skip-link{position:fixed;top:10px;left:10px;transform:translateY(-200%);background:#fff;color:#000;padding:10px;z-index:1000}.skip-link:focus{transform:none}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.97);border-bottom:1px solid #2b4056;box-shadow:0 6px 28px #0008}.header-top{display:flex;align-items:center;gap:22px;padding-block:14px 10px}.small-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff;font-family:var(--head);font-size:1.25rem;font-weight:800}.small-mark{width:44px;display:flex}.small-mark svg{width:100%;height:auto}.header-credit{font-size:.875rem;color:var(--muted);margin-left:auto}.main-nav{padding-bottom:14px}.main-nav ul{display:flex;justify-content:center;align-items:center;gap:7px 9px;flex-wrap:wrap;margin:0;padding:0;list-style:none}.main-nav a{display:block;font-size:.875rem;line-height:1.4;padding:7px 10px;border:1px solid #28546a;border-radius:4px;background:#07131c;text-decoration:none;color:#b5e8f0}.main-nav a:hover,.main-nav a[aria-current=page]{color:#fff;border-color:#68cfdf;background:#0c2636;box-shadow:0 0 14px #2e93c82b}.menu-button{display:none}
+.hero{position:relative;padding:54px 0 52px;border-bottom:1px solid #203649;background:radial-gradient(ellipse at 50% 0%,#0c263e80,transparent 64%)}.hero-brand{display:flex;align-items:center;justify-content:center;gap:38px;margin-bottom:42px}.hero-mark{width:210px;flex:0 0 210px;filter:drop-shadow(0 0 25px #1162cc29)}.hero-mark svg{width:100%;height:auto;display:block}.hero h1{font-size:clamp(3rem,6.7vw,5.8rem);line-height:1.08;letter-spacing:-.05em;font-weight:850}.brand-line{font-family:var(--head);font-size:clamp(1.1rem,1.85vw,1.5rem);color:#9fe3e8;font-weight:600;line-height:1.5;margin-top:12px;max-width:710px}.hero-message{max-width:1040px;margin:auto;text-align:center}.eyebrow{font-family:var(--mono);font-size:.875rem;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:14px}.hero h2{font-size:clamp(1.75rem,3vw,2.65rem);margin-bottom:22px}.hero-message>p:not(.eyebrow){font-size:1.125rem;color:#dce5f0;line-height:1.75;max-width:1000px;margin-inline:auto}.hero-message strong{color:#fff}.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid #568af7;border-radius:5px;background:#2058ce;color:#fff;font-weight:700;font-size:.9375rem;line-height:1.5;text-decoration:none}.button:hover{background:#2c6be7;box-shadow:0 0 20px #2563eb44}.button.secondary{background:#09111a;border-color:#498b9d;color:#b7e9ee}.button.secondary:hover{background:#112c39}
+.business-context{padding-block:40px;border-bottom:1px solid var(--line)}.context-heading{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap}.context-heading h2{font-size:1.55rem;letter-spacing:-.02em}.context-heading .eyebrow{margin:0}.context-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px}.context-grid p{font-size:1rem;color:var(--muted);border-left:2px solid #426a89;padding-left:21px}.context-grid strong{color:#f7fbff}.page-index{display:flex;flex-wrap:wrap;align-items:center;gap:13px 24px;padding-block:27px;border-bottom:1px solid var(--line);font-size:.9375rem}.page-index span{font:700 .875rem/1.5 var(--mono);text-transform:uppercase;color:#dce5ed}.page-index a{text-decoration:none}.page-index a:hover{text-decoration:underline}
+.section{padding-block:68px;border-bottom:1px solid var(--line)}.section-heading{max-width:1040px;margin-bottom:32px}.section-heading h2{margin-bottom:21px}.section-heading>p:not(.eyebrow){color:#d7e0eb}.red{color:var(--red)}.purple{color:var(--purple)}.green{color:var(--green)}.read-more{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:24px;font-size:1rem}.connection-line{border-left:3px solid var(--cyan);padding:5px 0 5px 23px;margin-top:28px;color:#dbe8f1}.connection-line strong{color:#fff}.scope-line,.source-note{color:var(--muted);font-size:1rem;margin-top:22px}.authority-note{display:grid;grid-template-columns:240px 1fr;gap:26px;border:1px solid #385371;background:#07101a;margin-top:28px;padding:23px 26px}.authority-note strong{color:#adccff}.authority-note p{font-size:1.0625rem}
+.system-figure{margin:0}.diagram-canvas{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'architect ai files' 'directive ial controls' 'improvement arl extension';gap:70px 60px;padding:28px;border:1px solid #375c76;border-radius:10px;background-color:#020811;background-image:linear-gradient(#1f3e543e 1px,transparent 1px),linear-gradient(90deg,#1f3e543e 1px,transparent 1px);background-size:30px 30px;box-shadow:inset 0 0 80px #12426824,0 0 35px #17779515}.routing-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}.routing-lines path.route{stroke-width:2.3;fill:none;stroke-linejoin:round;stroke-linecap:round}.routing-lines text{font:500 14px var(--mono);fill:#e2f4ff;paint-order:stroke;stroke:#020811;stroke-width:5px;stroke-linejoin:round}.node{position:relative;background:linear-gradient(145deg,#0c1725,#050b14);border:1px solid #395065;border-left:4px solid var(--accent,var(--cyan));border-radius:6px;padding:21px;min-width:0;box-shadow:0 7px 18px #0007}.node h3{font-size:1.12rem;line-height:1.4;margin-bottom:13px}.node h3 a{color:#fff;text-decoration:none}.node h3 a:hover{text-decoration:underline}.node>p:not(.node-tag){font-size:1rem;line-height:1.6;color:#e0e8f2}.node .node-tag{font-family:var(--mono);font-size:.875rem;color:var(--accent,var(--cyan));line-height:1.45;margin-bottom:12px}.node .node-output{margin-top:16px;padding-top:12px;border-top:1px solid #294052;color:#b9d7e8!important;font-size:.875rem!important;line-height:1.5!important}.architect{grid-area:architect;--accent:var(--blue)}.directive{grid-area:directive;--accent:var(--cyan);background:linear-gradient(145deg,#0c2534,#05101a);box-shadow:0 0 20px #37bec522}.ai-engine{grid-area:ai;--accent:var(--purple);background:linear-gradient(145deg,#211631,#080d18);box-shadow:0 0 20px #8a42dc22}.configuration{grid-area:files;--accent:var(--cyan)}.controls{grid-area:controls;--accent:var(--green)}.architecture-record{grid-area:ial;--accent:var(--green)}.audit-record{grid-area:arl;--accent:var(--green)}.improvement{grid-area:improvement;--accent:var(--purple);background:linear-gradient(145deg,#1e1430,#070c18)}.extension{grid-area:extension;--accent:var(--blue);border-style:dashed;border-left-style:solid}.system-figure figcaption{font-size:1rem;color:var(--muted);margin-top:20px;max-width:1120px}
+.attack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.attack-grid article{border:1px solid #653043;border-top:3px solid #d35774;border-radius:5px;background:linear-gradient(150deg,#210e16,#070b12);padding:25px}.attack-grid .attack-intent{color:#ffc1ce;font-size:1.0625rem;min-height:100px;padding-bottom:20px;border-bottom:1px solid #683044;margin-bottom:20px}.attack-grid h3{margin-bottom:14px}.attack-grid p:not(.attack-intent){font-size:1.0625rem;color:#dbe5ef}
+.method-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}.column-title{font-size:1.3rem;color:var(--cyan);margin-bottom:23px}.phase-list{list-style:none;padding:0;margin:0}.phase-list li{display:grid;grid-template-columns:86px 1fr;gap:17px;padding:18px 0;border-top:1px solid #30475c}.phase-list li>span{font:700 .875rem/1.6 var(--mono);color:#80dce9}.phase-list h4{margin-bottom:8px}.phase-list p{font-size:1rem;color:var(--muted);line-height:1.6}.gate-list{margin-top:23px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.gate-list article{padding:20px;border:1px solid #2f5b57;background:#071410;border-top:3px solid #4fa883;border-radius:4px}.gate-list span{font:700 .875rem/1.6 var(--mono);color:var(--green)}.gate-list h4{font-size:1.0625rem;margin:11px 0}.gate-list p{font-size:1rem;line-height:1.6;color:#d4e4df}.gate-note{margin-top:22px;color:var(--muted);font-size:1rem}.phase-connection{border:1px solid #346579;background:#06131c;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:23px 26px;margin-top:28px}.phase-connection strong{color:#96dce8}.phase-connection p{font-size:1.0625rem}
+.ai-practices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px}.ai-practices article{border-top:3px solid #9471c2;background:#0e0b18;padding:22px 20px}.ai-practices h3{font-size:1.0625rem;color:#e0c7ff;margin-bottom:13px}.ai-practices p{font-size:1rem;line-height:1.65}.guardrails{border:1px solid #55416e;border-radius:5px;margin-top:30px;padding:28px;background:#080910}.guardrails h3{font-size:1.25rem;margin-bottom:24px}.guardrails dl{display:grid;gap:0}.guardrails dl>div{display:grid;grid-template-columns:275px 1fr;gap:30px;padding:17px 0;border-top:1px solid #303446}.guardrails dt{font-weight:700;color:#c6d9f3;font-size:1.0625rem}.guardrails dd{margin:0;font-size:1.0625rem;color:#d4deea}
+.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.record-grid article{border:1px solid #2e5b50;background:#07130f;padding:25px;border-radius:5px}.record-code{font:700 .875rem/1.5 var(--mono);color:var(--green);letter-spacing:.05em}.record-grid h3{margin:16px 0;font-size:1.18rem}.record-grid p{font-size:1.0625rem;color:#d5e6e0}.improvement-panel{display:grid;grid-template-columns:1fr 1.7fr;gap:40px;padding:30px;margin-top:35px;background:linear-gradient(130deg,#161022,#070b13);border:1px solid #5e447a;border-radius:6px}.improvement-panel h3{font-size:1.55rem}.improvement-panel p:not(.eyebrow){font-size:1.0625rem;color:#e0dfed}.improvement-panel .eyebrow{color:var(--purple)}
+.architecture-questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #345168;background:#07121e;border-radius:5px}.architecture-questions p{padding:22px;margin:0;border-right:1px solid #345168}.architecture-questions p:last-child{border-right:0}.architecture-questions strong{font-size:1.0625rem;color:#b4d4ff;display:block;margin-bottom:10px}.architecture-questions span{font-size:1rem;display:block;color:#d3e0ed}.two-column{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:30px}.two-column h3{margin-bottom:14px}.two-column p{font-size:1.0625rem;color:#d5e0ed}.manual-section{display:grid;grid-template-columns:300px 1fr;gap:65px;align-items:center}.manual-emblem{border:1px solid #2a536e;border-top:4px solid #459bba;background:linear-gradient(150deg,#0c2438,#030609);padding:45px 30px;text-align:center;box-shadow:0 0 30px #2052a31a}.manual-emblem svg{width:100%;max-width:210px;height:auto}.manual-emblem p{font:800 1.5rem/1.3 var(--head);margin-top:33px}.manual-emblem span{display:block;font:500 1rem/1.6 var(--mono);color:#a7d8e0;margin-top:17px}.manual-section h2{margin-bottom:23px}.manual-section .hero-actions{justify-content:flex-start}.contact-band{background:#07111b;border-bottom:1px solid #2b465b}.contact-band>.wrap{display:flex;gap:45px;align-items:center;justify-content:space-between;padding-block:46px}.contact-band h2{font-size:1.7rem;margin-bottom:15px;max-width:800px}.contact-band p:not(.eyebrow){font-size:1.0625rem;color:var(--muted)}.contact-band .button{flex-shrink:0}.site-footer{display:flex;gap:40px;justify-content:space-between;padding-block:35px 40px}.site-footer strong{font:800 1.2rem/1.4 var(--head)}.site-footer p{font-size:.875rem;color:#b9c7d7;max-width:550px;margin-top:8px}
+@media(max-width:1150px){.hero-mark{width:165px;flex-basis:165px}.hero-brand{gap:30px}.hero h1{font-size:4.5rem}.brand-line{font-size:1.25rem}.diagram-canvas{gap:62px 48px;padding:22px}.node{padding:18px}.method-grid{gap:30px}.gate-list{grid-template-columns:1fr}.ai-practices{grid-template-columns:1fr 1fr}.manual-section{gap:40px;grid-template-columns:260px 1fr}}
+@media(max-width:1000px){html{scroll-padding-top:95px}.header-credit{margin-right:auto;margin-left:0}.header-top{padding-block:15px}.js .menu-button{display:block;margin-left:auto;color:#d2eff5;font-size:.9375rem;font-weight:700;background:#081721;border:1px solid #5c9aa8;border-radius:4px;padding:8px 15px}.js .main-nav{display:none}.js .main-nav.is-open{display:block}.main-nav ul{justify-content:flex-start}.main-nav a{padding:9px 11px}.hero-mark{width:145px;flex-basis:145px}.hero h1{font-size:3.7rem}.brand-line{font-size:1.12rem}.context-heading{gap:12px}.attack-grid{gap:16px}.attack-grid article{padding:21px}.record-grid{gap:18px}.record-grid article{padding:21px}.architecture-questions{grid-template-columns:1fr 1fr}.architecture-questions p:nth-child(2){border-right:0}.architecture-questions p:nth-child(-n+2){border-bottom:1px solid #345168}.contact-band>.wrap{align-items:flex-start;flex-direction:column;gap:24px}}
+@media(max-width:900px){.diagram-canvas{grid-template-columns:1fr;grid-template-areas:'architect' 'directive' 'ai' 'files' 'controls' 'ial' 'arl' 'improvement' 'extension';gap:20px;padding:22px}.routing-lines{display:none}.node{padding:24px}.node>p:not(.node-tag){font-size:1.0625rem}.system-figure figcaption .desktop-only{display:none}.method-grid{grid-template-columns:1fr;gap:35px}.gate-list{grid-template-columns:1fr 1fr}.attack-grid{grid-template-columns:1fr}.attack-grid .attack-intent{min-height:0}.record-grid{grid-template-columns:1fr}.improvement-panel{grid-template-columns:1fr;gap:23px}.authority-note,.phase-connection{grid-template-columns:1fr;gap:12px}.manual-section{grid-template-columns:220px 1fr;gap:30px}.manual-emblem{padding:35px 22px}}
+@media(max-width:650px){body{font-size:17px}.wrap{width:calc(100% - 36px)}.header-credit{display:none}.hero{padding-block:36px 40px}.hero-brand{flex-direction:column;gap:21px;margin-bottom:32px;text-align:center}.hero-mark{flex-basis:auto;width:180px}.hero h1{font-size:clamp(2.6rem,10.6vw,3.6rem)}.brand-line{font-size:1.15rem;margin-top:15px}.hero-message{text-align:left}.hero-message>p:not(.eyebrow){font-size:1.0625rem}.hero h2{font-size:1.85rem;line-height:1.35}.hero-actions{gap:12px;align-items:stretch}.hero-actions .button{width:100%}.business-context{padding-block:30px}.context-grid{grid-template-columns:1fr;gap:23px}.context-grid p{margin:0}.context-heading h2{font-size:1.35rem}.page-index{gap:12px 20px}.page-index span{width:100%}.section{padding-block:44px}.section-heading{margin-bottom:25px}.section h2{font-size:1.7rem}.diagram-canvas{padding:14px}.node{padding:21px}.node h3{font-size:1.2rem}.authority-note,.phase-connection{padding:21px}.phase-list li{grid-template-columns:70px 1fr;gap:13px}.gate-list{grid-template-columns:1fr}.ai-practices{grid-template-columns:1fr}.guardrails{padding:23px 21px}.guardrails dl>div{grid-template-columns:1fr;gap:8px}.improvement-panel{padding:24px}.architecture-questions{grid-template-columns:1fr}.architecture-questions p{border-right:0;border-bottom:1px solid #345168}.architecture-questions p:last-child{border-bottom:0}.two-column{grid-template-columns:1fr;gap:26px}.manual-section{grid-template-columns:1fr;gap:28px}.manual-emblem{max-width:320px;width:100%;margin:auto}.manual-section .hero-actions{justify-content:stretch}.site-footer{flex-direction:column;gap:23px}.contact-band>.wrap{padding-block:35px}.contact-band h2{font-size:1.55rem}.contact-band .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{html{scroll-padding-top:0}body{background:#fff;color:#152431;font-size:11pt}.site-header,.page-index,.hero-actions,.contact-band,.read-more{display:none}.wrap{width:100%}.section{padding-block:25px;break-inside:auto}.hero{background:#fff;padding-block:20px}.hero-mark{width:120px;flex-basis:120px}.hero h1{font-size:40pt}.brand-line,.eyebrow,h2,h3,h4,strong,a{color:#143750!important}.section p,.node p,.record-grid p,.hero-message p,.context-grid p,.phase-list p,.gate-list p,.guardrails dd,.scope-line,.source-note,.two-column p,.improvement-panel p,.site-footer p{color:#172b3a!important}.diagram-canvas{display:block;background:#fff;border:1px solid #aaa;padding:12px}.routing-lines{display:none}.node{display:inline-block;vertical-align:top;width:31%;margin:1%;padding:12px;background:#fff;box-shadow:none;break-inside:avoid}.node p{font-size:10pt!important}.node h3{font-size:12pt}.node .node-tag,.node .node-output{font-size:9pt!important}.attack-grid article,.record-grid article,.guardrails,.ai-practices article,.gate-list article,.authority-note,.phase-connection,.improvement-panel,.architecture-questions,.manual-emblem{background:#fff;box-shadow:none;border-color:#9aafbc}.attack-intent{color:#8e1534!important}.system-figure figcaption{color:#304757}.manual-section{grid-template-columns:180px 1fr}.site-footer{border-top:1px solid #aaa}}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { 
-            background-color: var(--bg-page); 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-            color: var(--text-main); 
-            line-height: 1.6; 
-            padding-bottom: 4rem; 
-            overflow-x: hidden;
-        }
+.application-hero .brand-name{font:850 clamp(3rem,6.7vw,5.8rem)/1.08 var(--head);letter-spacing:-.05em}
+.application-hero h1{font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.25;margin-bottom:24px;letter-spacing:-.035em}
+.application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.application-grid article{background:linear-gradient(145deg,#071c28,#04090e);border:1px solid #33556a;border-top:3px solid #53bac6;border-radius:6px;padding:27px}
+.application-grid h3{margin:15px 0}.application-grid p{font-size:1.0625rem;color:#d7e5ed}.application-grid .record-code{color:var(--cyan)}
+.context-evidence{padding:24px 28px;margin-top:30px;background:#0d101b;border:1px solid #424969;border-radius:5px;font-size:1.0625rem;color:#d9e2ef}
+.access-figure{padding:27px;border:1px solid #375c76;border-radius:8px;background-color:#030913;background-image:linear-gradient(#1f3e5433 1px,transparent 1px),linear-gradient(90deg,#1f3e5433 1px,transparent 1px);background-size:30px 30px}
+.access-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:0;margin:0}
+.access-flow li{min-width:0;position:relative;display:flex;flex-direction:column;border:1px solid var(--flow-accent);border-top:3px solid var(--flow-accent);border-radius:5px;background:#07111e;padding:22px 19px}
+.access-flow li:not(:last-child)::after{content:'→';position:absolute;left:100%;width:32px;top:45%;text-align:center;font-size:24px;color:var(--flow-accent);font-weight:800}
+.flow-workload{--flow-accent:#68b4ec}.flow-proof{--flow-accent:#bd99ed}.flow-trust{--flow-accent:#61d4d6}.flow-resource{--flow-accent:#7bd2a3}
+.flow-number{font:700 .875rem/1.6 var(--mono);color:var(--flow-accent)}.access-flow h3{margin:14px 0}.access-flow p{font-size:1rem;color:#d7e6f0;line-height:1.65}.access-flow .flow-link{font-size:.875rem;color:var(--flow-accent);border-top:1px solid #314355;padding-top:15px;margin-top:auto;line-height:1.6}.access-flow p:not(.flow-link){padding-bottom:20px}.flow-link span{display:none}
+.access-figure figcaption{font-size:1rem;color:#c6d9e5;line-height:1.7;margin-top:24px}.application-method>div>p{font-size:1.0625rem;color:#d6e3eb}
+.review-index{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}.review-index a{font-size:.9375rem;text-decoration:none;border:1px solid #36566a;border-radius:4px;padding:9px 12px;background:#08141f}.review-index a:hover{background:#11293a}
+.review-area{border:1px solid #344b5c;border-radius:8px;margin-top:30px;overflow:hidden;background:#05090f;scroll-margin-top:190px}.review-heading{padding:28px 30px}.review-heading .eyebrow{margin-bottom:9px}.review-heading h3{font-size:1.5rem;margin-bottom:16px}.review-heading>p:last-child{font-size:1.0625rem;max-width:1090px;color:#d6e1eb}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid #344b5c}.review-cell{padding:25px 29px;min-width:0;border-right:1px solid #344b5c}.review-cell:last-child{border-right:0}.review-cell h4{font-size:1rem;font-weight:800;margin-bottom:15px}.review-cell p{font-size:1.0625rem;line-height:1.7}.adversarial{background:#1a0a11;color:#ffd0d9}.adversarial h4{color:#ffa1b3}.response{background:#071523;color:#deebfc}.response h4{color:#a1c6ff}.evidence{background:#071910;color:#d6efdf}.evidence h4{color:#99e6b6}
+.review-foot{padding:21px 30px;font-size:.9375rem;line-height:1.7;color:#c6d6e3}.review-foot strong{color:#f0f7fd}.review-foot a{white-space:normal}
+.handoff-list{display:grid;gap:17px}.handoff-list article{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:24px 27px;border:1px solid #2e5b50;border-left:3px solid #5fae91;background:#07130f;border-radius:4px}.handoff-number{font:700 1.25rem/1.5 var(--mono);color:var(--green)}.handoff-list h3{margin-bottom:10px}.handoff-list p{font-size:1.0625rem;color:#d6e8df;max-width:1050px}
+.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px}.source-grid article{border-left:2px solid #476b82;padding:3px 0 4px 24px}.source-grid h3{font-size:1.0625rem;line-height:1.55;margin-bottom:12px}.source-grid p{font-size:1rem;color:#cad9e5}.source-note{margin-top:30px}
+@media(max-width:1150px){.application-hero .brand-name{font-size:4.5rem}.access-flow{grid-template-columns:1fr 1fr;gap:25px}.access-flow li::after{display:none}.access-flow .flow-link span{display:inline}.review-cell{padding:23px}.review-heading{padding:26px}.review-foot{padding:21px 26px}}
+@media(max-width:1000px){.application-hero .brand-name{font-size:3.7rem}.review-area{scroll-margin-top:100px}}
+@media(max-width:900px){.application-grid{grid-template-columns:1fr;gap:18px}.review-grid{grid-template-columns:1fr}.review-cell{border-right:0;border-bottom:1px solid #344b5c;padding:25px 28px}.review-cell:last-child{border-bottom:0}.review-cell h4{margin-bottom:11px}.application-grid article{padding:24px}}
+@media(max-width:650px){.application-hero .brand-name{font-size:clamp(2.6rem,10.6vw,3.6rem)}.application-hero h1{font-size:1.95rem}.application-hero .hero-message{text-align:left}.context-evidence{padding:22px}.access-figure{padding:16px}.access-flow{grid-template-columns:1fr;gap:17px}.access-flow li{padding:23px}.access-flow .flow-link span{display:none}.access-figure figcaption{font-size:.9375rem}.review-heading{padding:23px 21px}.review-heading h3{font-size:1.3rem}.review-cell{padding:23px 21px}.review-foot{padding:20px 21px}.review-index a{font-size:.875rem}.handoff-list article{grid-template-columns:1fr;gap:10px;padding:23px}.handoff-number{font-size:1rem}.source-grid{grid-template-columns:1fr;gap:25px}.source-grid article{padding-left:20px}}
+@media print{.application-hero .brand-name{font-size:35pt}.application-hero h1{font-size:24pt}.application-grid{grid-template-columns:1fr 1fr 1fr}.application-grid article,.context-evidence,.access-figure,.access-flow li,.review-area,.review-cell,.handoff-list article{background:#fff;border-color:#99aeba;color:#172b3a}.application-grid p,.context-evidence p,.access-flow p,.review-area p,.handoff-list p,.source-grid p{color:#172b3a!important}.access-flow{grid-template-columns:1fr 1fr;gap:15px}.access-flow li::after{display:none}.flow-number{color:#183d56}.review-area{overflow:visible;break-inside:auto}.review-grid{grid-template-columns:1fr 1fr 1fr}.review-cell{padding:15px;border-right:1px solid #99aeba}.review-cell p{font-size:10pt}.adversarial h4{color:#98293f!important}.review-index{display:none}.handoff-list article,.source-grid article{break-inside:avoid}}
 
-        /* STRICT COLOR DISCIPLINE: ONLY FOR BULLET LEAD-IN LABELS BEFORE A COLON */
-        .bullet-lead {
-            color: var(--color-cyan);
-            font-weight: 800;
-        }
+</style>
+<style>
+.application-hero{background:radial-gradient(ellipse at 60% 0%,#0b304d80,transparent 65%)}
+.bp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bp-cards article{padding:26px;background:#08121e;border:1px solid #3b526b;border-top:3px solid #83b1dc;border-radius:6px}
+.bp-cards h3{margin-bottom:16px;font-size:1.3rem}.bp-cards p{font-size:1.0625rem;color:#d5e1f1}
+.bp-triad article:nth-child(2){border-top-color:#cda5ee}.bp-triad article:nth-child(3){border-top-color:#70dfe9}
+.bp-map{list-style:none;margin:32px 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bp-map li{position:relative;min-width:0}.bp-map a{height:100%;display:flex;flex-direction:column;gap:12px;background:linear-gradient(150deg,#0c2439,#08111b);border:1px solid #47708e;border-top:3px solid #76bbdf;border-radius:6px;padding:21px;color:#f6faff;text-decoration:none;transition:border-color .15s,background .15s}
+.bp-map a:hover,.bp-map a:focus-visible{background:#112c42;border-color:#b7ecf9}.bp-map a>span{font:700 1rem var(--mono);color:#8ed9ec}.bp-map a strong{font:700 1.0625rem/1.5 var(--head)}.bp-map a small{font-size:.9375rem;color:#b9e8d5;margin-top:auto;padding-top:5px}
+.bp-map li:not(:last-child)::after{content:'→';position:absolute;right:-16px;top:44%;font-size:1rem;color:#83b8d5;z-index:1}.bp-map li:nth-child(4)::after{content:none}
+.bp-map-caption{font-size:1rem;color:#b9cbdf;margin-bottom:38px}
+.bp-phase{border:1px solid #3e566e;border-radius:7px;background:#070f19;overflow:hidden;margin-bottom:30px}
+.bp-phase-heading{display:flex;align-items:center;gap:19px;padding:24px 26px;background:#0b1b2a;border-top:3px solid #71a5ce}.bp-phase-heading .eyebrow{margin:0 0 6px}.bp-phase-heading h3{margin:0;font-size:1.5rem}.bp-number{flex-shrink:0;font:700 1.5rem/1 var(--mono);color:#91d3ec;padding:14px 12px;border:1px solid #527996;background:#102b40;border-radius:5px}
+.bp-result{margin-left:auto;max-width:190px;text-align:right;color:#abebce;font:600 .9375rem/1.5 var(--mono)}
+.bp-input{margin:0;padding:19px 26px;border-bottom:1px solid #35495c;font-size:1rem;color:#cbdcee}.bp-input strong{color:#f1f5fa}
+.bp-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bp-role{padding:25px 26px}.bp-role+.bp-role{border-left:1px solid #35495c}.bp-role h4{font-size:1.0625rem;margin:0 0 14px;color:#a9cdff}.bp-role-directive h4{color:#ddc0f8}.bp-role-ai h4{color:#98e5ed}.bp-role p{margin:0;font-size:1.0625rem;line-height:1.75;color:#dae3ef}
+.bp-connection,.bp-completion{margin:0;padding:20px 26px;font-size:1rem;line-height:1.7;border-top:1px solid #35495c}.bp-connection{color:#c4d6e8;background:#0a1623}.bp-completion{background:#0b211c;color:#cde9de;border-top-color:#2c5b4d}.bp-completion strong{color:#a9edcd}
+.bp-repair{margin-top:40px;border:1px solid #66517f;border-top:3px solid #c4a3ee;background:#110f1b;border-radius:6px;padding:30px}.bp-repair>h3{margin-bottom:26px}.bp-repair .bp-cards section{border-left:2px solid #856ba7;padding-left:20px}.bp-repair h4{font-size:1.1rem;margin-bottom:13px}.bp-repair .bp-cards p{margin-bottom:0}
+.bp-small{font-size:1rem;line-height:1.75;color:#c8d6e7;margin-top:24px}.bp-small code{font-size:.9375rem;color:#dbd0ef;overflow-wrap:anywhere}
+.bp-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.bp-gates article{background:#071b25;border:1px solid #326175;border-left:4px solid #69bdca;border-radius:5px;padding:25px 26px}.bp-gates span{font:600 .9375rem var(--mono);color:#8cdeea}.bp-gates h3{font-size:1.2rem;margin:14px 0}.bp-gates p{font-size:1.0625rem;color:#d0e2ed;margin-bottom:0}
+.bp-gate-thread{margin-top:32px;padding:28px;border:1px solid #3b6175;border-radius:6px;background:#0a1722}.bp-gate-thread h3{font-size:1.25rem;margin-bottom:25px}.bp-gate-thread ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.bp-gate-thread li{border-top:2px solid #6e9fae;padding-top:17px}.bp-gate-thread span,.bp-gate-thread strong{display:block}.bp-gate-thread span{font:600 .875rem var(--mono);color:#8cdaea;margin-bottom:12px}.bp-gate-thread strong{font-size:1.125rem;margin-bottom:10px}.bp-gate-thread p{font-size:1rem;color:#cfdbe9;margin:0}
+.bp-adversarial{border:1px solid #794356;border-left:4px solid #e27e99;background:linear-gradient(145deg,#28121d,#110d14);padding:26px 30px;margin-top:30px;border-radius:5px}.bp-adversarial h3{font-size:1.25rem;color:#ffc3d0;margin-bottom:18px}.bp-adversarial p{font-size:1.0625rem;color:#f5cbd6}.bp-adversarial a{color:#ffd2df;text-decoration:underline}
+.bp-layer{border:1px solid #3d5269;border-radius:6px;background:#080f19;margin-bottom:26px;overflow:hidden}.bp-layer>header{display:flex;gap:20px;align-items:center;padding:23px 27px;border-bottom:1px solid #3d5269;background:#111a2a}.bp-layer>header span{white-space:nowrap;color:#cab3f5;font:600 .9375rem var(--mono)}.bp-layer>header h3{font-size:1.375rem;margin:0}.bp-layer-body{padding:27px}.bp-layer-body>p{max-width:1040px;font-size:1.0625rem;color:#d0dce9}.bp-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}.bp-four section{border-left:2px solid #596b8e;padding-left:20px}.bp-four h4{font-size:1.125rem;margin:0 0 11px}.bp-four p{margin:0;font-size:1.0625rem;color:#cbd9e9}
+.bp-guardrails{padding:0;list-style:none;margin:0;counter-reset:guardrail;display:grid;gap:19px}.bp-guardrails li{counter-increment:guardrail;padding:0 0 18px 51px;border-bottom:1px solid #2f4155;position:relative}.bp-guardrails li:last-child{border:0;padding-bottom:0}.bp-guardrails li::before{content:counter(guardrail);position:absolute;left:0;top:0;border:1px solid #78649c;background:#211b32;color:#ddc5ff;font:600 1rem/32px var(--mono);text-align:center;width:32px;border-radius:5px}.bp-guardrails h4{margin:0 0 10px;font-size:1.125rem}.bp-guardrails p{margin:0;color:#cbd9e9;font-size:1.0625rem}
+.bp-artifacts{margin:26px 0}.bp-artifacts>div{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #3e566a;padding:20px 0;gap:30px}.bp-artifacts dt{font-size:1.0625rem;font-weight:700;color:#b9ebd4}.bp-artifacts dd{margin:0;font-size:1.0625rem;color:#d1dfeb;line-height:1.75}
+.bp-statuses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.bp-statuses p{border:1px solid #426251;border-radius:5px;background:#0b1e17;padding:17px;margin:0}.bp-statuses strong,.bp-statuses span{display:block}.bp-statuses strong{font:600 .9375rem var(--mono);color:#b2e8c9;margin-bottom:12px}.bp-statuses span{font-size:1rem;color:#d0e0d7}.bp-statuses p:nth-child(2){border-color:#8a5160;background:#24121b}.bp-statuses p:nth-child(2) strong{color:#ffb5c4}.bp-statuses p:nth-child(n+3){border-color:#75613e;background:#211c13}.bp-statuses p:nth-child(n+3) strong{color:#efd093}
+.bp-modes article{border-top-color:#9a8fc9}.bp-modes p strong{color:#e0d9fa}
+.contact-band{margin-top:36px;padding:29px;border:1px solid #36526b;border-radius:6px}.contact-band h3{margin-bottom:14px}.contact-band .hero-actions{justify-content:flex-start;margin-top:24px}
+[id^="phase-"]:target,[id^="layer-"]:target{color:#9fe9f5}
+[id^="phase-"]{scroll-margin-top:32px}
+@media(max-width:1000px){.bp-cards,.bp-role-grid{grid-template-columns:1fr}.bp-role+.bp-role{border-left:0;border-top:1px solid #35495c}.bp-map{grid-template-columns:repeat(2,minmax(0,1fr))}.bp-map li:nth-child(even)::after{content:none}.bp-gate-thread ol{grid-template-columns:1fr;gap:24px}.bp-phase-heading h3{font-size:1.375rem}.bp-repair .bp-cards{gap:24px}}
+@media(max-width:650px){.bp-gates,.bp-four,.bp-statuses{grid-template-columns:1fr}.bp-map{gap:14px}.bp-map a{padding:17px}.bp-map a strong{font-size:1rem}.bp-map li::after{display:none}.bp-phase-heading{flex-wrap:wrap;padding:20px;gap:14px}.bp-phase-heading>div{flex:1;min-width:0}.bp-result{max-width:none;flex-basis:100%;text-align:left;margin:0;padding-top:12px;border-top:1px solid #39536a}.bp-number{padding:12px 9px;font-size:1.25rem}.bp-role,.bp-input,.bp-connection,.bp-completion{padding:21px}.bp-layer>header{align-items:flex-start;flex-direction:column;gap:12px;padding:22px}.bp-layer-body,.bp-repair,.bp-gates article,.bp-gate-thread,.bp-adversarial{padding:23px 21px}.bp-artifacts>div{grid-template-columns:1fr;gap:12px}.bp-cards article{padding:24px 21px}.bp-guardrails li{padding-left:45px}.bp-guardrails li::before{width:29px;line-height:29px}.bp-layer>header h3{font-size:1.25rem}}
+@media(max-width:380px){.header-top{gap:10px}.small-brand{font-size:1.0625rem;gap:8px}.small-mark{width:34px;flex:0 0 34px}.menu-button{margin-left:auto;font-size:.875rem;padding:8px 10px}.application-hero .brand-name{font-size:2.1rem}.bp-map{grid-template-columns:1fr}.bp-phase-heading h3{font-size:1.25rem}}
+@media print{.bp-cards,.bp-role-grid,.bp-map{grid-template-columns:1fr}.bp-phase,.bp-layer,.bp-repair,.bp-adversarial,.bp-gate-thread,.bp-gates article,.bp-cards article{background:#fff!important;color:#142436!important;box-shadow:none}.bp-phase-heading,.bp-layer>header,.bp-connection,.bp-completion{background:#edf3f7!important}.bp-phase p,.bp-phase h4,.bp-layer p,.bp-artifacts dt,.bp-artifacts dd,.bp-adversarial p,.bp-adversarial h3,.bp-gates p,.bp-cards p,.bp-map a{color:#142436!important}.bp-map a{background:#fff}.bp-phase,.bp-layer{break-inside:auto}.bp-phase-heading,.bp-layer>header{break-after:avoid}.bp-role-grid>section{border-left:0}.bp-role-grid>section+section{border-top:1px solid #9aa8b7}.bp-map li::after{display:none}.bp-statuses p{background:#fff}.bp-statuses strong,.bp-statuses span{color:#142436}}
 
-        .inline-link {
-            color: var(--color-cyan);
-            text-decoration: none;
-            border-bottom: 1px solid var(--color-cyan);
-            font-weight: 800;
-            transition: color 0.3s ease, border-color 0.3s ease;
-        }
-        .inline-link:hover {
-            color: #ffffff;
-            border-color: #ffffff;
-        }
-
-        /* ================= NAVIGATION ================= */
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-base); z-index: 100;
-            padding: 1.2rem 2rem; display: flex; justify-content: center;
-        }
-        .nav-links { 
-            display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; 
-            justify-content: center; align-items: center; 
-        }
-        .nav-links a { 
-            display: inline-block;
-            color: var(--color-cyan); 
-            border: 1px solid var(--color-cyan);
-            background: rgba(14, 165, 233, 0.1); 
-            padding: 0.5rem 1.2rem; 
-            border-radius: 6px;
-            text-decoration: none; 
-            font-size: 0.9rem; 
-            font-weight: 700; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            transition: all 0.3s ease; 
-        }
-        .nav-links a:hover, 
-        .nav-links a.active-link { 
-            background: var(--color-cyan); 
-            color: #ffffff; 
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); 
-        }
-
-        #kinetic-telemetry, #operational-blueprint, #system-classification {
-            scroll-margin-top: 100px;
-        }
-
-        /* ================= PAGE CONTAINER & BULLETED INTRO BOXES ================= */
-        .blueprint-page-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 150px 20px 20px; 
-        }
-
-        .section-intro-box {
-            max-width: 1120px;
-            margin: 0 auto 2.8rem;
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-left: 4px solid var(--color-cyan);
-            border-radius: 10px;
-            padding: 2rem 2.4rem;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .intro-lead-sentence {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.65;
-            margin-bottom: 1.15rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid var(--border-base);
-        }
-
-        .clean-bullet-list {
-            list-style: disc;
-            padding-left: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-            text-align: left;
-        }
-        .clean-bullet-list li {
-            font-size: 1.06rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.7;
-            padding-left: 0.25rem;
-        }
-        .clean-bullet-list li::marker {
-            color: var(--color-cyan);
-        }
-
-        /* JUMP CARDS */
-        .jump-nav {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 4rem;
-        }
-        .jump-card {
-            background: rgba(10, 15, 29, 0.95);
-            border: 1px solid var(--border-base);
-            border-top: 4px solid var(--color-cyan);
-            padding: 1.8rem;
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            display: flex;
-            flex-direction: column;
-        }
-        .jump-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.25);
-            border-top-color: #ffffff;
-            background: rgba(15, 23, 42, 0.95);
-        }
-        .jump-card h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-bottom: 0.85rem;
-            color: var(--color-cyan);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .jump-card p {
-            font-size: 1.02rem;
-            color: var(--text-main);
-            font-weight: 600;
-            line-height: 1.65;
-        }
-
-        /* ================= SYSTEM CLASSIFICATION BANNER ================= */
-        .classification-section {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid var(--border-base);
-            border-left: 4px solid var(--color-cyan);
-            border-radius: 8px;
-            padding: 3.5rem;
-            margin-bottom: 4rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        .class-header {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.92rem;
-            font-weight: 800; letter-spacing: 2px; color: var(--color-cyan);
-            text-transform: uppercase; margin-bottom: 0.6rem;
-        }
-        .class-title {
-            font-family: 'Montserrat', sans-serif; font-size: 2.1rem;
-            font-weight: 900; color: var(--text-main); margin-bottom: 1.8rem;
-            letter-spacing: 1px; text-transform: uppercase;
-        }
-        .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2.2rem; }
-        .class-card {
-            background: rgba(10, 15, 29, 0.95); border: 1px solid var(--border-base);
-            border-top: 3px solid var(--color-cyan);
-            padding: 2rem; border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-            text-align: left;
-        }
-        .class-card h3 {
-            color: var(--text-main); font-size: 1.2rem; margin-bottom: 1rem;
-            padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-base);
-            font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
-        }
-
-        /* ================= MASTER BLUEPRINT GRAPHIC ================= */
-        .blueprint-section {
-            padding: 4rem 2.5rem;
-            background: rgba(15, 23, 42, 0.4);
-            border: 1px solid var(--border-base);
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            margin-bottom: 4rem;
-        }
-        .blueprint-title {
-            font-family: 'Montserrat', sans-serif; font-size: 2.4rem; font-weight: 900;
-            color: var(--color-cyan); text-transform: uppercase; letter-spacing: 1.5px;
-            margin-bottom: 1.8rem;
-        }
-        .blueprint-funnel { display: flex; flex-direction: column; align-items: center; gap: 0; }
-
-        .bp-layer {
-            border: 1px solid var(--border-base); border-radius: 8px; padding: 2.8rem;
-            width: 100%; background: rgba(2, 6, 23, 0.85); box-shadow: 0 10px 20px rgba(0,0,0,0.35);
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .bp-layer.top { max-width: 1120px; border-top: 4px solid var(--color-cyan); box-shadow: 0 0 30px rgba(14, 165, 233, 0.1); }
-        .bp-layer.guard { max-width: 1120px; border-top: 4px solid var(--color-red); box-shadow: 0 0 30px rgba(244, 63, 94, 0.1); background: rgba(244, 63, 94, 0.03); }
-        .bp-layer.mid { max-width: 1120px; border-top: 4px solid var(--color-purple); box-shadow: 0 0 30px rgba(168, 85, 247, 0.1); }
-        .bp-layer.bot { max-width: 1120px; border-top: 4px solid var(--color-green); box-shadow: 0 0 30px rgba(16, 185, 129, 0.1); }
-        .bp-layer.outputs { max-width: 1120px; border-top: 4px solid var(--color-orange); box-shadow: 0 0 30px rgba(249, 115, 22, 0.1); }
-
-        .bp-tag { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 0.6rem; text-transform: uppercase; }
-        .bp-layer.top .bp-tag { color: var(--color-cyan); }
-        .bp-layer.guard .bp-tag { color: var(--color-red); }
-        .bp-layer.mid .bp-tag { color: var(--color-purple); }
-        .bp-layer.bot .bp-tag { color: var(--color-green); }
-        .bp-layer.outputs .bp-tag { color: var(--color-orange); }
-
-        .bp-heading { font-family: 'Montserrat', sans-serif; font-size: 1.85rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 1px; }
-
-        .bp-layer-intro-box {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid var(--border-base);
-            border-radius: 8px;
-            padding: 1.6rem 2rem;
-            margin-bottom: 2.2rem;
-            text-align: left;
-        }
-
-        .bp-grid-split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; width: 100%; }
-        .bp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; width: 100%; }
-        .bp-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; width: 100%; }
-        .bp-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.15rem; width: 100%; }
-
-        .bp-node {
-            background: rgba(10, 15, 29, 0.95); border: 1px solid var(--border-base); padding: 1.8rem; border-radius: 8px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start;
-        }
-        .bp-node-split {
-            background: rgba(10, 15, 29, 0.95); border: 1px solid var(--border-base);
-            border-top: 4px solid var(--color-cyan); padding: 2rem; border-radius: 8px;
-            text-align: left; display: flex; flex-direction: column; gap: 1.1rem;
-        }
-        .bp-node-split-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.22rem; color: var(--color-cyan); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-base); padding-bottom: 0.9rem; }
-        
-        .def-block { font-size: 1.04rem; line-height: 1.68; }
-        .def-label { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; display: block; }
-        .def-standard .def-label { color: var(--color-purple); }
-        .def-standard .def-text { color: var(--text-main); font-weight: 600; }
-        .def-translation .def-label { color: var(--color-cyan); margin-top: 0.8rem; }
-        .def-translation .def-text { color: var(--text-main); font-weight: 600; font-style: normal; }
-
-        .bp-node-red { border-top: 4px solid var(--color-red); background: rgba(10, 15, 29, 0.95); padding: 1.5rem; }
-        .bp-node-purple { border-top: 4px solid var(--color-purple); }
-        .bp-node-green { border-top: 4px solid var(--color-green); }
-        .bp-node-orange { border-top: 4px solid var(--color-orange); background: rgba(10, 15, 29, 0.95); }
-        .bp-node-pink { border-top: 4px solid var(--color-pink); background: rgba(10, 15, 29, 0.95); }
-
-        .bp-node-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.85rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-base); text-transform: uppercase; line-height: 1.35; }
-        .bp-node-red .bp-node-title { color: var(--color-red); font-size: 1.05rem; }
-        .bp-node-purple .bp-node-title { color: var(--color-purple); }
-        .bp-node-green .bp-node-title { color: var(--color-green); }
-        .bp-node-orange .bp-node-title { color: var(--color-orange); font-size: 1.1rem; }
-        .bp-node-pink .bp-node-title { color: var(--color-pink); }
-        .bp-node-desc { font-size: 1rem; color: var(--text-main); line-height: 1.68; font-weight: 600; }
-
-        .bp-feedback-loop {
-            margin-top: 2rem; padding: 2.8rem; max-width: 1120px; width: 100%;
-            border: 2px dashed var(--color-pink); border-radius: 8px; background: rgba(2, 6, 23, 0.92);
-            display: flex; flex-direction: column; align-items: center; text-align: left;
-            box-shadow: 0 0 40px rgba(236, 72, 153, 0.15);
-        }
-        .feedback-icon { color: var(--color-pink); font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 0.75rem; transform: rotate(-90deg); text-shadow: 0 0 15px var(--color-pink); align-self: center; }
-        .feedback-title { font-family: 'Montserrat', sans-serif; font-size: 1.85rem; font-weight: 900; color: var(--color-pink); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem; align-self: center; text-align: center; }
-        
-        .bp-arrow-container { display: flex; justify-content: center; width: 100%; margin: 1rem 0; }
-        .bp-arrow { color: var(--color-cyan); font-size: 3.5rem; font-weight: 900; line-height: 1; text-shadow: 0 0 20px var(--color-cyan); opacity: 0.9; }
-
-        /* ================= KINETIC TELEMETRY CSS (AUTO-SIZING GRID — ZERO ROW OVERLAP) ================= */
-        .canvas-wrapper { width: 100%; overflow: visible; padding: 1.5rem 0; }
-        
-        .dashboard {
-            position: relative;
-            width: 1180px;
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 2rem 25px 2.8rem;
-            text-align: left;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
-                linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px), 
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
-            background-size: 100% 100%, 40px 40px, 40px 40px;
-            border: 1px solid var(--border-base);
-            border-radius: 12px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-        }
-
-        .telemetry-actor-headers {
-            display: grid;
-            grid-template-columns: 340px 340px 340px;
-            justify-content: space-between;
-            margin-bottom: 2.2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .col-label {
-            width: 340px;
-            text-align: center;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1.05rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            background: rgba(2, 6, 23, 0.92);
-            border: 1px solid var(--border-base);
-            padding: 1rem;
-            border-radius: 8px;
-        }
-        .col-label svg { width: 32px; height: 32px; stroke-width: 1.5; fill: none; }
-        .lbl-architect { color: var(--color-cyan); border-top: 3px solid var(--color-cyan); }
-        .lbl-architect svg { stroke: var(--color-cyan); filter: drop-shadow(0 0 5px var(--color-cyan)); }
-        .lbl-framework { color: var(--color-red); border-top: 3px solid var(--color-red); }
-        .lbl-framework svg { stroke: var(--color-red); filter: drop-shadow(0 0 5px var(--color-red)); }
-        .lbl-ai { color: var(--color-purple); border-top: 3px solid var(--color-purple); }
-        .lbl-ai svg { stroke: var(--color-purple); filter: drop-shadow(0 0 5px var(--color-purple)); }
-
-        .center-spine {
-            position: absolute; top: 100px; bottom: 0; left: 50%; transform: translateX(-50%); width: 2px;
-            background: linear-gradient(to bottom, transparent, var(--color-red) 3%, var(--color-red) 97%, transparent);
-            box-shadow: 0 0 15px var(--color-red); z-index: 1;
-        }
-
-        .telemetry-rows-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 2.4rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .telemetry-row-block {
-            background: rgba(2, 6, 23, 0.78);
-            border: 1px solid var(--border-base);
-            border-radius: 10px;
-            padding: 1.4rem 1.4rem 1.6rem;
-            position: relative;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-        }
-
-        .row-phase-banner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-base);
-        }
-        .row-phase-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: var(--color-cyan);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .row-vars-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            font-weight: 800;
-            color: var(--color-gold);
-            background: rgba(250, 204, 21, 0.08);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            padding: 0.3rem 0.75rem;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .telemetry-row-grid {
-            display: grid;
-            grid-template-columns: 332px 332px 332px;
-            justify-content: space-between;
-            align-items: stretch;
-            position: relative;
-        }
-
-        /* Animated SVG Connectors Between the 3 Columns Inside Each Row */
-        .row-connector-svg {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 40px;
-            transform: translateY(-50%);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .kinetic-path {
-            fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-            stroke-dasharray: 8, 12; animation: flow 1.5s linear infinite;
-        }
-        .path-cyan { stroke: var(--color-cyan); filter: drop-shadow(0 0 5px var(--color-cyan)); }
-        .path-purple { stroke: var(--color-purple); filter: drop-shadow(0 0 5px var(--color-purple)); }
-        @keyframes flow { to { stroke-dashoffset: -20; } }
-
-        .node {
-            position: relative;
-            background-color: rgba(10, 15, 29, 0.96);
-            border: 1px solid var(--border-base);
-            border-radius: 8px;
-            padding: 1.4rem;
-            width: 100%;
-            z-index: 10;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 12px 22px rgba(0,0,0,0.45);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-
-        .node-cyan { border-left: 4px solid var(--color-cyan); }
-        .node-red { border-left: 4px solid var(--color-red); background-color: rgba(15, 18, 30, 0.96); }
-        .node-green { border-left: 4px solid var(--color-green); background-color: rgba(15, 18, 30, 0.96); }
-        .node-orange { border-left: 4px solid var(--color-orange); }
-        .node-pink { border-left: 4px solid var(--color-pink); }
-
-        /* AI Engine Effects */
-        @keyframes ai-scanlines {
-            from { background-position: 0 0; }
-            to { background-position: 56px 56px; }
-        }
-        @keyframes ai-pulse {
-            0% { box-shadow: 0 0 10px rgba(168, 85, 247, 0.1), inset 0 0 0 rgba(168, 85, 247, 0); }
-            50% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.4), inset 0 0 15px rgba(168, 85, 247, 0.1); }
-            100% { box-shadow: 0 0 10px rgba(168, 85, 247, 0.1), inset 0 0 0 rgba(168, 85, 247, 0); }
-        }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-        .node-purple { 
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            border-right: 4px solid var(--color-purple); 
-            background-color: rgba(10, 15, 29, 0.96);
-            background-image: repeating-linear-gradient(
-                -45deg, rgba(168, 85, 247, 0.12), rgba(168, 85, 247, 0.12) 4px, transparent 4px, transparent 12px
-            );
-            animation: ai-scanlines 1.5s linear infinite, ai-pulse 3s ease-in-out infinite;
-        }
-        .node-purple .telemetry-node-title, .node-purple .telemetry-node-desc, .node-purple .mandate-tag {
-            text-shadow: 0 2px 6px rgba(0,0,0,1), 0 0 3px rgba(0,0,0,1);
-        }
-        .cursor-blink::after {
-            content: ' \2588'; animation: blink 1s step-end infinite;
-            color: var(--color-purple); text-shadow: 0 0 5px var(--color-purple);
-        }
-
-        .telemetry-node-header { 
-            font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 800; 
-            letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.45rem; 
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .telemetry-node-title { 
-            font-family: 'Montserrat', sans-serif; font-size: 1.06rem; font-weight: 900; 
-            margin-bottom: 0.4rem; line-height: 1.3; color: #ffffff; text-transform: uppercase;
-        }
-        .mandate-tag {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800; 
-            color: var(--color-gold); text-transform: uppercase; margin-bottom: 0.8rem; letter-spacing: 0.5px;
-        }
-        .telemetry-node-desc { 
-            font-size: 0.95rem; color: var(--text-main); line-height: 1.62; font-weight: 600;
-        }
-        .telemetry-node-desc ul {
-            list-style: disc;
-            padding-left: 1.2rem;
-            margin-top: 0.35rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-        .telemetry-node-desc li::marker {
-            color: var(--color-cyan);
-        }
-
-        /* DEDICATED ALL-PHASE TROUBLESHOOTING BANNER (VARIABLES 24 & 25) */
-        .all-phase-overlay {
-            background: rgba(15, 10, 29, 0.96);
-            border: 2px dashed var(--color-pink);
-            border-top: 4px solid var(--color-pink);
-            border-radius: 10px;
-            padding: 1.8rem 1.8rem 2rem;
-            position: relative;
-            z-index: 10;
-            box-shadow: 0 0 35px rgba(236, 72, 153, 0.18);
-        }
-        .wide-3col-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 1.1rem;
-        }
-        .wide-subcard {
-            background: rgba(2, 6, 23, 0.9);
-            border: 1px solid var(--border-base);
-            border-top: 3px solid var(--color-pink);
-            border-radius: 8px;
-            padding: 1.35rem 1.4rem;
-        }
-        .wide-subcard-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.04rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.55rem;
-            border-bottom: 1px solid var(--border-base);
-            letter-spacing: 0.5px;
-        }
-
-        .architect-lock {
-            width: 16px; height: 16px; stroke: var(--color-cyan); stroke-width: 2; fill: none;
-            filter: drop-shadow(0 0 3px var(--color-cyan));
-        }
-
-        /* ================= PROPRIETARY IP FOOTER ================= */
-        .ip-footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding: 2.5rem 1.5rem;
-            border-top: 1px solid var(--border-base);
-            background: rgba(10, 15, 29, 0.6);
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-family: 'JetBrains Mono', monospace;
-            line-height: 1.8;
-        }
-        .ip-footer strong {
-            color: var(--color-cyan);
-            font-weight: 700;
-        }
-
-        /* Responsive Fixes */
-        @media (max-width: 1260px) {
-            .canvas-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
-            .dashboard { min-width: 1180px; }
-        }
-        @media (max-width: 1100px) {
-            .bp-grid-5 { grid-template-columns: repeat(3, 1fr); }
-            .bp-grid-split { grid-template-columns: 1fr; }
-            .class-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 900px) {
-            .jump-nav { grid-template-columns: 1fr; }
-            .bp-grid-3, .bp-grid-4 { grid-template-columns: repeat(2, 1fr); }
-            .bp-arrow { font-size: 3rem; }
-            .class-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 600px) {
-            .blueprint-title { font-size: 1.8rem; }
-            .bp-grid-3, .bp-grid-4, .bp-grid-5 { grid-template-columns: 1fr; }
-            .blueprint-section { padding: 2rem 1rem; }
-            .bp-layer { padding: 1.5rem; }
-            .bp-heading { font-size: 1.4rem; }
-            .classification-section { padding: 1.5rem; }
-            .class-title { font-size: 1.5rem; }
-            nav { padding: 1rem; }
-            .nav-links { gap: 0.6rem; }
-            .nav-links a { font-size: 0.75rem; padding: 0.4rem 0.8rem; letter-spacing: 0.5px; }
-            .blueprint-page-container { padding-top: 190px; }
-        }
-        /* FIX FOR PHONES HELD HORIZONTALLY OR VERTICALLY */
-        @media (max-width: 992px), (max-height: 550px) {
-            nav {
-                position: relative !important;
-                padding: 0.75rem 0.5rem !important;
-            }
-            .nav-links {
-                gap: 0.45rem !important;
-            }
-            .nav-links a {
-                font-size: 0.72rem !important;
-                padding: 0.35rem 0.65rem !important;
-            }
-            .hero, .blueprint-page-container {
-                padding-top: 30px !important;
-            }
-        }
-
-        /* Fluid reference board; decorative styling does not indicate live state. */
-        nav { position: relative; }
-        .blueprint-page-container { padding-top: 40px; }
-        .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 200; background: #f8fafc; color: #020617; padding: .7rem 1rem; border-radius: 6px; }
-        .skip-link:focus { top: .5rem; }
-        a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #38bdf8; outline-offset: 5px; }
-        [id] { scroll-margin-top: 1.5rem; }
-        main, .dashboard, .node, .bp-node, .class-card { min-width: 0; }
-        .blueprint-brand-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.5rem; text-align: center; }
-        .blueprint-crest { width: 66px; height: 66px; flex-shrink: 0; }
-        .page-title { font-family: 'Montserrat',sans-serif; font-size: 2.6rem; line-height: 1.2; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; }
-        .page-subtitle { text-align: center; font-size: 1.15rem; color: var(--text-muted); margin: 0 auto 2rem; max-width: 900px; line-height: 1.7; }
-        .page-title, .blueprint-title, .bp-heading, .row-phase-title, .telemetry-node-title, .class-title, .ip-footer, code { overflow-wrap: anywhere; }
-        .jump-nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
-        .jump-card .jump-title { display: block; font-family: 'Montserrat',sans-serif; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; margin-bottom: .85rem; color: var(--color-cyan); }
-        .clean-bullet-list li { font-weight: 500; }
-        .reference-note { max-width: 1120px; margin: 1.4rem auto; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 1rem 1.25rem; text-align: left; line-height: 1.7; color: var(--text-muted); }
-        .reference-note strong { color: #f8fafc; }
-        .canvas-wrapper { overflow: visible; padding: 1rem 0; }
-        .dashboard { width: 100%; max-width: 1180px; padding: 1.5rem; overflow: visible; }
-        .telemetry-actor-headers, .telemetry-row-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
-        .col-label { width: auto; letter-spacing: 1px; }
-        .node { width: auto; min-width: 0; padding: 1.15rem; backdrop-filter: none; }
-        .node-purple { animation: none; }
-        .telemetry-node-header { font-size: .8rem; line-height: 1.5; }
-        .telemetry-node-title { font-size: 1.04rem; margin-bottom: .8rem; }
-        .telemetry-node-desc { font-weight: 500; }
-        .telemetry-node-desc .clean-bullet-list { padding-left: 1.1rem; gap: .7rem; }
-        .telemetry-node-desc li { font-size: .96rem; line-height: 1.65; }
-        .phase-input { color: var(--text-muted); line-height: 1.7; margin-bottom: 1.1rem; }
-        .phase-gate { margin-top: 1.2rem; padding: 1rem 1.1rem; border: 1px solid #334155; border-left: 4px solid #10b981; border-radius: 6px; color: var(--text-muted); line-height: 1.65; }
-        .phase-gate strong { color: #6ee7b7; }
-        .row-phase-title { margin: 0; }
-        .wide-3col-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-        .bp-grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
-        .bp-grid-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        .bp-grid-5 { grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); }
-        .bp-node-desc { font-weight: 500; }
-        .bp-node-desc p { margin-bottom: .7rem; }
-        .blueprint-funnel { gap: 1.5rem; }
-        .bp-layer { padding: 2rem; }
-        .class-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-        .class-card p { color: var(--text-muted); line-height: 1.7; }
-        .status-legend { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.1rem 0; }
-        .status-pill { border: 1px solid #475569; border-radius: 5px; padding: .4rem .65rem; font: 700 .83rem 'JetBrains Mono',monospace; }
-        .status-pass { color: #6ee7b7; } .status-fail { color: #fda4af; } .status-pending { color: #fde68a; } .status-error { color: #d8b4fe; }
-        .blueprint-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #334155; border-radius: 9px; margin: 1rem 0; text-align: left; }
-        .blueprint-table { width: 100%; border-collapse: collapse; background: var(--bg-node); }
-        .blueprint-table caption { padding: 1rem; text-align: left; color: var(--text-muted); }
-        .blueprint-table th, .blueprint-table td { padding: 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid #334155; line-height: 1.65; overflow-wrap: anywhere; }
-        .blueprint-table thead th { color: #7dd3fc; font-size: .95rem; }
-        .blueprint-table tbody th { color: #f8fafc; font-size: .95rem; }
-        .blueprint-table td { color: var(--text-muted); }
-        .source-links { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; list-style: none; margin-top: 1rem; }
-        .source-links a { color: #7dd3fc; text-underline-offset: 3px; }
-        .footer-crest-wrapper { display: flex; justify-content: center; margin-bottom: 1rem; }
-        .footer-brand-crest { width: 38px; height: 38px; }
-        @media(max-width:1260px) { .dashboard { min-width: 0; } .canvas-wrapper { overflow: visible; } }
-        @media(max-width:1000px) {
-            .telemetry-row-grid, .wide-3col-grid, .jump-nav, .bp-grid-3, .bp-grid-4, .class-grid { grid-template-columns: 1fr; }
-            .telemetry-actor-headers { display: none; }
-        }
-        @media(max-width:600px) {
-            .blueprint-page-container { padding-left: 12px; padding-right: 12px; }
-            .page-title { font-size: 1.65rem; letter-spacing: 1px; }
-            .blueprint-crest { width: 48px; height: 48px; }
-            .blueprint-section, .classification-section { padding: 1.5rem .9rem; }
-            .blueprint-title, .class-title { font-size: 1.55rem; }
-            .section-intro-box, .bp-layer-intro-box { padding: 1.2rem 1rem; }
-            .dashboard { padding: .75rem; }
-            .telemetry-row-block { padding: 1rem .75rem; }
-            .node, .bp-node, .bp-layer, .class-card { padding: 1.1rem; }
-            .bp-heading { font-size: 1.35rem; }
-            .all-phase-overlay { padding: 1.2rem 1rem; }
-            .blueprint-table, .blueprint-table tbody, .blueprint-table tr, .blueprint-table td, .blueprint-table tbody th { display: block; width: 100%; }
-            .blueprint-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-            .blueprint-table tbody tr { border-bottom: 3px solid #334155; }
-            .blueprint-table td::before { content: attr(data-label); display: block; color: #7dd3fc; font-weight: 800; margin-bottom: .3rem; }
-        }
-        @media(prefers-reduced-motion:reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-        }
-    </style>
+</style>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Main navigation">
-        <ul class="nav-links">
-            <li>
-<a href="index.html">Home</a>
-</li>
-            <li>
-<a href="autonomous-systems.html">Autonomous Systems</a>
-</li>
-            <li>
-<a href="kill-chain.html">The Adversarial Kill Chain</a>
-</li>
-            <li>
-<a href="blueprint.html" class="active-link" aria-current="page">7-Phase Counter-Engineering Blueprint</a>
-</li>
-            <li>
-<a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a>
-</li>
-            <li>
-<a href="architectural.html">Exploit-Level Pipeline Architecture</a>
-</li>
-            <li>
-<a href="workflow-portfolio.html">Counter-Engineering Demonstrations</a>
-</li>
-            <li>
-<a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a>
-</li>
-            <li>
-<a href="glossary.html">26-Variable System Glossary</a>
-</li>
-            <li>
-<a href="contact.html">Contact</a>
-</li>
-        </ul>
-    </nav>
-<main class="blueprint-page-container" id="main-content">
-<header>
-<div class="blueprint-brand-header">
-<svg class="blueprint-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Adversarial Kill-Chain Counter-Engineering 4-Chevron Crest">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <!-- Gate 1: Gunmetal Bevel -->
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <!-- Gate 2: Cobalt Bevel -->
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <!-- Gate 3: Electric Cyan Bevel -->
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <!-- Gate 4: Crimson Bevel -->
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
-<h1 class="page-title">7-Phase Counter-Engineering Blueprint</h1>
-</div>
-<p class="page-subtitle">Human review, deployment evidence and controlled changes across the workload identity lifecycle.</p>
-<div class="section-intro-box">
-<p class="intro-lead-sentence">A practical workflow for discovery, reviewed configuration, access testing and operational handoff.</p>
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Purpose:</span> Make the connection between a machine identity’s trust, permissions, deployment code and evidence easier to review.</li>
-<li>
-<span class="bullet-lead">Operating pattern:</span> The engineer owns execution and acceptance in the advisory setup. The AI drafts artifacts and helps diagnose problems.</li>
-<li>
-<span class="bullet-lead">Scope:</span> This page describes the workflow and its acceptance criteria. Evaluate actual implementations through their published source and execution evidence.</li>
-</ul>
-</div>
-<div class="jump-nav">
-<a class="jump-card" href="#kinetic-telemetry">
-<strong class="jump-title">1. Seven-Phase Execution Map</strong>
-<p>Review the engineer’s actions, directive criteria and AI outputs for each phase.</p>
-</a>
-<a class="jump-card" href="#operational-blueprint">
-<strong class="jump-title">2. Six-Layer Operational Blueprint</strong>
-<p>Connect governance and configuration controls to the four identity gates and evidence records.</p>
-</a>
-<a class="jump-card" href="#system-classification">
-<strong class="jump-title">3. Operating Mode &amp; Authority</strong>
-<p>Distinguish advisory assistance from tool-enabled and pipeline-controlled execution.</p>
-</a>
-</div>
+<header class="site-header">
+  <div class="header-top wrap"><a class="small-brand" href="index.html" aria-label="Counterweave home"><span class="small-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false"><path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/><path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/><path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/><path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/></svg></span><span>Counterweave</span></a><span class="header-credit">by Intelligent Architecture</span><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Pages</button></div>
+  <nav id="main-nav" class="main-nav wrap" aria-label="Website pages"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="autonomous-systems.html">Autonomous Systems</a></li>
+    <li><a href="kill-chain.html">The Adversarial Kill Chain</a></li>
+    <li><a href="blueprint.html" aria-current="page">Seven-Phase Blueprint</a></li>
+    <li><a href="ai-systems-engineering.html">Tethered AI Systems Engineering</a></li>
+    <li><a href="architectural.html">Pipeline Architecture</a></li>
+    <li><a href="workflow-portfolio.html">Demonstrations</a></li>
+    <li><a href="add-capabilities.html">Day-2 Multi-Cloud Modules</a></li>
+    <li><a href="glossary.html">System Glossary</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
 </header>
-<section class="blueprint-section" id="kinetic-telemetry">
-<h2 class="blueprint-title">Seven-Phase Execution Map</h2>
-<div class="section-intro-box">
-<p class="intro-lead-sentence">A reference view of responsibilities, artifacts and review criteria.</p>
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Three perspectives:</span> Each phase shows the engineer’s work, the directive’s review criteria and the AI’s proposed output.</li>
-<li>
-<span class="bullet-lead">Evidence before acceptance:</span> A failed or missing check returns work to the relevant phase or remains an explicit open item.</li>
-<li>
-<span class="bullet-lead">Workflow position:</span> Phase numbers describe the process sequence. They do not measure security coverage or confidence.</li>
-</ul>
-</div>
-<div class="reference-note">
-<strong>Reference board.</strong> This page is an explanatory workflow map. It is not connected to a live deployment and does not monitor or enforce its state.</div>
-<div class="canvas-wrapper">
-<div class="dashboard" id="dashboard">
-<div class="telemetry-actor-headers" aria-hidden="true">
-<div class="col-label lbl-architect">The Architect<br>Decisions &amp; execution</div>
-<div class="col-label lbl-framework">The Directive<br>Review criteria</div>
-<div class="col-label lbl-ai">The AI Engine<br>Drafts &amp; diagnostics</div>
-</div>
-<div class="telemetry-rows-stack">
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-1-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-1-title">Phase 01: Scope &amp; Baseline Discovery</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Start with the intended workload, target resource and accountable engineer.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Choose the deployment scope:</span> Identify the cloud, workload platform, existing or new infrastructure, target resource and deployment tool. Confirm ownership and the approved execution environment.</li>
-<li>
-<span class="bullet-lead">Confirm current context:</span> Run reviewed read-only queries and check the active account, tenant, subscription or project. Keep credentials out of shared outputs.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Record prerequisites:</span> Identify existing assets, state storage, logging needs and the recovery owner. Track missing inputs rather than inventing values.</li>
-<li>
-<span class="bullet-lead">Review information handling:</span> Distinguish routing identifiers from secrets and follow the organization’s data-handling rules. A clean folder helps organization, not host isolation.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft discovery commands:</span> Produce cloud-specific lookups and explain which outputs establish the baseline.</li>
-<li>
-<span class="bullet-lead">Prepare the workspace record:</span> Name configuration and evidence artifacts and record assumptions, pending coordinates and the next review action.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> The engineer has confirmed the target context, intended scope and unresolved prerequisites.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-2-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-2-title">Phase 02: Federation Metadata &amp; Trust Design</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the confirmed boundary and the workload platform’s actual identity settings.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Inspect the workload identity:</span> Confirm issuer, audience and subject or attribute inputs, including repository, environment, branch or Kubernetes service account where relevant.</li>
-<li>
-<span class="bullet-lead">Review trusted sources:</span> Decide which workload contexts may authenticate and which cases must be rejected.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Use the provider’s supported model:</span> Match the configured claim format and conditions. Numeric identifiers, naming rules and trust expressions differ across platforms.</li>
-<li>
-<span class="bullet-lead">Protect the trusted workload:</span> Include repository, runner and dependency protections. A compromised authorized job can satisfy an exact trust condition.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft the trust configuration:</span> Use discovered values or explicit IaC dependencies for resources that do not yet exist. Identify assumptions and applicability limits.</li>
-<li>
-<span class="bullet-lead">Prepare authentication tests:</span> Describe the allowed path and meaningful rejected-source cases without printing token values.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> The trust design is reviewed, its inputs are traceable and the accepted and rejected workload cases are defined.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-3-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-3-title">Phase 03: Configuration, Plan Review &amp; Execution</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the reviewed principal, trust design, target operations and current infrastructure baseline.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Review the proposed change:</span> Inspect configuration, resolved dependencies and the deployment plan, including permission changes, replacements and deletions.</li>
-<li>
-<span class="bullet-lead">Authorize and execute:</span> Approve the intended artifact and scope, authenticate according to organizational policy and execute through the authorized channel.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Check effective access:</span> Separate provisioning authority from workload permissions. Consider inherited grants, resource policies and alternate credentials.</li>
-<li>
-<span class="bullet-lead">Protect state and recovery:</span> Review persistence, locking, backup and deletion safeguards. Handle propagation with bounded readiness checks and diagnose authentication errors from evidence.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft configuration and runbook:</span> Produce the selected cloud/tool payload, prerequisites and commands for review. Clearly identify anything that remains unverified.</li>
-<li>
-<span class="bullet-lead">Explain the plan and risks:</span> Summarize intended effects, scope changes and the recovery procedure before the human executes.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> The engineer has reviewed and authorized the change, and the applied configuration and execution result are recorded.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-4-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-4-title">Phase 04: Architecture Baseline &amp; Access Tests</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the actual deployed configuration and the predefined allowed and denied cases.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Record the deployed baseline:</span> Save the Identity Architecture Ledger with principal, trust, resource scope, credential settings and configuration revision.</li>
-<li>
-<span class="bullet-lead">Run the validation workload:</span> Exercise required operations and selected denials. Inspect normal, error and artifact output for sensitive data.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Classify the test result:</span> Distinguish the expected authorization rejection from syntax, network, credential and service errors. A nonzero exit alone is insufficient.</li>
-<li>
-<span class="bullet-lead">Use attributable observations:</span> Record request outcomes and relevant identity/resource details. Metrics support diagnosis; secret values are unnecessary evidence.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft safe validation code:</span> Produce non-sensitive assertions and platform-appropriate output handling. Treat masking as a secondary safeguard.</li>
-<li>
-<span class="bullet-lead">Record what was tested:</span> Connect each result to a run or request reference, and leave delayed or unavailable log checks pending.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> Behavioral results and unexpected errors are recorded; failed tests return to the appropriate design or configuration step.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-5-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-5-title">Phase 05: Evidence Review &amp; Audit Records</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the deployment baseline, test references and required authentication/resource logs.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Review the event evidence:</span> Execute the relevant queries, check the principal and operation fields and examine the result within the actual logging coverage.</li>
-<li>
-<span class="bullet-lead">Review outcomes and gaps:</span> Accept or reject results against the agreed criteria. Assign unresolved work and record any explicit risk decision.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Keep evidence states distinct:</span> Use PASS, FAIL, PENDING or ERROR for each defined check. A generated template or unexecuted query is not a completed verification.</li>
-<li>
-<span class="bullet-lead">Check provenance and limits:</span> Separate author summaries from raw events and independently validated records. Document uncertain correlation and ingestion gaps.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft the audit record:</span> Link observations to evidence, with timestamps, tested scope and limitations. Do not prepopulate success claims.</li>
-<li>
-<span class="bullet-lead">Prepare queries and defect history:</span> Use the actual schema, record prerequisites and consolidate tested fixes and unresolved issues in the DPL.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> Results and gaps are explicit. Pending checks retain their status; release acceptance follows the organization’s defined criteria.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-6-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-6-title">Phase 06: Repository Review &amp; Operational Handoff</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the reviewed source, dependency locks, evidence records and authorized destination.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Inspect the publication set:</span> Review staged and tracked files for credentials, state, plans and restricted information. Confirm repository and branch.</li>
-<li>
-<span class="bullet-lead">Synchronize deliberately:</span> Resolve remote differences through the normal review process and record the published and deployed revisions.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Protect sensitive artifacts:</span> Apply suitable ignore rules and checks while preserving reproducibility records. Already tracked files and earlier exposure need separate handling.</li>
-<li>
-<span class="bullet-lead">Retain the handoff:</span> Include ownership, recovery, pending work and evidence locations. The number of files depends on the implementation.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft a shell-appropriate runbook:</span> Explain synchronization and explicit file selection using the actual repository state.</li>
-<li>
-<span class="bullet-lead">Prepare the handoff summary:</span> List the implementation, test results, limitations and next review tasks for the receiving engineer.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> The intended files and destination are reviewed, synchronization is confirmed and the operating owner has a traceable handoff.</div>
-</section>
-<section class="telemetry-row-block phase-row" aria-labelledby="phase-7-title">
-<div class="row-phase-banner">
-<h3 class="row-phase-title" id="phase-7-title">Phase 07: Lessons, Baseline Review &amp; Next Version</h3>
-<span class="row-vars-pill">Reference workflow</span>
-</div>
-<p class="phase-input">
-<strong>Inputs:</strong> Use the recorded defects, results, exceptions and configuration changes from the session.</p>
-<div class="telemetry-row-grid">
-<article class="node node-cyan">
-<h4 class="telemetry-node-header">The Architect</h4>
-<p class="telemetry-node-title">Review &amp; execute</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Review the session record:</span> Check counts against the underlying entries and assess the value of each proposed workflow change.</li>
-<li>
-<span class="bullet-lead">Approve the next baseline:</span> Review the directive/configuration diff and its tests before adopting a new version. Retain unresolved work and recovery information.</li>
-</ul>
-</div>
-</article>
-<article class="node node-red">
-<h4 class="telemetry-node-header">The System Directive</h4>
-<p class="telemetry-node-title">Review criteria</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Test changes before adoption:</span> A successful local fix may not generalize. Check applicability and contradictions; update or retire obsolete instructions when needed.</li>
-<li>
-<span class="bullet-lead">Keep claims within evidence:</span> Iteration counts are process measures. They are not a security-success rate or a guarantee against future regressions.</li>
-</ul>
-</div>
-</article>
-<article class="node node-purple">
-<h4 class="telemetry-node-header">The AI Engine</h4>
-<p class="telemetry-node-title">Proposed output</p>
-<div class="telemetry-node-desc">
-<ul class="clean-bullet-list">
-<li>
-<span class="bullet-lead">Draft the lessons and update:</span> Connect each proposed change to the observed defect, tested resolution and remaining limits.</li>
-<li>
-<span class="bullet-lead">Produce a complete reviewable version:</span> Provide the agreed artifacts and revision history without presenting untested rules as established controls.</li>
-</ul>
-</div>
-</article>
-</div>
-<div class="phase-gate">
-<strong>Ready to advance:</strong> The next version is reviewed and saved, while unresolved risks and follow-up checks remain visible.</div>
-</section>
-</div>
-</div>
-</div>
-<section class="all-phase-overlay" aria-labelledby="diagnostics-title">
-<h3 class="telemetry-node-title" id="diagnostics-title">Troubleshooting Across All Phases</h3>
-<div class="wide-3col-grid">
-<article class="wide-subcard">
-<h4 class="wide-subcard-title">1. Preserve the Baseline</h4>
-<p class="telemetry-node-desc">Record the error, relevant non-sensitive output, artifact revision and current state. Separate observed facts from the proposed cause before changing anything.</p>
-</article>
-<article class="wide-subcard">
-<h4 class="wide-subcard-title">2. Test a Bounded Change</h4>
-<p class="telemetry-node-desc">Review one hypothesis and its proposed change. Record the test and result, retain the defect history and recheck any affected trust or permission boundary.</p>
-</article>
-<article class="wide-subcard">
-<h4 class="wide-subcard-title">3. Reassess or Recover</h4>
-<p class="telemetry-node-desc">Use a chosen retry budget and stop earlier when evidence or risk warrants it. The original fourth-attempt halt is a review policy, not a proven optimal threshold. The engineer chooses the next path.</p>
-</article>
-</div>
-<div class="reference-note">
-<strong>After a patch.</strong> Save the resulting configuration and diff, record the tested scope and resume from a known checkpoint. Any temporary exception needs an owner, scope and restoration criteria; a weakened control is not evidence that its intended protection works.</div>
-</section>
-</section>
-<section class="blueprint-section" id="operational-blueprint">
-<h2 class="blueprint-title">Six-Layer Operational Blueprint</h2>
-<div class="section-intro-box">
-<p class="intro-lead-sentence">A documentation view connecting governance, cloud controls and operational evidence.</p>
-<p class="bp-node-desc">The layers organize the design. The implementation must establish which controls exist and where they are enforced; drawing a layer does not deploy it.</p>
-</div>
-<div class="blueprint-funnel">
-<section class="bp-layer top" aria-labelledby="layer-1-title">
-<span class="bp-tag">[LAYER 1]</span>
-<h3 class="bp-heading" id="layer-1-title">Evidence &amp; Governance</h3>
-<div class="bp-grid-4">
-<article class="bp-node ">
-<h4 class="bp-node-title">Discover and Check</h4>
-<div class="bp-node-desc">Use authoritative APIs and observations to challenge assumptions. ReAct research informs the observation/action pattern; its benchmark results do not establish universal reliability.</div>
-</article>
-<article class="bp-node ">
-<h4 class="bp-node-title">Assign Responsibility</h4>
-<div class="bp-node-desc">Name the owner of scope, approval, execution and acceptance. Human oversight should match the consequences and actual deployment mode.</div>
-</article>
-<article class="bp-node ">
-<h4 class="bp-node-title">Limit Authority</h4>
-<div class="bp-node-desc">Constrain credentials, tools and resource access. External permission and approval controls are required when the assistant can perform state-changing actions.</div>
-</article>
-<article class="bp-node ">
-<h4 class="bp-node-title">Review Repeated Failure</h4>
-<div class="bp-node-desc">Choose a troubleshooting budget and a recovery path. Use observed error changes to explain options rather than inventing success probabilities.</div>
-</article>
-</div>
-<ul class="source-links">
-<li>
-<a class="inline-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">ReAct research</a>
-</li>
-<li>
-<a class="inline-link" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP excessive agency</a>
-</li>
-<li>
-<a class="inline-link" href="https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/" target="_blank" rel="noopener noreferrer">NIST human–AI roles</a>
-</li>
-<li>
-<a class="inline-link" href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle" target="_blank" rel="noopener noreferrer">Terraform lifecycle limits</a>
-</li>
-</ul>
-</section>
-<section class="bp-layer guard" aria-labelledby="layer-2-title">
-<span class="bp-tag">[LAYER 2]</span>
-<h3 class="bp-heading" id="layer-2-title">Five Configuration Guardrails</h3>
-<div class="bp-grid-5">
-<article class="bp-node bp-node-red">
-<h4 class="bp-node-title">Credential Handling</h4>
-<div class="bp-node-desc">Avoid sharing credentials with the model. Review inputs, logs and artifacts against the organization’s data-handling rules.</div>
-</article>
-<article class="bp-node bp-node-red">
-<h4 class="bp-node-title">Asset &amp; State Protection</h4>
-<div class="bp-node-desc">Inspect planned changes, references/imports, deletion safeguards and state persistence. Each mechanism has a defined scope.</div>
-</article>
-<article class="bp-node bp-node-red">
-<h4 class="bp-node-title">Least-Privilege Access</h4>
-<div class="bp-node-desc">Grant required operations on necessary resources, then inspect effective permissions and test relevant denials.</div>
-</article>
-<article class="bp-node bp-node-red">
-<h4 class="bp-node-title">Dependency &amp; Schema Review</h4>
-<div class="bp-node-desc">Use reviewed dependencies, locks and supported schemas. Verify actual resolved artifacts instead of relying on version labels alone.</div>
-</article>
-<article class="bp-node bp-node-red">
-<h4 class="bp-node-title">Safe Validation Output</h4>
-<div class="bp-node-desc">Avoid printing tokens and secret values. Apply platform-supported redaction and inspect error paths and retained artifacts.</div>
-</article>
-</div>
-</section>
-<section class="bp-layer mid" aria-labelledby="layer-3-title">
-<span class="bp-tag">[LAYER 3]</span>
-<h3 class="bp-heading" id="layer-3-title">The Execution Triad</h3>
-<div class="bp-grid-3">
-<article class="bp-node bp-node-purple">
-<h4 class="bp-node-title">The Architect</h4>
-<div class="bp-node-desc">Defines scope, reviews artifacts, executes approved actions and accepts the outcome. Owns risk decisions and the recovery path.</div>
-</article>
-<article class="bp-node bp-node-purple">
-<h4 class="bp-node-title">The System Directive</h4>
-<div class="bp-node-desc">Defines the conversation sequence, expected evidence and review criteria. In chat it is an instruction set, not an independent supervisor.</div>
-</article>
-<article class="bp-node bp-node-purple">
-<h4 class="bp-node-title">The AI Engine</h4>
-<div class="bp-node-desc">Drafts discovery commands, configuration, tests and diagnostic explanations. Its actual tools and credentials determine its execution authority.</div>
-</article>
-</div>
-</section>
-<section class="bp-layer bot" aria-labelledby="layer-4-title">
-<span class="bp-tag">[LAYER 4]</span>
-<h3 class="bp-heading" id="layer-4-title">Four Architectural Gates</h3>
-<div class="bp-grid-4">
-<article class="bp-node bp-node-green">
-<h4 class="bp-node-title">1. Boundary</h4>
-<div class="bp-node-desc">Confirm the target account, tenant, subscription or project, approved relationships and the resource’s actual deployment context.</div>
-</article>
-<article class="bp-node bp-node-green">
-<h4 class="bp-node-title">2. Identity</h4>
-<div class="bp-node-desc">Identify the workload principal, ownership and alternate credential paths. Prefer suitable managed identity or federation over new persistent workload secrets.</div>
-</article>
-<article class="bp-node bp-node-green">
-<h4 class="bp-node-title">3. Federation</h4>
-<div class="bp-node-desc">Review issuer, audience, subject or attribute conditions and source-workload protections. Match the current provider configuration.</div>
-</article>
-<article class="bp-node bp-node-green">
-<h4 class="bp-node-title">4. Authorization</h4>
-<div class="bp-node-desc">Review required operations, resource scope and all effective grants. Protect provisioning authority separately from workload access.</div>
-</article>
-</div>
-<div class="reference-note">
-<strong>Dependency order.</strong> The selected cloud and tool determine the actual resource graph. Existing and new assets have different prerequisites; these four review gates are not a universal four-command deployment sequence.</div>
-</section>
-<section class="bp-layer outputs" aria-labelledby="layer-5-title">
-<span class="bp-tag">[LAYER 5]</span>
-<h3 class="bp-heading" id="layer-5-title">Artifacts, Results &amp; Handoff</h3>
-<div class="blueprint-table-wrap" role="region" aria-label="Engineering artifact groups" tabindex="0">
-<table class="blueprint-table" role="table">
-<caption>Five artifact groups; actual file counts and formats depend on the implementation.</caption>
-<thead>
-<tr role="row">
-<th scope="col">Artifact Group</th>
-<th scope="col">Purpose</th>
-<th scope="col">Evidence Rule</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<th scope="row">Configuration &amp; runbook</th>
-<td role="cell" data-label="Purpose">Reviewed code, dependencies, plan and execution instructions.</td>
-<td role="cell" data-label="Evidence rule">Record the deployed revision and actual execution result.</td>
-</tr>
-<tr role="row">
-<th scope="row">Identity Architecture Ledger</th>
-<td role="cell" data-label="Purpose">Principal, trust conditions, scope and credential settings.</td>
-<td role="cell" data-label="Evidence rule">Tie the baseline to discovered or deployed objects.</td>
-</tr>
-<tr role="row">
-<th scope="row">Audit Results Ledger</th>
-<td role="cell" data-label="Purpose">Defined checks, outcomes, references and limitations.</td>
-<td role="cell" data-label="Evidence rule">Use an outcome supported by the evidence for that check.</td>
-</tr>
-<tr role="row">
-<th scope="row">Telemetry queries &amp; results</th>
-<td role="cell" data-label="Purpose">Provider-specific collection and investigation handoff.</td>
-<td role="cell" data-label="Evidence rule">Distinguish query code from executed results and active monitoring.</td>
-</tr>
-<tr role="row">
-<th scope="row">Defect &amp; Patch Ledger</th>
-<td role="cell" data-label="Purpose">Symptoms, tested changes, exceptions and open work.</td>
-<td role="cell" data-label="Evidence rule">Separate hypotheses from confirmed causes and tested resolutions.</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="status-legend" aria-label="Evidence status vocabulary">
-<span class="status-pill status-pass">PASS: defined check satisfied</span>
-<span class="status-pill status-fail">FAIL: expected property not met</span>
-<span class="status-pill status-pending">PENDING: evidence incomplete</span>
-<span class="status-pill status-error">ERROR: test could not determine result</span>
-</div>
-<div class="reference-note">
-<strong>Scope of a result.</strong> A passing check applies to its tested conditions. A Markdown ledger organizes records; signed integrity, independent attestation and regulatory acceptance require their own evidence and processes.</div>
-</section>
-<section class="bp-layer mid" aria-labelledby="layer-6-title">
-<span class="bp-tag">[LAYER 6]</span>
-<h3 class="bp-heading" id="layer-6-title">Diagnostics &amp; Reviewed Improvement</h3>
-<div class="bp-grid-4">
-<article class="bp-node bp-node-pink">
-<h4 class="bp-node-title">Retain the Checkpoint</h4>
-<div class="bp-node-desc">Persist the current configuration, evidence references and open issues so the next session can recover context.</div>
-</article>
-<article class="bp-node bp-node-pink">
-<h4 class="bp-node-title">Count Recorded Events</h4>
-<div class="bp-node-desc">Derive attempts and deviations from the defect record. Describe these as process measures, with clear definitions.</div>
-</article>
-<article class="bp-node bp-node-pink">
-<h4 class="bp-node-title">Review the Lesson</h4>
-<div class="bp-node-desc">Check whether a fix generalizes and whether it conflicts with existing instructions or cloud-specific behavior.</div>
-</article>
-<article class="bp-node bp-node-pink">
-<h4 class="bp-node-title">Adopt a Tested Version</h4>
-<div class="bp-node-desc">Review the complete proposed change, run relevant checks and retain its revision and recovery procedure.</div>
-</article>
-</div>
-</section>
-</div>
-</section>
-<section class="classification-section" id="system-classification">
-<p class="class-header">[OPERATING MODE &amp; ENFORCEMENT]</p>
-<h2 class="class-title">Human-Governed Assistance with Explicit Execution Authority</h2>
-<div class="bp-layer-intro-box">
-<p class="intro-lead-sentence">Describe the installation by its actual capabilities and controls.</p>
-<p class="bp-node-desc">The advisory pattern described here keeps cloud execution with the engineer. Adding tools or pipeline execution changes that boundary. An autonomy-level label is useful only when its taxonomy, scope and assessment are defined.</p>
-</div>
-<div class="class-grid">
-<article class="class-card">
-<h3>Advisory Chat</h3>
-<p>The assistant proposes code and commands. The engineer holds cloud credentials and performs the actions. Prompt checkpoints support the review procedure.</p>
-</article>
-<article class="class-card">
-<h3>Tool-Enabled Assistant</h3>
-<p>Tools may read or change external systems. The integration must restrict capabilities and credentials and enforce any required approval at the execution boundary.</p>
-</article>
-<article class="class-card">
-<h3>Pipeline-Controlled Execution</h3>
-<p>A runner executes a reviewed artifact through configured pipeline permissions and approvals. Its controls and records must bind execution to the intended revision and scope.</p>
-</article>
-</div>
-<div class="reference-note">
-<strong>Implementation distinction.</strong> The latter two cards describe integration patterns that need their own controls and validation. The prompt and this page do not create those controls. A model’s statement that it has no tools or has received approval is not an independently enforced boundary.</div>
-<div class="source-links">
-<a href="workflow-portfolio.html" class="inline-link">Engineering demonstrations</a>
-<a href="autonomous-proofs.html" class="inline-link">Reviewed AWS example</a>
-<a href="glossary.html" class="inline-link">System glossary</a>
-</div>
-</section>
-</main>
-<footer class="ip-footer">
-        <div class="footer-crest-wrapper">
-            <svg class="footer-brand-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
-                <rect width="114" height="114" x="3" y="3" fill="#020617" rx="22" stroke="#1e293b" stroke-width="3"/>
-                <polygon points="24,18 60,36 60,48 24,30" fill="#475569"/>
-                <polygon points="96,18 60,36 60,48 96,30" fill="#1e293b"/>
-                <polygon points="24,39 60,57 60,69 24,51" fill="#0284c7"/>
-                <polygon points="96,39 60,57 60,69 96,51" fill="#075985"/>
-                <polygon points="24,60 60,78 60,90 24,72" fill="#38bdf8"/>
-                <polygon points="96,60 60,78 60,90 96,72" fill="#0369a1"/>
-                <polygon points="24,81 60,99 60,111 24,93" fill="#f43f5e"/>
-                <polygon points="96,81 60,99 60,111 96,93" fill="#9f1239"/>
-            </svg>
-        </div>
-        <strong>&copy; 2026 Steven Tuschman | Adversarial Kill-Chain Counter-Engineering&trade; (adversarialkillchaincounterengineering.com). All Rights Reserved.</strong>
-<br>
-        The Adversarial Kill-Chain Counter-Engineering State Machine, Sequential Kill-Chain Counter-Engineering Protocol, Execution Triad governance model, Four Architectural Gates of Machine Identity, Five Enterprise Guardrails, Build Coordinate Matrix, and 26-Variable System Glossary are proprietary intellectual property. Unauthorized reproduction, distribution, or commercial adaptation is strictly prohibited.
-    </footer>
+<main id="main-content">
+  <section class="hero application-hero" aria-labelledby="page-title"><div class="wrap">
+    <div class="hero-brand"><div class="hero-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false"><path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/><path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/><path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/><path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/></svg></div><div><p class="brand-name">Counterweave</p><p class="brand-line">AI systems engineering for machine identity security</p></div></div>
+    <div class="hero-message">
+      <p class="eyebrow">The engineering blueprint</p>
+      <h1 id="page-title">Seven phases. Connected decisions. Evidence you can follow.</h1>
+      <p>Machine identity security depends on a chain of engineering decisions. The required access must be understood before it can be configured. The installed rules must be tested before their protection can be accepted.</p>
+      <p><strong>Counterweave makes those dependencies explicit.</strong> Its seven phases connect the business requirement to discovery, reviewed configuration, observed requests and a usable handover. AI prepares and analyzes the technical work. The responsible engineer directs the work and accepts the result.</p>
+    </div>
+    <div class="hero-actions"><a class="button" href="#kinetic-telemetry">Explore the seven phases</a><a class="button secondary" href="#operational-blueprint">See how the controls connect</a></div>
+  </div></section>
 
+  <nav class="page-index wrap" aria-label="On this page"><span>On this page</span><a href="#responsibilities">Three responsibilities</a><a href="#kinetic-telemetry">Seven phases</a><a href="#gates-across-phases">Phases and gates</a><a href="#operational-blueprint">Six operational layers</a><a href="#system-classification">Execution authority</a></nav>
+
+  <section class="section" id="responsibilities" aria-labelledby="roles-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Who does what</p><h2 id="roles-title">Three responsibilities carry through every phase.</h2><p>The <strong>Architect</strong> is the accountable human engineer. The <strong>System Directive</strong> is the versioned written procedure. The <strong>AI Engine</strong> is the model and interface used by the assigned assistant. These terms identify different responsibilities within the same engineering system.</p></div>
+    <div class="bp-cards bp-triad">
+      <article><p class="eyebrow">Human responsibility</p><h3>The Architect</h3><p>Establishes scope, reviews the exact proposed change and accepts the evidence. Performs execution or explicitly assigns it to an authorized operator or tool.</p></article>
+      <article><p class="eyebrow">Procedural responsibility</p><h3>The System Directive</h3><p>Defines the work sequence, required inputs and acceptance criteria. It tells the engineer and assistants what must be established before dependent work proceeds.</p></article>
+      <article><p class="eyebrow">Preparation and analysis</p><h3>The AI Engine</h3><p>Supports discovery, writes proposed configuration and tests, interprets returned evidence and proposes repairs. Its actual tool access determines what it can execute.</p></article>
+    </div>
+    <p class="connection-line"><strong>The connection:</strong> the directive organizes the work; the engineer supplies authority; tools and cloud services enforce their configured restrictions. The AI assistant helping build the configuration is separate from the workload whose machine identity is being configured.</p>
+  </div></section>
+
+  <section class="section" id="kinetic-telemetry" aria-labelledby="phases-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Seven-phase execution map</p><h2 id="phases-title">Each phase supplies what the next decision needs.</h2><p>A <strong>phase</strong> is a stage of engineering work with a purpose and completion criteria. This sequence reduces repeated discovery and unsupported assumptions. Later work uses the confirmed facts and evidence already recorded.</p><p>The sequence is repeatable, but its individual commands can change with the cloud, workload and deployment tool. Independent checks can be combined where their prerequisites and authority permit it. A failed check returns work to the phase that can resolve the cause.</p></div>
+    <ol class="bp-map"><li><a href="#phase-1-title"><span>01</span><strong>Project setup</strong><small>Agreed purpose</small></a></li><li><a href="#phase-2-title"><span>02</span><strong>Discovery</strong><small>Confirmed inputs</small></a></li><li><a href="#phase-3-title"><span>03</span><strong>Prepare and deploy</strong><small>Installed rules</small></a></li><li><a href="#phase-4-title"><span>04</span><strong>Test and inspect evidence</strong><small>Observed requests</small></a></li><li><a href="#phase-5-title"><span>05</span><strong>Assess and finalize</strong><small>Supported conclusions</small></a></li><li><a href="#phase-6-title"><span>06</span><strong>Preserve and hand over</strong><small>Usable handover</small></a></li><li><a href="#phase-7-title"><span>07</span><strong>Review and close</strong><small>Lessons and owners</small></a></li></ol>
+    <p class="bp-map-caption">Select a phase to inspect the engineer's responsibility, the directive's criteria and the AI's contribution.</p>
+    <div class="bp-phases"><article class="bp-phase" aria-labelledby="phase-1-title">
+          <header class="bp-phase-heading"><span class="bp-number">01</span><div><p class="eyebrow">Phase 1</p><h3 id="phase-1-title">Project setup</h3></div><span class="bp-result">Agreed purpose</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> A business task, a workload owner and a proposed environment.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Define what the workload must accomplish, which resources it needs and who can authorize the work. Select the cloud environment, System Directive version and execution responsibilities.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require a stated access requirement, an identified target and named owners. Record missing prerequisites. Hold configuration decisions that depend on information nobody has confirmed.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Prepare the project record, prerequisite questions and proposed discovery actions. Keep confirmed facts separate from assumptions and unfinished items.</p></section></div>
+          <p class="bp-connection">The workload is the running software that needs access. Its repository stores code and settings; the repository itself does not make the cloud request.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The assignment names the workload, intended access, environment and responsible people. Outstanding questions have an owner and a next action.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-2-title">
+          <header class="bp-phase-heading"><span class="bp-number">02</span><div><p class="eyebrow">Phase 2</p><h3 id="phase-2-title">Discovery</h3></div><span class="bp-result">Confirmed inputs</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> The agreed assignment and authority to inspect the selected environment.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Run authorized inspections. Confirm the cloud account, existing identities, resources, permissions and workload source. Work with the resource owner to establish the required actions and relevant restrictions.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require observed values for trust and permission decisions. Record existing grants, shared dependencies, logging coverage and recovery ownership. Missing identity or resource facts hold the dependent change.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Prepare cloud-specific queries and interpret returned evidence. Identify the issuer, audience and subject for federation. Draft required requests and selected forbidden requests from the same access requirement.</p></section></div>
+          <p class="bp-connection">The issuer supplies the identity statement. The audience identifies its intended recipient. The subject identifies the source it describes. These values connect the running workload to the cloud's trust decision.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The configuration inputs are supported by returned facts. Accepted sources, required actions, selected restrictions and unresolved gaps are explicit.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-3-title">
+          <header class="bp-phase-heading"><span class="bp-number">03</span><div><p class="eyebrow">Phase 3</p><h3 id="phase-3-title">Prepare and deploy</h3></div><span class="bp-result">Installed rules</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> Confirmed discovery facts, agreed access requirements and the existing configuration baseline.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Inspect the proposed files and deployment plan. Check additions, permission changes, replacements and removals. Authorize the exact change, execute it through the approved arrangement and retrieve the saved settings.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require validation before installation and comparison afterward. Keep deployment authority separate from workload access. Protect deployment state and recovery options. Material changes to the reviewed proposal return to review.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Prepare configuration files, tests and execution instructions. Explain the proposed effect on existing resources. Compare returned settings with the approved proposal and identify differences.</p></section></div>
+          <p class="bp-connection">Infrastructure as code describes settings in files that a deployment tool can apply. A prepared file is a proposal. The deployment result and retrieved cloud settings establish what was actually installed.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The installation result and retrieved settings establish what was saved. Differences from the approved proposal are resolved or retained as open work.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-4-title">
+          <header class="bp-phase-heading"><span class="bp-number">04</span><div><p class="eyebrow">Phase 4</p><h3 id="phase-4-title">Test and inspect evidence</h3></div><span class="bp-result">Observed requests</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> Installed settings, available test resources and defined expected outcomes.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Run the authorized tests through the intended workload identity. Exercise required access and selected forbidden requests. Return non-sensitive outcomes and inspect relevant cloud activity records where available.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require the identity, operation, resource and result for each check. Distinguish an authorization refusal from a syntax, network or credential error. Keep unavailable or delayed evidence pending.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Prepare safe test code and evidence queries. Analyze direct results and available activity records. Connect unexpected behavior to the relevant gate and propose a bounded correction.</p></section></div>
+          <p class="bp-connection">Authentication tests examine whether a source can obtain the intended identity. Authorization tests examine what that identity can do. One type of test does not establish the other.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> Each selected request has an attributable outcome or an explicit unresolved status. A command failure alone does not establish that the intended access rule blocked it.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-5-title">
+          <header class="bp-phase-heading"><span class="bp-number">05</span><div><p class="eyebrow">Phase 5</p><h3 id="phase-5-title">Assess and finalize</h3></div><span class="bp-result">Supported conclusions</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> The installed configuration, observed requests and agreed acceptance criteria.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Compare the evidence with the requirement. Accept supported results, return failed work for correction and assign unresolved items. Review the configuration and test records together.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Keep PASS, FAIL, PENDING and ERROR distinct. Tie conclusions to the tested configuration and evidence. Preserve coverage gaps instead of filling them with assumed success.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Complete the Identity Architecture Ledger and Audit Results Ledger from observed facts. Explain what each result establishes, what remains untested and which corrective actions need review.</p></section></div>
+          <p class="bp-connection">The Identity Architecture Ledger explains the access arrangement. The Audit Results Ledger explains what was tested and observed. Their shared identifiers connect a conclusion to the setting and request behind it.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The accepted result has a defined scope, evidence references and a configuration version. Remaining checks and decisions stay visible.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-6-title">
+          <header class="bp-phase-heading"><span class="bp-number">06</span><div><p class="eyebrow">Phase 6</p><h3 id="phase-6-title">Preserve and hand over</h3></div><span class="bp-result">Usable handover</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> Reviewed configuration, test records, evidence locations and an approved recipient.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Review the files selected for preservation or publication. Confirm the repository, branch and access restrictions. Verify the saved contents and give the receiving team its operating and recovery responsibilities.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require traceable versions, evidence locations, owners and open items. Check for credentials, restricted data and sensitive deployment files. State separately who retains private state and business data.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Prepare the file inventory, synchronization instructions and handover summary. Link the deployed revision to its evidence. Identify follow-up checks, change triggers and receiving teams.</p></section></div>
+          <p class="bp-connection">A repository is a managed store for source code and related files; GitHub is one provider. Saving a query or test there does not schedule it. Any recurring checks need an owner and a configured trigger.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The recipient can locate the reviewed configuration and results, understand the remaining work and identify who owns operation, recovery and future checks.</p>
+        </article>
+<article class="bp-phase" aria-labelledby="phase-7-title">
+          <header class="bp-phase-heading"><span class="bp-number">07</span><div><p class="eyebrow">Phase 7</p><h3 id="phase-7-title">Review and close</h3></div><span class="bp-result">Lessons and owners</span></header>
+          <p class="bp-input"><strong>Starts with:</strong> The completed work record, repairs, accepted results and outstanding obligations.</p>
+          <div class="bp-role-grid"><section class="bp-role bp-role-architect" aria-label="The Architect"><h4>The Architect</h4><p>Reconcile the results and handover. Review defects, time records and proposed improvements. Close the agreed scope with named owners for follow-up work.</p></section><section class="bp-role bp-role-directive" aria-label="The System Directive"><h4>The System Directive</h4><p>Require retained history and a defined closing position. Separate a successful project repair from a change suitable for the general method. New directive versions require their own review and relevant checks.</p></section><section class="bp-role bp-role-ai" aria-label="The AI Engine"><h4>The AI Engine</h4><p>Summarize observed problems, tested resolutions and proposed improvements. Connect each proposal to its evidence and applicability. Prepare a reviewable revision when that work is authorized.</p></section></div>
+          <p class="bp-connection">The process improves by retaining experience and reviewing changes. It does not depend on the AI silently rewriting its own operating rules. Timing and step counts measure the process, not a percentage of security.</p>
+          <p class="bp-completion"><strong>Result carried forward:</strong> The project has a retained record, clear obligations and evidence-based lessons. Proposed method changes remain distinguishable from the version used for this work.</p>
+        </article></div>
+    <p class="source-note">Terminology and sequence: <strong>Counterweave Machine Identity Security Engineering Manual</strong>, Edition 5.1, 98 pages, November 26, 2026, pp. 26–29. This map explains the procedure; it does not display a live run.</p>
+
+    <aside class="bp-repair" aria-labelledby="diagnostics-title"><p class="eyebrow">Applies throughout the sequence</p><h3 id="diagnostics-title">Troubleshoot from a known position.</h3><div class="bp-cards">
+      <section><h4>1. Preserve the baseline</h4><p>Retain the current configuration, observed error and non-sensitive output. Record the suspected cause separately from what the evidence actually shows.</p></section>
+      <section><h4>2. Test a bounded change</h4><p>Review a specific proposed repair and its expected effect. Record the result and recheck any trust or permission condition the change affects.</p></section>
+      <section><h4>3. Reassess or recover</h4><p>Use the directive's stated retry limit. Repeated failure returns the decision to the engineer for reassessment or recovery. Broadening access merely to pass a test changes the security requirement.</p></section>
+    </div><p class="bp-small">After a repair, preserve the resulting revision and evidence. Temporary exceptions need an owner and restoration criteria. The review returns to the relevant phase instead of restarting the project without its history.</p></aside>
+  </div></section>
+
+  <section class="section" id="gates-across-phases" aria-labelledby="gates-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Work sequence and access conditions</p><h2 id="gates-title">The phases move the work forward. The gates stay under examination.</h2><p>A <strong>gate</strong> is an access condition to inspect, configure and test. The same gate appears in several phases. Gate numbers identify the selected cloud configuration; they do not identify phases or additional approval prompts.</p></div>
+    <div class="bp-gates">
+      <article><span>Gate 1 · AWS</span><h3>Identity provider registration</h3><p>The saved AWS entry identifies the outside service issuing workload identity statements and its accepted audience. For GitHub federation, GitHub supplies the statement; AWS evaluates it before issuing temporary role credentials.</p></article>
+      <article><span>Gate 2 · AWS</span><h3>Role trust</h3><p>The role's trust policy specifies which source may obtain the role. Its conditions connect the accepted identity provider to the intended workload source.</p></article>
+      <article><span>Gate 3 · AWS</span><h3>Role permissions</h3><p>The role's permission policies identify actions and resources. The engineer examines these together with other applicable rules to determine what requests can actually succeed.</p></article>
+      <article><span>Gate 4 · AWS</span><h3>Secret resource policy</h3><p>The policy attached to the selected AWS Secrets Manager secret governs access to that secret alongside applicable policies. It does not govern S3 objects or every resource the workload uses.</p></article>
+    </div>
+    <p class="bp-small">These are the four AWS gates used in the manual. Applicable policies must be evaluated together. In the same AWS account, an Allow in a role policy and an Allow in a resource policy are not necessarily two required approvals. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">AWS policy evaluation logic</a> explains the combinations.</p>
+    <div class="bp-gate-thread"><h3>Follow Gate 2, role trust, through the work.</h3><ol>
+      <li><span>Phases 1–2</span><strong>Define and discover</strong><p>Identify which workload needs the role. Confirm the outside issuer and the exact source values the trust rule must accept.</p></li>
+      <li><span>Phases 3–4</span><strong>Install and test</strong><p>Review, install and retrieve the trust policy. Test an accepted source and selected rejected sources. Preserve actual outcomes.</p></li>
+      <li><span>Phases 5–7</span><strong>Assess and preserve</strong><p>Connect the trust setting to its results. Hand over the record and future review responsibilities. Retain any lessons from repairs.</p></li>
+    </ol></div>
+    <aside class="bp-adversarial"><p class="eyebrow red">Adversarial perspective</p><h3>The attacker needs an opening between decisions.</h3><p>An overly broad trust rule may admit an unintended workload. Excessive role permissions may let an admitted workload reach unrelated data or acquire more authority. Counterweave connects each selected restriction to its configuration and test, so the intended boundary can be examined directly.</p><p>A compromised authorized workload may still satisfy its trust conditions. That is why role permissions, source-code protection, runner security and application controls must work together. <a href="kill-chain.html">Follow the attack paths and their counter-engineering</a>.</p></aside>
+  </div></section>
+
+  <section class="section" id="operational-blueprint" aria-labelledby="layers-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Six-layer operational blueprint</p><h2 id="layers-title">Six connected parts support the seven phases.</h2><p>The phases describe <strong>when the work happens</strong>. These six layers describe <strong>what supports that work</strong>: governance, safeguards, responsibilities, access architecture, retained evidence and reviewed improvement. They are a second view of the same system, not six more phases.</p></div>
+
+    <article class="bp-layer" aria-labelledby="layer-1-title"><header><span>Layer 1</span><h3 id="layer-1-title">Evidence and governance</h3></header><div class="bp-layer-body">
+      <div class="bp-four">
+        <section><h4>Observe before deciding</h4><p>Use returned facts to prepare the next action. Keep an AI explanation distinguishable from the observation that supports it.</p></section>
+        <section><h4>Assign responsibility</h4><p>Name who establishes scope, approves changes, executes them and accepts results. Match oversight to the consequences of the action.</p></section>
+        <section><h4>Limit authority</h4><p>Restrict tools, credentials and resources to the authorized task. External text and tool output provide evidence; they do not grant new authority.</p></section>
+        <section><h4>Bound troubleshooting</h4><p>Record attempts, preserve a recovery position and stop repeated unsuccessful repairs for review. A new guess does not erase the earlier failures.</p></section>
+      </div>
+      <p class="bp-small">Research and guidance: <a href="https://arxiv.org/abs/2210.03629">ReAct</a> connects actions with observations; <a href="https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/">NIST AI RMF Appendix C</a> addresses human responsibilities; <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP Excessive Agency</a> addresses excessive functionality, permissions and autonomy.</p>
+    </div></article>
+
+    <article class="bp-layer" aria-labelledby="layer-2-title"><header><span>Layer 2</span><h3 id="layer-2-title">Five configuration guardrails</h3></header><div class="bp-layer-body">
+      <ol class="bp-guardrails">
+        <li><h4>Credentials and data handling</h4><p>Use the approved private sign-in process. Keep reusable credentials and secret contents out of model inputs, shared output and published files.</p></li>
+        <li><h4>Existing assets, state and recovery</h4><p>Identify shared resources before changing them. Review replacements and deletions. Protect deployment state, the tool's record of managed resources, and name the recovery owner.</p></li>
+        <li><h4>Effective least-privilege access</h4><p>Grant the actions and resources the workload needs. Examine inherited and resource-specific grants, then test required access and selected restrictions.</p></li>
+        <li><h4>Dependencies and provider formats</h4><p>Check resolved dependency versions and the cloud's required configuration format. Validate files and review the actual proposed change before deployment.</p></li>
+        <li><h4>Runtime output and audit evidence</h4><p>Avoid printing sensitive values, including on error paths. Preserve attributable outcomes, failures and repairs. Masking output is a supporting measure, not proof that nothing sensitive escaped.</p></li>
+      </ol>
+      <p class="bp-small">Each guardrail needs an identified check or enforcing control. For example, Terraform's <code>prevent_destroy</code> can reject certain planned deletions, but removing the resource configuration also removes that protection. <a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">Terraform lifecycle reference</a>.</p>
+    </div></article>
+
+    <article class="bp-layer" aria-labelledby="layer-3-title"><header><span>Layer 3</span><h3 id="layer-3-title">Coordinated engineering responsibilities</h3></header><div class="bp-layer-body">
+      <p>The Architect, System Directive and AI Engine appear in every phase because preparation, authority and acceptance must remain connected. A setup assistant can establish prerequisites and pass confirmed facts to an execution assistant. A separate reviewer can inspect the evidence without changing the active project.</p>
+      <p>Each handover identifies the current revision, confirmed facts, unfinished work and execution authority. An assistant's name does not grant permission. The tools and credentials available to that assistant determine its actual reach.</p>
+      <a class="read-more" href="ai-systems-engineering.html">Explore tethered AI systems engineering</a>
+    </div></article>
+
+    <article class="bp-layer" aria-labelledby="layer-4-title"><header><span>Layer 4</span><h3 id="layer-4-title">Access architecture across clouds</h3></header><div class="bp-layer-body">
+      <p>Four broad questions organize the architecture. These categories are separate from the numbered AWS gates above.</p>
+      <div class="bp-four">
+        <section><h4>Boundary</h4><p>Which account, tenant, subscription or project contains the work and resources? Which connections to other environments are intended?</p></section>
+        <section><h4>Principal</h4><p>Which identity receives access? Identify its owner, credential paths and the running workload that will use it.</p></section>
+        <section><h4>Federation</h4><p>When an outside service supplies identity proof, what statement does the cloud accept, and which source conditions must it satisfy?</p></section>
+        <section><h4>Authorization</h4><p>Which actions on which resources may succeed? Which applicable policies grant, limit or refuse those requests?</p></section>
+      </div>
+      <p class="bp-small">The engineering questions carry across AWS and Microsoft Entra ID / Azure. The actual identity objects, policy formats and evaluation rules differ. Google Cloud is a further implementation to map and verify against the same questions. The cloud and deployment tool determine the actual resource dependencies.</p>
+      <a class="read-more" href="architectural.html">Explore the access architecture</a>
+    </div></article>
+
+    <article class="bp-layer" aria-labelledby="layer-5-title"><header><span>Layer 5</span><h3 id="layer-5-title">Configuration, evidence and handover</h3></header><div class="bp-layer-body">
+      <p>Five artifact groups preserve the work. An <strong>artifact</strong> is a retained engineering output, such as a configuration file, test record or handover document. File counts vary; the connection between requirement, setting and evidence must remain usable.</p>
+      <dl class="bp-artifacts">
+        <div><dt>Configuration and runbook</dt><dd>Reviewed settings, dependencies, plan and execution instructions. Record the installed revision and actual deployment outcome.</dd></div>
+        <div><dt>Identity Architecture Ledger</dt><dd>The workload identity, trusted sources, actions, resources and reasons for the access arrangement. Tie the entries to discovered or installed settings.</dd></div>
+        <div><dt>Audit Results Ledger</dt><dd>Defined requests, expected outcomes, observed results and evidence references. State what was tested and what remains unresolved.</dd></div>
+        <div><dt>Telemetry queries and results</dt><dd>Queries for relevant activity records and the results actually returned. A saved query is preparation; a configured recurring check is an operating control.</dd></div>
+        <div><dt>Defect and Patch Ledger</dt><dd>Observed failures, proposed causes, reviewed repairs and retest results. Preserve exceptions and open work rather than keeping only the final success.</dd></div>
+      </dl>
+      <div class="bp-statuses"><p><strong>PASS</strong><span>The defined check was satisfied.</span></p><p><strong>FAIL</strong><span>The expected property was not met.</span></p><p><strong>PENDING</strong><span>Required evidence is incomplete.</span></p><p><strong>ERROR</strong><span>The check could not determine a result.</span></p></div>
+      <p class="bp-small">A ledger organizes the evidence; it does not independently protect that evidence from alteration. Access controls, retained source records and any required integrity or independent review arrangements belong in the handover.</p>
+    </div></article>
+
+    <article class="bp-layer" aria-labelledby="layer-6-title"><header><span>Layer 6</span><h3 id="layer-6-title">Diagnostics and reviewed improvement</h3></header><div class="bp-layer-body">
+      <div class="bp-four">
+        <section><h4>Retain the checkpoint</h4><p>Preserve the configuration revision, evidence references and open issues. The next session starts from a known position.</p></section>
+        <section><h4>Measure recorded work</h4><p>Use defined timing categories and recorded attempts. Separate engineer effort, AI activity and waiting before comparing efficiency.</p></section>
+        <section><h4>Review the lesson</h4><p>Connect an improvement to an observed problem. Check whether it generalizes and whether it conflicts with another cloud or operating rule.</p></section>
+        <section><h4>Adopt a checked revision</h4><p>Review and test the proposed method change. Keep its version and supporting evidence so future work can identify which procedure it followed.</p></section>
+      </div>
+      <p class="bp-small">Configuration work supplies the feedback. Reviewed changes expand the method's capabilities and can reduce repeated effort. Improved speed remains something to measure against comparable work.</p>
+    </div></article>
+  </div></section>
+
+  <section class="section" id="system-classification" aria-labelledby="authority-title"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Operating mode and authority</p><h2 id="authority-title">State who can execute. Then identify what limits that authority.</h2><p>The documented advisory arrangement keeps operational cloud execution with the engineer. Tool-enabled assistance and pipeline execution are other arrangements. Each needs its own configured permissions and evidence of enforcement.</p></div>
+    <div class="bp-cards bp-modes">
+      <article><p class="eyebrow">Advisory arrangement</p><h3>Engineer executes</h3><p>The AI prepares code, commands and analysis. The engineer holds the operational credentials, performs the reviewed actions and returns selected evidence.</p><p><strong>Technical boundary:</strong> the assistant has no execution connection or usable cloud credentials for those operations.</p></article>
+      <article><p class="eyebrow">Tool-enabled arrangement</p><h3>Assistant calls tools</h3><p>An integration permits specified actions. Its credentials, allowed operations and required approvals must be configured outside the written directive.</p><p><strong>Technical boundary:</strong> tool restrictions and downstream permissions limit what the assistant can cause.</p></article>
+      <article><p class="eyebrow">Pipeline arrangement</p><h3>Runner executes</h3><p>A runner applies reviewed files through the pipeline's permissions and approval rules. The record must identify the revision and target actually used.</p><p><strong>Technical boundary:</strong> pipeline controls, runner access and cloud policies govern execution.</p></article>
+    </div>
+    <p class="connection-line"><strong>Tethered AI systems engineering:</strong> connect AI preparation and analysis to defined authority, bounded tools and observable results. A written rule supports the procedure. An enforced restriction must exist in the service or tool that performs the action.</p>
+    <div class="contact-band"><div><h3>Follow the blueprint into the supporting material.</h3><p>Explore attack paths, engineering records and the terminology behind the method.</p></div><div class="hero-actions"><a class="button secondary" href="kill-chain.html">Attack paths</a><a class="button secondary" href="workflow-portfolio.html">Engineering demonstrations</a><a class="button secondary" href="glossary.html">System glossary</a></div></div>
+  </div></section>
+</main>
+
+<footer class="wrap site-footer"><div><strong>Counterweave</strong><p>AI systems engineering for machine identity security</p><p>© 2026 Steven Tuschman. All rights reserved.</p></div><div><p>Previously developed as Adversarial Kill Chain Counter Engineering.</p><p><a href="aws-demonstrations.html">AWS demonstrations</a> · <a href="workflow-portfolio.html">Microsoft development records</a> · <a href="#top">Back to top</a></p></div></footer>
+<script>
+document.documentElement.classList.add('js');
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.getElementById('main-nav');
+menuButton.hidden = false;
+function closeMenu() { navigation.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); }
+menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
+</script>
 </body>
 </html>

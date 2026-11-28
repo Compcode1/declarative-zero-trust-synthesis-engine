@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Steven Tuschman | Counterweave</title>
-<meta name="description" content="Contact Steven Tuschman about Counterweave, machine identity security, AI systems engineering, technical collaboration or the engineering manual.">
+<meta name="description" content="Contact Steven Tuschman by email, LinkedIn or the contact form.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Contact Steven Tuschman | Counterweave">
-<meta property="og:description" content="Contact Steven Tuschman about Counterweave, machine identity security, AI systems engineering, technical collaboration or the engineering manual.">
+<meta property="og:description" content="Contact Steven Tuschman by email, LinkedIn or the contact form.">
 <meta property="og:type" content="website">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
 
 <script>
-const blockAnalytics = new URLSearchParams(window.location.search).get('block_ga') === 'true';
+const blockAnalytics =
+  new URLSearchParams(window.location.search).get('block_ga') === 'true';
 
 if (blockAnalytics) {
   window['ga-disable-G-80NYKHYN3R'] = true;
@@ -28,7 +29,7 @@ try {
     window['ga-disable-G-80NYKHYN3R'] = true;
   }
 } catch (error) {
-  // The query-string opt-out still works when browser storage is unavailable.
+  // The query-string opt-out still works without browser storage.
 }
 </script>
 
@@ -36,25 +37,21 @@ try {
 
 <script>
 window.dataLayer = window.dataLayer || [];
-
 function gtag() {
   dataLayer.push(arguments);
 }
-
 gtag('js', new Date());
 gtag('config', 'G-80NYKHYN3R');
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   color-scheme: dark;
   --ink: #f7f9fc;
-  --muted: #c4cfdf;
   --cyan: #70dfe9;
   --head: 'Montserrat', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
 }
 
 * {
@@ -62,7 +59,6 @@ gtag('config', 'G-80NYKHYN3R');
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 180px;
 }
 
@@ -70,7 +66,8 @@ body {
   margin: 0;
   background: #000;
   color: var(--ink);
-  font: 18px/1.75 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font: 18px/1.7 -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Arial, sans-serif;
 }
 
 a {
@@ -87,42 +84,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid #fff;
-  outline-offset: 5px;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-
-p + p {
-  margin-top: 16px;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--head);
-  line-height: 1.3;
-}
-
-h2 {
-  font-size: clamp(1.7rem, 2.7vw, 2.45rem);
-  font-weight: 800;
-  letter-spacing: -.035em;
-}
-
-h3 {
-  font-size: 1.25rem;
-  font-weight: 750;
-  margin-bottom: 16px;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
+  outline-offset: 4px;
 }
 
 [hidden] {
@@ -149,8 +111,6 @@ button {
   transform: none;
 }
 
-/* Shared Counterweave navigation */
-
 .site-header {
   position: sticky;
   top: 0;
@@ -172,9 +132,7 @@ button {
   gap: 13px;
   text-decoration: none;
   color: #fff;
-  font-family: var(--head);
-  font-size: 1.25rem;
-  font-weight: 800;
+  font: 800 1.25rem var(--head);
 }
 
 .small-mark {
@@ -185,12 +143,6 @@ button {
 .small-mark svg {
   width: 100%;
   height: auto;
-}
-
-.header-credit {
-  font-size: .875rem;
-  color: var(--muted);
-  margin-left: auto;
 }
 
 .main-nav {
@@ -225,426 +177,146 @@ button {
   border-color: #80d7e4;
   background: #0d2631;
   color: #fff;
-  box-shadow: 0 0 15px #45c3dd18;
 }
 
 .menu-button {
   display: none;
+  margin-left: auto;
   border: 1px solid #7194a5;
   border-radius: 4px;
   background: #071923;
   color: #e2f2f6;
   padding: 8px 13px;
+  font: inherit;
   font-size: 1rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
-/* Brand and page introduction */
-
-.hero {
-  padding: 62px 0 48px;
-  text-align: center;
-  background: radial-gradient(ellipse at 55% 0%, #0b304d85, transparent 68%);
+main {
+  padding-block: 52px 64px;
 }
 
-.hero-brand {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 38px;
-  margin-bottom: 46px;
+h1,
+h2 {
+  font-family: var(--head);
+  line-height: 1.35;
+  margin: 0;
 }
 
-.hero-mark {
-  width: 210px;
-  flex: 0 0 210px;
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 35px;
 }
 
-.hero-mark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.brand-name {
-  font: 850 clamp(3rem, 6.7vw, 5.8rem)/1.08 var(--head);
-  letter-spacing: -.05em;
-  text-align: left;
-}
-
-.brand-line {
-  font: 650 clamp(1.125rem, 1.8vw, 1.5rem)/1.5 var(--head);
-  color: #a4e4ea;
-  margin-top: 20px;
-  text-align: left;
-}
-
-.eyebrow,
-.label {
-  font: 600 .875rem/1.6 var(--mono);
-  letter-spacing: .07em;
-  color: var(--cyan);
-  text-transform: uppercase;
-  margin-bottom: 17px;
-}
-
-.hero h1 {
-  font-size: clamp(2.1rem, 4vw, 3.5rem);
-  font-weight: 850;
-  letter-spacing: -.035em;
-  max-width: 1050px;
-  margin: 0 auto 24px;
-}
-
-.hero-lead {
-  font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.6 var(--head);
-  color: #d7e6f5;
-  max-width: 950px;
-  margin: auto;
-}
-
-.hero-copy {
-  max-width: 1010px;
-  margin: 28px auto 0;
-  color: #d7e2ee;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 29px;
-}
-
-.button {
-  display: inline-block;
-  background: #124d68;
-  border: 1px solid #74c9df;
-  color: #f6fcff;
-  border-radius: 5px;
-  text-decoration: none;
-  padding: 12px 19px;
-  font-size: 1rem;
+h2 {
+  font-size: 1.2rem;
   font-weight: 700;
-  line-height: 1.5;
-}
-
-.button:hover {
-  background: #1b617d;
-}
-
-.button.secondary {
-  background: #091923;
-  border-color: #517c92;
-}
-
-.button.secondary:hover {
-  background: #102b3a;
-}
-
-/* Contact form and direct contact details */
-
-.section {
-  padding-block: 64px;
-  border-bottom: 1px solid #203141;
-}
-
-.section-heading {
-  max-width: 1080px;
-  margin-bottom: 31px;
-}
-
-.section-heading h2 {
-  margin-bottom: 23px;
-}
-
-.section-heading p:not(.eyebrow) {
-  color: #d0dce9;
+  margin-bottom: 20px;
 }
 
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: 26px;
   align-items: start;
 }
 
-.contact-panel {
-  padding: 32px;
-  background: #08131f;
-  border: 1px solid #456278;
-  border-top: 3px solid #71d2dc;
-  border-radius: 6px;
+.contact-panel,
+.contact-card {
   min-width: 0;
+  background: #08131f;
+  border: 1px solid #405e73;
+  border-top: 3px solid #70dfe9;
+  border-radius: 6px;
+  padding: 28px;
 }
 
-.contact-panel h3 {
-  font-size: 1.4rem;
-}
-
-.required-note {
-  color: #c5d3e3;
-  font-size: 1rem;
-  margin-bottom: 26px;
-}
-
-.form-group {
-  margin-bottom: 23px;
-}
-
-.form-group label {
+form label {
   display: block;
-  color: #f7f9fc;
   font-size: 1rem;
   font-weight: 700;
-  margin-bottom: 9px;
+  margin: 20px 0 8px;
 }
 
-.form-group input,
-.form-group textarea {
+form input:not([type="hidden"]),
+form textarea {
   display: block;
   width: 100%;
   min-width: 0;
-  padding: 13px 15px;
   border: 1px solid #7390a7;
   border-radius: 4px;
   background: #020a11;
-  color: #f7f9fc;
+  color: #fff;
+  padding: 12px 14px;
   font: inherit;
   font-size: 1rem;
-  line-height: 1.6;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #acbdd0;
-  opacity: 1;
-}
-
-.form-group textarea {
+form textarea {
   resize: vertical;
-  min-height: 190px;
+  min-height: 170px;
 }
 
-.field-help {
-  display: block;
-  color: #c3d2e2;
+.form-note {
   font-size: .875rem;
-  margin-top: 10px;
-  line-height: 1.7;
-}
-
-.form-processing {
-  font-size: .9375rem;
-  color: #cbd9e9;
-  padding: 18px 20px;
-  margin: 25px 0;
-  border: 1px solid #495976;
-  border-left: 3px solid #b49bda;
-  border-radius: 4px;
-  background: #0e1727;
+  color: #c3d2e2;
+  margin: 20px 0;
 }
 
 .submit-button {
-  font-family: inherit;
+  padding: 12px 22px;
+  border: 1px solid #74c9df;
+  border-radius: 5px;
+  background: #124d68;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.contact-aside {
+.submit-button:hover {
+  background: #1b617d;
+}
+
+.contact-details {
   display: grid;
   gap: 20px;
-  min-width: 0;
 }
 
-.contact-route {
-  display: block;
-  padding: 24px 26px;
-  text-decoration: none;
-  border: 1px solid #3c6076;
-  border-left: 3px solid #70dfe9;
-  border-radius: 6px;
-  background: #081521;
-  color: #f7f9fc;
-  min-width: 0;
+.contact-card h2 {
+  margin-bottom: 12px;
 }
 
-.contact-route:hover {
-  background: #0e2433;
-  border-color: #91d9e0;
-}
-
-.contact-route h3 {
-  font-size: 1.15rem;
-  margin-bottom: 11px;
-}
-
-.route-value {
-  display: block;
-  color: #8de3ee;
-  font-size: 1.0625rem;
+.contact-card a {
+  font-size: 1rem;
   overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
-
-.route-help {
-  display: block;
-  color: #c8d6e5;
-  font-size: .9375rem;
-  margin-top: 11px;
-}
-
-.topics {
-  padding: 27px;
-  border: 1px solid #4e5676;
-  border-top: 3px solid #b49bda;
-  border-radius: 6px;
-  background: #0d1422;
-}
-
-.topics .label {
-  color: #d1b8f5;
-}
-
-.topics h3 {
-  font-size: 1.2rem;
-}
-
-.topics ul {
-  margin: 0;
-  padding-left: 21px;
-  color: #cedbea;
-  font-size: 1rem;
-}
-
-.topics li + li {
-  margin-top: 17px;
-}
-
-.topics li::marker {
-  color: #bca4e5;
-}
-
-.topics strong {
-  color: #f1f6fc;
-}
-
-/* Qualifications */
-
-.credential-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.credential {
-  padding: 27px;
-  border: 1px solid #3a536b;
-  border-top: 3px solid #78a7e8;
-  border-radius: 6px;
-  background: #08131e;
-  min-width: 0;
-}
-
-.credential:nth-child(2) {
-  border-top-color: #b49bda;
-}
-
-.credential:nth-child(3) {
-  border-top-color: #e59bad;
-}
-
-.credential:nth-child(4) {
-  border-top-color: #8acbb0;
-}
-
-.credential:nth-child(5) {
-  border-top-color: #7dc9e6;
-}
-
-.credential:nth-child(6) {
-  border-top-color: #70cfc7;
-}
-
-.credential .label {
-  color: #b8d4f2;
-  letter-spacing: .035em;
-}
-
-.credential h3 {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-
-.credential-detail {
-  font-size: 1rem;
-  color: #c6d5e7;
-}
-
-.credential-followup {
-  margin-top: 26px;
-  color: #cbd9e8;
-  font-size: 1rem;
-}
-
-/* Footer */
 
 .site-footer {
   display: flex;
-  gap: 40px;
   justify-content: space-between;
-  padding-block: 35px 40px;
-}
-
-.site-footer strong {
-  font: 800 1.2rem/1.4 var(--head);
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid #2b4056;
+  padding-block: 28px;
+  font-size: .875rem;
+  color: #b9c7d7;
 }
 
 .site-footer p {
-  font-size: .875rem;
-  color: #b9c7d7;
-  max-width: 550px;
-  margin-top: 8px;
-}
-
-/* Responsive layouts */
-
-@media (max-width: 1100px) {
-  .hero-brand {
-    gap: 25px;
-  }
-
-  .hero-mark {
-    width: 155px;
-    flex-basis: 155px;
-  }
-
-  .brand-name {
-    font-size: clamp(2.5rem, 6.7vw, 5rem);
-  }
-
-  .credential-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  margin: 0;
 }
 
 @media (max-width: 1000px) {
   html {
-    scroll-padding-top: 98px;
+    scroll-padding-top: 90px;
   }
 
   .header-top {
     padding-block: 14px;
-  }
-
-  .header-credit {
-    display: none;
-  }
-
-  .menu-button {
-    margin-left: auto;
   }
 
   .js .menu-button {
@@ -669,36 +341,8 @@ button {
     font-size: 1rem;
   }
 
-  .hero {
-    padding-top: 40px;
-  }
-
-  .hero-brand {
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .hero-mark {
-    width: 180px;
-    flex-basis: auto;
-  }
-
-  .brand-name,
-  .brand-line {
-    text-align: center;
-  }
-
-  .brand-line {
-    max-width: 620px;
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    gap: 24px;
   }
 }
 
@@ -707,56 +351,13 @@ button {
     width: calc(100% - 36px);
   }
 
-  .hero {
-    padding-block: 34px;
-  }
-
-  .hero-brand {
-    margin-bottom: 35px;
-  }
-
-  .brand-name {
-    font-size: clamp(2.1rem, 10.3vw, 3.7rem);
-  }
-
-  .brand-line {
-    font-size: 1.125rem;
-    margin-top: 16px;
-  }
-
-  .hero h1 {
-    font-size: 2.1rem;
-  }
-
-  .hero-lead {
-    font-size: 1.15rem;
-  }
-
-  .hero-copy {
-    text-align: left;
-  }
-
-  .hero-copy p {
-    font-size: 1.0625rem;
-  }
-
-  .section {
-    padding-block: 43px;
+  main {
+    padding-block: 35px 44px;
   }
 
   .contact-panel,
-  .contact-route,
-  .topics,
-  .credential {
-    padding: 23px 20px;
-  }
-
-  .credential-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-processing {
-    padding: 16px;
+  .contact-card {
+    padding: 22px 20px;
   }
 
   .submit-button {
@@ -764,7 +365,8 @@ button {
   }
 
   .site-footer {
-    padding-block: 30px;
+    flex-direction: column;
+    gap: 12px;
   }
 }
 
@@ -788,96 +390,39 @@ button {
     padding: 8px 10px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-@media print {
-  html {
-    scroll-padding-top: 0;
-  }
-
-  body {
-    background: #fff;
-    font-size: 11pt;
-  }
-
-  body * {
-    color: #172b3a !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .site-header,
-  .actions,
-  .skip-link,
-  .submit-button {
-    display: none !important;
-  }
-
-  .wrap {
-    width: 100%;
-  }
-
-  .hero {
-    padding: 20px 0;
-  }
-
-  .hero-mark {
-    width: 120px;
-    flex-basis: 120px;
-  }
-
-  .brand-name {
-    font-size: 32pt;
-  }
-
-  .hero h1 {
-    font-size: 27pt;
-  }
-
-  .section {
-    padding-block: 24px;
-  }
-
-  .contact-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .credential-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .credential {
-    break-inside: avoid;
-  }
-}
 </style>
 </head>
 
 <body id="top">
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
   <div class="header-top wrap">
     <a class="small-brand" href="index.html" aria-label="Counterweave home">
       <span class="small-mark">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false">
-          <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
-          <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
-          <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
-          <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 777 389"
+             aria-hidden="true"
+             focusable="false">
+          <path fill="#2563EB"
+                d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
+          <path fill="#2563EB"
+                d="M355 230 432 306H468L544 389H387L292 293Z"/>
+          <path fill="#008C95"
+                d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
+          <path fill="#008C95"
+                d="M126 323 319 130 378 189 190 383Z"/>
         </svg>
       </span>
       <span>Counterweave</span>
     </a>
 
-    <span class="header-credit">by Intelligent Architecture</span>
-
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
+    <button class="menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            hidden>
       Pages
     </button>
   </div>
@@ -898,220 +443,82 @@ button {
   </nav>
 </header>
 
-<main id="main-content">
-
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-brand">
-      <div class="hero-mark">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 389" aria-hidden="true" focusable="false">
-          <path fill="#2563EB" d="M0 195 198 0H328L527 200 464 262 283 78H234L119 195 189 265 126 323Z"/>
-          <path fill="#2563EB" d="M355 230 432 306H468L544 389H387L292 293Z"/>
-          <path fill="#008C95" d="M398 57 454 0H584L777 195 581 389H544L464 306H548L659 195 541 78H495L457 115Z"/>
-          <path fill="#008C95" d="M126 323 319 130 378 189 190 383Z"/>
-        </svg>
-      </div>
-
-      <div>
-        <div class="brand-name">Counterweave</div>
-        <div class="brand-line">AI systems engineering for machine identity security</div>
-      </div>
-    </div>
-
-    <p class="eyebrow">Engineering inquiries · Collaboration · Professional opportunities</p>
-    <h1>Contact Steven Tuschman</h1>
-    <p class="hero-lead">Discuss machine identity security and the engineering work needed to support it.</p>
-
-    <div class="hero-copy">
-      <p>I develop Counterweave, an engineering method that connects machine identity configurations to the access conditions they must satisfy and the evidence used to check them. The work combines a defined sequence of phases, cloud-specific access gates and AI assistance under human engineering control.</p>
-      <p>Get in touch about an engineering need, a technical question or a possible connection with your organization's work.</p>
-    </div>
-
-    <div class="actions">
-      <a class="button" href="#contact-form">Send a message</a>
-      <a class="button secondary" href="#credentials">View qualifications</a>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-
-<section id="conversation" class="section" aria-labelledby="contact-title">
-  <div class="section-heading">
-    <p class="eyebrow">Start with the need</p>
-    <h2 id="contact-title">Start a conversation</h2>
-    <p>Tell me what needs to run, which cloud or platform it uses and what you want to improve. A high-level description is enough to begin. You can also use the form to request the Counterweave engineering manual.</p>
-  </div>
+<main id="main-content" class="wrap">
+  <h1>Contact Steven Tuschman</h1>
 
   <div class="contact-layout">
+    <section class="contact-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Send a message</h2>
 
-    <div class="contact-panel">
-      <h3 id="form-title">Send a message</h3>
-      <p class="required-note">Name, email address and message are required.</p>
+      <form action="https://formsubmit.co/steven@intelligent-architecture.com"
+            method="POST"
+            aria-labelledby="form-title"
+            aria-describedby="form-processing">
 
-      <form
-        id="contact-form"
-        action="https://formsubmit.co/steven@intelligent-architecture.com"
-        method="POST"
-        aria-labelledby="form-title"
-        aria-describedby="form-processing"
-      >
-        <input type="hidden" name="_subject" value="Counterweave website inquiry">
+        <input type="hidden"
+               name="_subject"
+               value="Counterweave website inquiry">
+
         <input type="hidden" name="_template" value="box">
 
-        <div class="form-group">
-          <label for="contact-name">Name</label>
-          <input
-            id="contact-name"
-            type="text"
-            name="name"
-            required
-            autocomplete="name"
-            maxlength="200"
-            placeholder="Your name"
-          >
-        </div>
+        <label for="contact-name">Name</label>
+        <input id="contact-name"
+               type="text"
+               name="name"
+               required
+               autocomplete="name"
+               maxlength="200">
 
-        <div class="form-group">
-          <label for="contact-email">Email address</label>
-          <input
-            id="contact-email"
-            type="email"
-            name="email"
-            required
-            autocomplete="email"
-            maxlength="254"
-            placeholder="you@example.com"
-          >
-        </div>
+        <label for="contact-email">Email address</label>
+        <input id="contact-email"
+               type="email"
+               name="email"
+               required
+               autocomplete="email"
+               maxlength="254">
 
-        <div class="form-group">
-          <label for="contact-message">Message</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            required
-            rows="7"
-            maxlength="5000"
-            aria-describedby="message-help"
-            placeholder="Introduce yourself and describe what you would like to discuss."
-          ></textarea>
-          <span id="message-help" class="field-help">Up to 5,000 characters. For a manual request, mention the Counterweave engineering manual.</span>
-        </div>
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message"
+                  name="message"
+                  required
+                  rows="6"
+                  maxlength="5000"></textarea>
 
-        <p id="form-processing" class="form-processing">
-          Your name, email address and message are sent through
-          <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>
-          for email delivery to Steven Tuschman. Please keep credentials and confidential system details out of this initial message.
+        <p id="form-processing" class="form-note">
+          This form sends your details through
+          <a href="https://formsubmit.co/"
+             target="_blank"
+             rel="noopener noreferrer">FormSubmit</a>
+          for email delivery.
         </p>
 
-        <button class="button submit-button" type="submit">Send message</button>
+        <button class="submit-button" type="submit">Send message</button>
       </form>
-    </div>
+    </section>
 
-    <aside class="contact-aside" aria-label="Other ways to connect and discussion topics">
-      <a class="contact-route" href="mailto:steven@intelligent-architecture.com">
-        <h3>Email</h3>
-        <span class="route-value">steven@intelligent-architecture.com</span>
-        <span class="route-help">Compose a message in your email application.</span>
-      </a>
+    <aside class="contact-details" aria-label="Contact details">
+      <div class="contact-card">
+        <h2>Email</h2>
+        <a href="mailto:steven@intelligent-architecture.com">
+          steven@intelligent-architecture.com
+        </a>
+      </div>
 
-      <a
-        class="contact-route"
-        href="https://www.linkedin.com/in/steven-tuschman/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <h3>LinkedIn</h3>
-        <span class="route-value">linkedin.com/in/steven-tuschman</span>
-        <span class="route-help">View my professional profile in a new tab.</span>
-      </a>
-
-      <div class="topics">
-        <p class="label">Possible starting points</p>
-        <h3>What we can discuss</h3>
-        <ul>
-          <li><strong>Machine identity configuration.</strong> Workload federation, trust rules and least-privilege access.</li>
-          <li><strong>Evidence and handover.</strong> Connecting configuration changes to tests, ledgers and other engineering teams.</li>
-          <li><strong>AI systems engineering.</strong> Defined assistant responsibilities, human review and repeatable work.</li>
-          <li><strong>Technical collaboration.</strong> How Counterweave could connect with assessment, implementation or ongoing operations.</li>
-        </ul>
+      <div class="contact-card">
+        <h2>LinkedIn</h2>
+        <a href="https://www.linkedin.com/in/steven-tuschman/"
+           target="_blank"
+           rel="noopener noreferrer">
+          linkedin.com/in/steven-tuschman
+        </a>
       </div>
     </aside>
-
   </div>
-</section>
-
-<section id="credentials" class="section" aria-labelledby="credentials-title">
-  <div class="section-heading">
-    <p class="eyebrow">Professional background</p>
-    <h2 id="credentials-title">Certifications and professional development</h2>
-    <p>Identity, cybersecurity, project management, programming and data engineering.</p>
-  </div>
-
-  <div class="credential-grid">
-    <article class="credential">
-      <p class="label">Microsoft Certified</p>
-      <h3>Identity and Access Administrator Associate</h3>
-      <p class="credential-detail">SC-300</p>
-    </article>
-
-    <article class="credential">
-      <p class="label">Project Management Institute</p>
-      <h3>Project Management Professional</h3>
-      <p class="credential-detail">PMP</p>
-    </article>
-
-    <article class="credential">
-      <p class="label">CompTIA</p>
-      <h3>Cybersecurity Analyst and Security+</h3>
-      <p class="credential-detail">CySA+ · Security+ ce</p>
-    </article>
-
-    <article class="credential">
-      <p class="label">Python Institute</p>
-      <h3>Certified Associate in Python Programming</h3>
-      <p class="credential-detail">PCAP-31-03</p>
-    </article>
-
-    <article class="credential">
-      <p class="label">Microsoft Certified</p>
-      <h3>Security, Compliance, and Identity Fundamentals</h3>
-      <p class="credential-detail">SC-900</p>
-    </article>
-
-    <article class="credential">
-      <p class="label">Dataquest</p>
-      <h3>Data Engineering Professional</h3>
-      <p class="credential-detail">Professional development</p>
-    </article>
-  </div>
-
-  <p class="credential-followup">
-    For credential details, please get in touch. The
-    <a href="workflow-portfolio.html">engineering demonstrations</a>
-    provide additional context for the work.
-  </p>
-</section>
-
-</div>
 </main>
 
 <footer class="wrap site-footer">
-  <div>
-    <strong>Counterweave</strong>
-    <p>AI systems engineering for machine identity security</p>
-    <p>© 2026 Steven Tuschman. All rights reserved.</p>
-  </div>
-
-  <div>
-    <p>Previously developed as Adversarial Kill Chain Counter Engineering.</p>
-    <p>
-      <a href="aws-demonstrations.html">AWS demonstrations</a> ·
-      <a href="workflow-portfolio.html">Microsoft development records</a> ·
-      <a href="#top">Back to top</a>
-    </p>
-  </div>
+  <p>© 2026 Steven Tuschman. All rights reserved.</p>
+  <a href="#top">Back to top</a>
 </footer>
 
 <script>
@@ -1149,5 +556,6 @@ document.addEventListener('keydown', event => {
   }
 });
 </script>
+
 </body>
 </html>

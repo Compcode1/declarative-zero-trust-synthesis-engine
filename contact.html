@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Steven Tuschman | Counterweave</title>
-<meta name="description" content="Contact Steven Tuschman by email, LinkedIn or the contact form.">
+<meta name="description" content="Book an appointment with Steven Tuschman.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Contact Steven Tuschman | Counterweave">
-<meta property="og:description" content="Contact Steven Tuschman by email, LinkedIn or the contact form.">
+<meta property="og:description" content="Book an appointment with Steven Tuschman.">
 <meta property="og:type" content="website">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvdW50ZXJ3ZWF2ZSBpbnRlcmxvY2tpbmcgcGF0aHMiPjx0aXRsZT5Db3VudGVyd2VhdmUgaW50ZXJsb2NraW5nIHBhdGhzPC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjYyIiBmaWxsPSIjMDAwMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIuNSAxNDkuMDI1KSBzY2FsZSguNTUpIj48cGF0aCBmaWxsPSIjMjU2M0VCIiBkPSJNMCAxOTUgMTk4IDBIMzI4TDUyNyAyMDAgNDY0IDI2MiAyODMgNzhIMjM0TDExOSAxOTUgMTg5IDI2NSAxMjYgMzIzWiIvPjxwYXRoIGZpbGw9IiMyNTYzRUIiIGQ9Ik0zNTUgMjMwIDQzMiAzMDZINDY4TDU0NCAzODlIMzg3TDI5MiAyOTNaIi8+PHBhdGggZmlsbD0iIzAwOEM5NSIgZD0iTTM5OCA1NyA0NTQgMEg1ODRMNzc3IDE5NSA1ODEgMzg5SDU0NEw0NjQgMzA2SDU0OEw2NTkgMTk1IDU0MSA3OEg0OTVMNDU3IDExNVoiLz48cGF0aCBmaWxsPSIjMDA4Qzk1IiBkPSJNMTI2IDMyMyAzMTkgMTMwIDM3OCAxODkgMTkwIDM4M1oiLz48L2c+PC9zdmc+">
@@ -194,7 +194,7 @@ textarea:focus-visible {
 }
 
 main {
-  padding-block: 52px 64px;
+  padding: 0;
 }
 
 h1,
@@ -390,6 +390,41 @@ form textarea {
     padding: 8px 10px;
   }
 }
+
+/* Shared appointment contact layout; existing site navigation remains unchanged. */
+.meeting-content{max-width:1280px;margin:auto;padding:48px 0 64px}
+.meeting-intro{max-width:860px;margin-bottom:32px}
+.meeting-intro .eyebrow{color:#9bc8ff;font-size:13px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;margin:0 0 12px}
+.meeting-intro h1{font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.12;margin:0 0 17px;letter-spacing:-.035em}
+.meeting-intro .meeting-lede{font-size:20px;line-height:1.55;color:#c9d9ed;margin:0;max-width:800px}
+.meeting-grid{display:grid;grid-template-columns:minmax(270px,.77fr) minmax(0,2fr);gap:28px;align-items:start}
+.meeting-person{padding:28px;border:1px solid #405d7e;border-top:3px solid #76b4ed;border-radius:8px;background:#0d1d32;min-width:0}
+.meeting-person h2{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:0 0 6px}
+.meeting-company{font-size:17px;color:#bbd0e8;margin:0}
+.meeting-meta{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 20px}
+.meeting-meta span{border:1px solid #466889;border-radius:999px;padding:5px 11px;font-size:14px;line-height:1.4;color:#d8e8fc;white-space:nowrap}
+.meeting-about{font-size:16px;line-height:1.6;color:#cbd9ea;margin:0 0 25px}
+.meeting-links{font-style:normal;border-top:1px solid #354d69;padding-top:22px;display:grid;gap:14px}
+.meeting-links a{font-size:15px;line-height:1.5;color:#b8dcff;overflow-wrap:anywhere;text-decoration-thickness:1px}
+.meeting-links a:hover{color:white}
+.meeting-calendar{min-width:0;background:white;border:1px solid #ccd6e3;border-radius:9px;overflow:hidden;color:#182738}
+.meeting-calendar-head{padding:23px 25px 19px;border-bottom:1px solid #e3e8ef}
+.meeting-calendar-head h2{font:750 22px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 5px;color:#102a43}
+.meeting-calendar-head p{font:15px/1.5 "Segoe UI",Arial,sans-serif;margin:0;color:#536374}
+.meeting-calendar .calendly-inline-widget{min-width:0!important;width:100%;height:850px}
+.meeting-calendar-foot{border-top:1px solid #e3e8ef;padding:13px 25px;text-align:center;font:14px/1.5 "Segoe UI",Arial,sans-serif}
+.meeting-calendar-foot a{color:#175cc0}
+.meeting-message{margin-top:25px;border-top:1px solid #354d69;padding-top:20px}
+.meeting-message summary{font-size:16px;font-weight:700;color:#d8e8fc;cursor:pointer}
+.meeting-message form{margin-top:12px}
+.meeting-message form label{font-size:15px}
+.meeting-message form input,.meeting-message form textarea{font-size:15px}
+.meeting-message .form-note{font-size:13px}
+.meeting-message .submit-button{font-size:15px;width:100%}
+.preview-banner{margin:0;padding:10px 20px;text-align:center;background:#d8eafa;color:#14334d;font:600 13px/1.5 "Segoe UI",Arial,sans-serif}
+@media(max-width:1000px){.meeting-grid{grid-template-columns:1fr}.meeting-person{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.meeting-person h2,.meeting-company,.meeting-meta,.meeting-about{grid-column:1}.meeting-links{grid-column:2;grid-row:1/5;border-top:0;border-left:1px solid #354d69;padding:0 0 0 25px;align-content:center}.meeting-message{grid-column:1/-1}.meeting-meta{margin-top:20px}.meeting-about{margin-bottom:0}.meeting-calendar .calendly-inline-widget{height:850px}}
+@media(max-width:650px){.meeting-content{padding:32px 0 45px}.meeting-intro{margin-bottom:25px}.meeting-intro .meeting-lede{font-size:18px}.meeting-grid{gap:22px}.meeting-person{display:block;padding:23px}.meeting-person h2{font-size:27px}.meeting-about{margin-bottom:22px}.meeting-links{border-left:0;border-top:1px solid #354d69;padding:20px 0 0}.meeting-calendar-head{padding:20px}.meeting-calendar-head h2{font-size:20px}.meeting-calendar .calendly-inline-widget{height:1000px}.meeting-calendar-foot{padding:14px 18px}.preview-banner{font-size:12px;padding:9px 15px}}
+
 </style>
 </head>
 
@@ -443,14 +478,23 @@ form textarea {
   </nav>
 </header>
 
-<main id="main-content" class="wrap">
-  <h1>Contact Steven Tuschman</h1>
-
-  <div class="contact-layout">
-    <section class="contact-panel" aria-labelledby="form-title">
-      <h2 id="form-title">Send a message</h2>
-
-      <form action="https://formsubmit.co/steven@intelligent-architecture.com"
+<main id="main-content">
+  <div class="wrap"><div class="meeting-content">
+    <header class="meeting-intro">
+      <p class="eyebrow">Contact Steven Tuschman</p>
+      <h1>Book an appointment.</h1>
+    </header>
+    <div class="meeting-grid">
+      <aside class="meeting-person" aria-labelledby="meeting-person-name">
+        <h2 id="meeting-person-name">Steven Tuschman</h2>
+        <p class="meeting-company">Intelligent Architecture</p>
+        <div class="meeting-meta" aria-label="Meeting details"><span>30 minutes</span><span>Google Meet</span></div>
+        <address class="meeting-links">
+          <a href="mailto:steven@intelligent-architecture.com">steven@intelligent-architecture.com</a>
+          <a href="tel:+17637466185">763-746-6185</a>
+          <a href="https://www.linkedin.com/in/steven-tuschman/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+        </address>
+<details class="meeting-message"><summary>Send a message instead</summary><form action="https://formsubmit.co/steven@intelligent-architecture.com"
             method="POST"
             aria-labelledby="form-title"
             aria-describedby="form-processing">
@@ -493,27 +537,18 @@ form textarea {
         </p>
 
         <button class="submit-button" type="submit">Send message</button>
-      </form>
-    </section>
-
-    <aside class="contact-details" aria-label="Contact details">
-      <div class="contact-card">
-        <h2>Email</h2>
-        <a href="mailto:steven@intelligent-architecture.com">
-          steven@intelligent-architecture.com
-        </a>
-      </div>
-
-      <div class="contact-card">
-        <h2>LinkedIn</h2>
-        <a href="https://www.linkedin.com/in/steven-tuschman/"
-           target="_blank"
-           rel="noopener noreferrer">
-          linkedin.com/in/steven-tuschman
-        </a>
-      </div>
-    </aside>
-  </div>
+      </form></details>
+      </aside>
+      <section class="meeting-calendar" aria-labelledby="meeting-booking-title">
+        <div class="meeting-calendar-head">
+          <h2 id="meeting-booking-title">Select a date and time</h2>
+        </div>
+        <div class="calendly-inline-widget" data-url="https://calendly.com/steven-intelligent-architecture/30min?hide_event_type_details=1"></div>
+        <noscript><p style="padding:25px"><a href="https://calendly.com/steven-intelligent-architecture/30min">Book an appointment</a>.</p></noscript>
+        <div class="meeting-calendar-foot"><a href="https://calendly.com/steven-intelligent-architecture/30min" target="_blank" rel="noopener noreferrer">Open calendar in a new tab</a></div>
+      </section>
+    </div>
+  </div></div>
 </main>
 
 <footer class="wrap site-footer">
@@ -557,5 +592,6 @@ document.addEventListener('keydown', event => {
 });
 </script>
 
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>
